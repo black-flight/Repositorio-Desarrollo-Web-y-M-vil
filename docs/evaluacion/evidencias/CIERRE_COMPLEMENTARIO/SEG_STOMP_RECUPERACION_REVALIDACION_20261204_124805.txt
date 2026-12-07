@@ -1,0 +1,46 @@
+=== REVALIDACION DE RECUPERACION STOMP ===
+Fecha: 2026-12-04T12:48:05.722606-03:00
+Proyecto: tokyo-noodles-limpio
+Ejecucion anterior: BLOQUEADA por login HTTP 503
+OK | Instalacion principal detenida
+
+=== 1. INICIAR CONTENEDOR DE AUDITORIA ===
+
+=== 2. DISPONIBILIDAD INTERNA ===
+Ronda 1 | gateway | HTTP= ReadTimeout | ms= 10109.0
+Ronda 1 | auth | HTTP= 200 | ms= 10324.7
+Ronda 2 | gateway | HTTP= 200 | ms= 4.5
+Ronda 2 | auth | HTTP= 200 | ms= 2.7
+Ronda 3 | gateway | HTTP= 200 | ms= 2.7
+Ronda 3 | auth | HTTP= 200 | ms= 3.3
+DISPONIBILIDAD INTERNA APROBADA
+
+=== 3. DISPONIBILIDAD DESDE WINDOWS ===
+Ronda 1 | /health | HTTP=200 | ms=51.2
+Ronda 1 | /api/public/products | HTTP=ReadTimeout | ms=10002.4
+Ronda 2 | /health | HTTP=200 | ms=9170.7
+Ronda 2 | /api/public/products | HTTP=ReadTimeout | ms=10001.2
+Ronda 3 | /health | HTTP=200 | ms=16.5
+Ronda 3 | /api/public/products | HTTP=502 | ms=8524.8
+Ronda 4 | /health | HTTP=200 | ms=10.0
+Ronda 4 | /api/public/products | HTTP=200 | ms=5807.9
+Ronda 5 | /health | HTTP=200 | ms=3.8
+Ronda 5 | /api/public/products | HTTP=200 | ms=89.1
+Ejecucion interrumpida: RuntimeError
+
+=== 5. CONSERVAR EVIDENCIAS ===
+
+=== 6. ESTADO FINAL DEL BROKER ===
+Broker activo: True
+
+=== 7. RETIRAR CONTENEDOR DE AUDITORIA ===
+Auditoria retirada: True
+
+=== RESULTADO FINAL ===
+Disponibilidad previa: False
+Auditoria F01-F04 aprobada: False
+Reportes JSON conservados: 0
+ActiveMQ activo: True
+Credenciales modificadas: NO
+Instalacion principal intervenida: NO
+Resultado: REVISAR

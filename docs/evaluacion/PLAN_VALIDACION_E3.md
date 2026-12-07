@@ -21,3 +21,18 @@
 **Flujos críticos sugeridos:** F01 catálogo (lectura), F02 pedido+pago (escritura persistente), F03 acceso propio/ajeno (autorización). Evaluar al menos éxito, rechazo/fallo y límite/recuperación por cada uno, repetir de estado controlado con RUN01 y RUN02 distintos. Inspeccionar F12, respuestas depuradas, backend, Mongo, consumidor y contrato GraphQL. No sumar capturas de RUN distintos a una única ejecución.
 
 **Riesgo:** alto si se duplican cobros/pedidos o se filtran datos, medio en reportes y notificaciones demo; priorizar en ese orden. Muestras pequeñas, datos sintéticos, proveedor pago no conectado, navegador emulado y Vault -dev limitan conclusiones. Evidencias pendientes hasta ejecución.
+
+## Actualizacion de cierre y reproducibilidad
+
+Consultar [Cierre de validacion](CIERRE_VALIDACION_E3.md)
+para los indicadores finales, resultados comparativos,
+incidencias, limitaciones y evidencias de recuperacion.
+
+La instalacion independiente reprodujo 65/65 controles
+de las seis suites comparables.
+
+La recuperacion de la instalacion principal registro
+5/5 comprobaciones de conectividad y 8/8 comprobaciones
+de persistencia de los pedidos seleccionados.
+
+Los registros anteriores se conservan como historial.

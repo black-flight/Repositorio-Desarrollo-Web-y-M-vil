@@ -1,0 +1,176 @@
+{
+  "run_id": "42ca485d-d754-4914-8c8c-276675a15ff4",
+  "fecha_utc": "2026-11-28T06:17:16.696108+00:00",
+  "alcance": "Controles negativos HTTP y Mongo en entorno local; solo datos ficticios",
+  "contexto": {
+    "cliente_A": {
+      "id": "USR-721585600",
+      "usuario": "demoae28be5b",
+      "registro_op": "4a2bede9-86e3-4971-926a-cd91501b2dc2",
+      "login_op": "b2aeac9b-d566-4eea-a3eb-c62a1c40a079"
+    },
+    "cliente_B": {
+      "id": "USR-143117220",
+      "usuario": "demoa7da9347",
+      "registro_op": "ef82fdf2-a366-47a8-be7e-1be381698b3b",
+      "login_op": "db164498-5ba7-4eeb-9d94-024daf47bee4"
+    },
+    "pedido": "ORD-C8246F39BB76",
+    "pago": "PAY-C73D57E788DB",
+    "producto_control": "129958216",
+    "antes": {
+      "orders": {
+        "count": 1,
+        "sha256": "c3480581caa56cc04b6f51bcdf343730d6907cd00028e493ff1bee7659734013"
+      },
+      "payments": {
+        "count": 1,
+        "sha256": "1d76753981cbb43b264416c89384d6b2fd36775e8cbc79f7829e65243eeadc79"
+      },
+      "products": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "despues": {
+      "orders": {
+        "count": 1,
+        "sha256": "c3480581caa56cc04b6f51bcdf343730d6907cd00028e493ff1bee7659734013"
+      },
+      "payments": {
+        "count": 1,
+        "sha256": "1d76753981cbb43b264416c89384d6b2fd36775e8cbc79f7829e65243eeadc79"
+      },
+      "products": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    }
+  },
+  "resultados": [
+    {
+      "id": "C03a",
+      "descripcion": "B no consulta pedido de A",
+      "estado": "APROBADA",
+      "http": 403,
+      "operacion_id": "7b9f2058-7c76-4249-b51a-e98a8bfe38f1",
+      "observacion": {
+        "esperado": 403
+      }
+    },
+    {
+      "id": "C03b",
+      "descripcion": "B no anula pedido de A",
+      "estado": "APROBADA",
+      "http": 403,
+      "operacion_id": "2c676801-1b8e-4281-812c-d20a8477eeef",
+      "observacion": {
+        "esperado": 403
+      }
+    },
+    {
+      "id": "C03c",
+      "descripcion": "B no consulta pago de A",
+      "estado": "APROBADA",
+      "http": 403,
+      "operacion_id": "3868b817-9852-489f-8de3-328a4da80004",
+      "observacion": {
+        "esperado": 403
+      }
+    },
+    {
+      "id": "C03d",
+      "descripcion": "B no crea pago de pedido A",
+      "estado": "APROBADA",
+      "http": 403,
+      "operacion_id": "6def0a0c-2fbb-4d76-b08e-2e26e000a0c3",
+      "observacion": {
+        "esperado": 403
+      }
+    },
+    {
+      "id": "M06a",
+      "descripcion": "A no cambia estado administrativo",
+      "estado": "APROBADA",
+      "http": 403,
+      "operacion_id": "8e399dc6-481c-48e6-8a93-d5b87e36bb93",
+      "observacion": {
+        "esperado": 403
+      }
+    },
+    {
+      "id": "M06b",
+      "descripcion": "A no confirma pago simulado",
+      "estado": "APROBADA",
+      "http": 403,
+      "operacion_id": "4232cec4-79ad-46f4-b6b4-cb7d96d0d124",
+      "observacion": {
+        "esperado": 403
+      }
+    },
+    {
+      "id": "M06c",
+      "descripcion": "A no crea producto administrativo",
+      "estado": "APROBADA",
+      "http": 403,
+      "operacion_id": "f2b61b7b-7a41-4348-ac59-06fe8b4ded82",
+      "observacion": {
+        "esperado": 403
+      }
+    },
+    {
+      "id": "C03e",
+      "descripcion": "GraphQL no expone pedido ajeno",
+      "estado": "APROBADA",
+      "http": 200,
+      "operacion_id": "e1d80b6c-61ca-4d6b-9584-d7dbee52b2b4",
+      "observacion": {
+        "errors": true,
+        "datos_expuestos": false
+      }
+    },
+    {
+      "id": "C03f",
+      "descripcion": "Orders directo sin secreto interno",
+      "estado": "APROBADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "esperado": 403,
+        "http": 403,
+        "operacion_id": "44dae7c2-4484-4fae-85d4-a5522baeb207"
+      }
+    },
+    {
+      "id": "C03g",
+      "descripcion": "Sin cambios indebidos en Mongo",
+      "estado": "APROBADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "documentos_identicos": true,
+        "producto_inexistente": true
+      }
+    },
+    {
+      "id": "C02",
+      "descripcion": "Token B expirado; A permanece activo",
+      "estado": "APROBADA",
+      "http": 401,
+      "operacion_id": "1f5746fc-f494-46b7-9ce4-62e3fe7874fe",
+      "observacion": {
+        "antes_B": 200,
+        "sesion_modificada": 1,
+        "esperado_B": 401,
+        "control_A": 200,
+        "control_A_op": "67273d05-6fc8-4aa2-9b16-332b9db1e102",
+        "metodo": "fecha de expiracion inducida en Mongo; no espera natural de 15 min"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 11,
+    "FALLIDA": 0,
+    "BLOQUEADA": 0
+  }
+}

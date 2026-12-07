@@ -1,0 +1,130 @@
+{
+  "proyecto": "Tokyo Noodles",
+  "evaluacion": "Unidad 3 - Integración frontend-backend",
+  "fecha_utc": "2026-11-28T05:58:05.034689+00:00",
+  "api_base": "http://127.0.0.1:8000/api",
+  "usuario_prueba": "2CSsrH9x0US71UZ0VcC6229xE8WUEvPi",
+  "pedido_id": null,
+  "pago_id": null,
+  "resumen": {
+    "total": 14,
+    "aprobadas": 2,
+    "fallidas": 1,
+    "bloqueadas": 11
+  },
+  "resultados": [
+    {
+      "id": "P01",
+      "descripcion": "Catálogo público servido por Inventory a través del Gateway",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200; productos=10",
+      "operacion_id": "ae33234c-f917-4430-926a-f969b33eb631",
+      "http_status": 200
+    },
+    {
+      "id": "P02",
+      "descripcion": "Ruta protegida rechaza una sesión ausente",
+      "estado": "APROBADA",
+      "detalle": "HTTP 401; esperado 401",
+      "operacion_id": "79aa3751-1d7f-4d88-b411-e3eab87bb372",
+      "http_status": 401
+    },
+    {
+      "id": "P03",
+      "descripcion": "Inicio de sesión a través del API Gateway y Auth Service",
+      "estado": "FALLIDA",
+      "detalle": "HTTP 401",
+      "operacion_id": "d5b779ea-155e-4285-b043-dfd6c622a284",
+      "http_status": 401
+    },
+    {
+      "id": "P04",
+      "descripcion": "Identidad y roles devueltos por Auth Service",
+      "estado": "BLOQUEADA",
+      "detalle": "No hubo token.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P05",
+      "descripcion": "Lectura autenticada del catálogo",
+      "estado": "BLOQUEADA",
+      "detalle": "No hubo token.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P06",
+      "descripcion": "Rol user no puede crear productos administrativos",
+      "estado": "BLOQUEADA",
+      "detalle": "No hubo token.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P07",
+      "descripcion": "Creación de pedido desde el contrato Orders",
+      "estado": "BLOQUEADA",
+      "detalle": "No hubo token.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P08",
+      "descripcion": "Reintento de creación idempotente sin duplicar pedido",
+      "estado": "BLOQUEADA",
+      "detalle": "No se creó pedido.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P09",
+      "descripcion": "Persistencia del pedido comprobada con una lectura posterior",
+      "estado": "BLOQUEADA",
+      "detalle": "No se creó pedido.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P10",
+      "descripcion": "Creación de solicitud de pago asociada al pedido",
+      "estado": "BLOQUEADA",
+      "detalle": "No se creó pedido.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P11",
+      "descripcion": "Reintento de pago idempotente para el mismo pedido",
+      "estado": "BLOQUEADA",
+      "detalle": "No se creó pedido.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P12",
+      "descripcion": "Consulta GraphQL agrega Orders e Inventory",
+      "estado": "BLOQUEADA",
+      "detalle": "No se creó pedido.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P13",
+      "descripcion": "Cierre de sesión",
+      "estado": "BLOQUEADA",
+      "detalle": "No hubo token.",
+      "operacion_id": null,
+      "http_status": null
+    },
+    {
+      "id": "P14",
+      "descripcion": "Token revocado rechazado en una solicitud posterior",
+      "estado": "BLOQUEADA",
+      "detalle": "No hubo token.",
+      "operacion_id": null,
+      "http_status": null
+    }
+  ],
+  "nota": "Ejecuciones HTTP reales; no sustituyen la validación visual del navegador ni la prueba en viewport móvil."
+}

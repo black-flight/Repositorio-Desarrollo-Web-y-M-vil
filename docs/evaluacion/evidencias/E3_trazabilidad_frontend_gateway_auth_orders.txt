@@ -1,0 +1,17 @@
+﻿orders-1   | 2026-11-27 23:31:07,253 INFO tokyo_noodles.orders operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=orders secret_check=ok
+orders-1   | 2026-11-27 23:31:16,441 INFO tokyo_noodles.orders operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 db=mongo action=insert_order order_id=ORD-59CA98A2CD82
+orders-1   | 2026-11-27 23:31:16,510 INFO tokyo_noodles operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=orders method=POST path=/orders status=201
+orders-1   | 2026-11-27 23:46:50,869 INFO tokyo_noodles.orders operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=orders secret_check=ok
+orders-1   | 2026-11-27 23:46:51,041 INFO tokyo_noodles operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=orders method=GET path=/orders status=200
+auth-1     | 2026-11-27 23:31:07,209 INFO tokyo_noodles.auth operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=auth action=introspect active=true user_id=USR-541175675
+auth-1     | 2026-11-27 23:31:07,230 INFO tokyo_noodles operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=auth-service method=POST path=/introspect status=200
+auth-1     | 2026-11-27 23:46:50,816 INFO tokyo_noodles.auth operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=auth action=introspect active=true user_id=USR-541175675
+auth-1     | 2026-11-27 23:46:50,816 INFO tokyo_noodles operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=auth-service method=POST path=/introspect status=200
+gateway-1  | 2026-11-27 23:31:07,194 INFO tokyo_noodles.gateway operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=vault action=kv_read path=secret/data/gateway status=ok
+gateway-1  | 2026-11-27 23:31:07,233 INFO tokyo_noodles.gateway operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=auth action=introspect authorized=True
+gateway-1  | 2026-11-27 23:31:07,233 INFO tokyo_noodles.gateway operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=api-gateway action=route target=http://orders:9002 path=orders
+gateway-1  | 2026-11-27 23:31:16,513 INFO tokyo_noodles operacion_id=e673d492-53a4-4c04-abc1-8f01ccf626e9 service=api-gateway method=POST path=/api/orders status=201
+gateway-1  | 2026-11-27 23:46:50,798 INFO tokyo_noodles.gateway operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=vault action=kv_read path=secret/data/gateway status=ok
+gateway-1  | 2026-11-27 23:46:50,819 INFO tokyo_noodles.gateway operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=auth action=introspect authorized=True
+gateway-1  | 2026-11-27 23:46:50,819 INFO tokyo_noodles.gateway operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=api-gateway action=route target=http://orders:9002 path=orders
+gateway-1  | 2026-11-27 23:46:51,057 INFO tokyo_noodles operacion_id=a4f8bbe4-ddff-4583-96fa-d81a21e2840b service=api-gateway method=GET path=/api/orders status=200

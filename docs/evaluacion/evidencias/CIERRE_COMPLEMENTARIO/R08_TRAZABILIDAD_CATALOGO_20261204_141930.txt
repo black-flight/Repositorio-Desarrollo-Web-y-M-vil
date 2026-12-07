@@ -1,0 +1,28 @@
+=== R08 TRAZABILIDAD REAL DEL CATALOGO ===
+Fecha: 2026-12-04T14:19:30.903644-03:00
+Proyecto: tokyo-noodles-limpio
+OK | Instalacion principal detenida
+Origen HTTP: observacion manual en DevTools
+Endpoint: GET /api/public/products
+HTTP observado: 200
+X-Operacion: 34e7c0f3-c256-4756-be04-7396bbb03929
+
+=== REGISTROS DE LA OPERACION ===
+inventory-1  | 2026-12-04 17:21:52,026 INFO tokyo_noodles.inventory operacion_id=34e7c0f3-c256-4756-be04-7396bbb03929 service=inventory secret_check=ok
+inventory-1  | 2026-12-04 17:21:52,574 INFO tokyo_noodles operacion_id=34e7c0f3-c256-4756-be04-7396bbb03929 service=inventory method=GET path=/products status=200
+gateway-1    | 2026-12-04 17:21:51,470 INFO tokyo_noodles.gateway operacion_id=34e7c0f3-c256-4756-be04-7396bbb03929 service=vault action=kv_read path=secret/data/gateway status=ok
+gateway-1    | 2026-12-04 17:21:52,620 INFO tokyo_noodles operacion_id=34e7c0f3-c256-4756-be04-7396bbb03929 service=api-gateway method=GET path=/api/public/products status=200
+
+=== RESULTADOS ===
+CP-R08-01 | Respuesta HTTP 200 observada en navegador | APROBADA
+CP-R08-02 | Gateway registra solicitud y respuesta | APROBADA
+CP-R08-03 | Gateway registra lectura Vault exitosa | APROBADA
+CP-R08-04 | Inventory valida el secreto interno | APROBADA
+CP-R08-05 | Inventory responde HTTP 200 | APROBADA
+
+Controles aprobados: 5/5
+Captura presente: False
+Operacion de escritura: NO
+Credenciales modificadas: NO
+Instalacion principal intervenida: NO
+Resultado: REVISAR

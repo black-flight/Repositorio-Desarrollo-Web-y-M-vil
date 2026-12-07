@@ -1,0 +1,37 @@
+VALIDACION DE CONFIGURACION STOMP
+
+Fecha: 2026-12-04T02:46:40.058321-03:00
+Entorno: prueba aislada con broker simulado
+Ejecutable: Python 3.14.3
+
+=== VERSION DE ARCHIVOS ===
+backend/mensajeria/productor.py | SHA256=b612ff6f046ffe8b7e0bf762ae078bad7a67d14f74d946a542e8f1b6adcff82e
+backend/mensajeria/consumidor.py | SHA256=29aec4b5c63f07d921780d191215e4530ca8780da106107237bcae361d239f03
+backend/pruebas/test_stomp_simulado.py | SHA256=f9e17f4291aec18894614cb4350b02c7624244c9939a11d437c20a55bcbcf070
+
+=== RESULTADO DE EJECUCION ===
+OK | productor | ACTIVEMQ_USER | configuracion invalida rechazada
+OK | consumidor | ACTIVEMQ_USER | configuracion invalida rechazada
+OK | productor | ACTIVEMQ_USER | configuracion invalida rechazada
+OK | consumidor | ACTIVEMQ_USER | configuracion invalida rechazada
+OK | productor | ACTIVEMQ_USER | configuracion invalida rechazada
+OK | consumidor | ACTIVEMQ_USER | configuracion invalida rechazada
+OK | productor | ACTIVEMQ_PASSWORD | configuracion invalida rechazada
+OK | consumidor | ACTIVEMQ_PASSWORD | configuracion invalida rechazada
+OK | productor | ACTIVEMQ_PASSWORD | configuracion invalida rechazada
+OK | consumidor | ACTIVEMQ_PASSWORD | configuracion invalida rechazada
+OK | productor | ACTIVEMQ_PASSWORD | configuracion invalida rechazada
+OK | consumidor | ACTIVEMQ_PASSWORD | configuracion invalida rechazada
+Controles de configuracion: 12 / 12
+2026-12-04 02:46:40,041 INFO operacion_id=operacion-123456 event_id=ORDER_PAID:ORD-TEST-1 stomp=send_called
+2026-12-04 02:46:40,041 INFO operacion_id=operacion-123456 event_id=ORDER_PAID:ORD-TEST-1 processing=stored_once
+2026-12-04 02:46:40,041 INFO processing=acknowledged ack_id=msg-1
+2026-12-04 02:46:40,041 INFO operacion_id=operacion-123456 event_id=ORDER_PAID:ORD-TEST-1 processing=duplicate_ignored
+2026-12-04 02:46:40,041 INFO processing=acknowledged ack_id=msg-1
+STOMP aislado: evento real por pedido pagado, rechazo previo a pago y deduplicación event_id OK (broker SIMULADO).
+
+Codigo de salida: 0
+Resultado: APROBADO
+
+Alcance: configuracion y comportamiento STOMP simulado.
+No acredita conexion con un broker real.

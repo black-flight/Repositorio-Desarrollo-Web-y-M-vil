@@ -1,0 +1,82 @@
+{
+  "run_id": "e50df930-3580-4201-ac37-61e45a72f3b8",
+  "fecha": "2026-12-04T13:19:52.451381-03:00",
+  "proyecto": "tokyo-noodles-limpio",
+  "alcance": "HTTP real y consulta independiente a MongoDB",
+  "contexto": {
+    "orders_sha256": "e72e5f64416ca0a80a69096e9ee90257f0bbd66044413ae7c632b31085348422",
+    "productos_catalogo": [
+      [
+        "1",
+        2,
+        13800,
+        27600
+      ],
+      [
+        "2",
+        3,
+        14200,
+        42600
+      ]
+    ],
+    "total_esperado": 70200
+  },
+  "planificadas": 8,
+  "conteos": {
+    "APROBADA": 0,
+    "FALLIDA": 0,
+    "BLOQUEADA": 8
+  },
+  "interrupcion": "RuntimeError",
+  "logout_correcto": null,
+  "resultados": [
+    {
+      "id": "INT-R04-01",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    },
+    {
+      "id": "INT-R04-02",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    },
+    {
+      "id": "INT-R04-03",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    },
+    {
+      "id": "INT-R04-04",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    },
+    {
+      "id": "INT-R07-01",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    },
+    {
+      "id": "INT-R07-02",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    },
+    {
+      "id": "INT-R07-03",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    },
+    {
+      "id": "INT-R07-04",
+      "estado": "BLOQUEADA",
+      "http_observado": null,
+      "motivo": "Precondicion o ejecucion interrumpida"
+    }
+  ]
+}

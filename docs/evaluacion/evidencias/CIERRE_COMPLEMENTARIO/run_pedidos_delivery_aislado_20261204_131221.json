@@ -1,0 +1,608 @@
+{
+  "fecha": "2026-12-04T13:12:21.400088-03:00",
+  "entorno": "Orders ASGI con dependencias simuladas",
+  "run_id": "65a4e833-16e3-4a9e-98db-f5fe845bb0fc",
+  "sha256": {
+    "backend/orders/backend_api.py": "e72e5f64416ca0a80a69096e9ee90257f0bbd66044413ae7c632b31085348422",
+    "backend/domain/delivery.py": "fd8c6819dd71adf8170e1d69a3932c8c582311ef030d44f18db697339ea56c82",
+    "backend/pruebas/test_orders_simulado.py": "6a29eae8b359cc135484bd8f10adcb8d4171311e4a8a948d52711d08db122413",
+    "backend/pruebas/test_pedidos_delivery_complementario.py": "f9443d1fb5509911493e87d0127ce2c8abcd80de86adc52167dccdda4c8b5174"
+  },
+  "planificadas": 16,
+  "ejecutadas": 16,
+  "aprobadas": 16,
+  "fallidas": 0,
+  "no_ejecutadas": 0,
+  "interrupcion": null,
+  "resultados": [
+    {
+      "id": "CP-R04-01",
+      "descripcion": "Total y precios obtenidos de Inventory",
+      "http_esperado": 201,
+      "http_observado": 201,
+      "documentos_antes": 0,
+      "documentos_despues": 1,
+      "documento_encontrado": true,
+      "solicitud": {
+        "codigo_compra": "ac6e6ac3-f992-49a0-86ca-cb6468686417",
+        "modalidad": "retiro",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ]
+      },
+      "total_respuesta": 55800,
+      "total_almacenado": 55800,
+      "items_almacenados": [
+        {
+          "product_id": "1",
+          "nombre": "Shio Ramen",
+          "cantidad": 2,
+          "precio_unitario": 13800,
+          "subtotal": 27600
+        },
+        {
+          "product_id": "2",
+          "nombre": "Producto B",
+          "cantidad": 3,
+          "precio_unitario": 9400,
+          "subtotal": 28200
+        }
+      ],
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R04-02",
+      "descripcion": "Rechazo de total manipulado",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 1,
+      "documentos_despues": 1,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "a4f221ab-ab68-4ef7-8c1f-14704cc7d788",
+        "modalidad": "retiro",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "total": 1
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "total"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R04-03",
+      "descripcion": "Rechazo de precio unitario manipulado",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 1,
+      "documentos_despues": 1,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "3ecad39d-e042-476f-af67-ab9e91794cc6",
+        "modalidad": "retiro",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2,
+            "precio_unitario": 1
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ]
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "items",
+              0,
+              "precio_unitario"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R04-04",
+      "descripcion": "Rechazo de subtotal manipulado",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 1,
+      "documentos_despues": 1,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "a5f3e8aa-b96b-4234-92cd-48bdd18e0d7a",
+        "modalidad": "retiro",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2,
+            "subtotal": 1
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ]
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "items",
+              0,
+              "subtotal"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R04-05",
+      "descripcion": "Producto no disponible",
+      "http_esperado": 409,
+      "http_observado": 409,
+      "documentos_antes": 1,
+      "documentos_despues": 1,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "88529485-d3e1-44cc-9029-578c10c0b019",
+        "modalidad": "retiro",
+        "items": [
+          {
+            "product_id": "3",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ]
+      },
+      "respuesta": {
+        "detail": "Producto no disponible"
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R04-06",
+      "descripcion": "Producto inexistente",
+      "http_esperado": 400,
+      "http_observado": 400,
+      "documentos_antes": 1,
+      "documentos_despues": 1,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "2401cc0f-e64f-4d83-ac2f-a9ee04afb4ab",
+        "modalidad": "retiro",
+        "items": [
+          {
+            "product_id": "999",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ]
+      },
+      "respuesta": {
+        "detail": "Producto inexistente"
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R04-07",
+      "descripcion": "Inventory responde HTTP 503",
+      "http_esperado": 503,
+      "http_observado": 503,
+      "documentos_antes": 1,
+      "documentos_despues": 1,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "bdeef34a-0441-4aaf-bcac-2143ee3f3023",
+        "modalidad": "retiro",
+        "items": [
+          {
+            "product_id": "998",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ]
+      },
+      "respuesta": {
+        "detail": "Inventario no disponible"
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-01",
+      "descripcion": "Destino a 2.999 km",
+      "http_esperado": 201,
+      "http_observado": 201,
+      "documentos_antes": 1,
+      "documentos_despues": 2,
+      "documento_encontrado": true,
+      "solicitud": {
+        "codigo_compra": "7cb1ec9c-0877-4bbf-a0ab-2b8448ffd3f9",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": -33.483030575539566,
+        "longitude": -70.75
+      },
+      "total_respuesta": 55800,
+      "total_almacenado": 55800,
+      "items_almacenados": [
+        {
+          "product_id": "1",
+          "nombre": "Shio Ramen",
+          "cantidad": 2,
+          "precio_unitario": 13800,
+          "subtotal": 27600
+        },
+        {
+          "product_id": "2",
+          "nombre": "Producto B",
+          "cantidad": 3,
+          "precio_unitario": 9400,
+          "subtotal": 28200
+        }
+      ],
+      "distancia_esperada_km": 2.999,
+      "distancia_observada_km": 2.999,
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-02",
+      "descripcion": "Destino a 3.001 km",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "e3f94fb8-2b2a-4397-a5b1-4dea9aed10b6",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": -33.48301258992806,
+        "longitude": -70.75
+      },
+      "respuesta": {
+        "detail": "Destino fuera del radio de 3 km; distancia recta 3.001 km"
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-03",
+      "descripcion": "latitude fuera de rango: 90.01",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "e3e1ff9f-2320-4698-8145-7de21cb57521",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": 90.01,
+        "longitude": -70.75
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "less_than_equal",
+            "loc": [
+              "body",
+              "latitude"
+            ],
+            "msg": "Input should be less than or equal to 90",
+            "input": 90.01,
+            "ctx": {
+              "le": 90.0
+            }
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-04",
+      "descripcion": "latitude fuera de rango: -90.01",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "cba72ff1-7d5c-4e6a-8a0a-a288eb3d4d64",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": -90.01,
+        "longitude": -70.75
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "latitude"
+            ],
+            "msg": "Input should be greater than or equal to -90",
+            "input": -90.01,
+            "ctx": {
+              "ge": -90.0
+            }
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-05",
+      "descripcion": "longitude fuera de rango: 180.01",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "65bbf091-ff89-4965-b02a-2cecc628a0c2",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": -33.5010071942446,
+        "longitude": 180.01
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "less_than_equal",
+            "loc": [
+              "body",
+              "longitude"
+            ],
+            "msg": "Input should be less than or equal to 180",
+            "input": 180.01,
+            "ctx": {
+              "le": 180.0
+            }
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-06",
+      "descripcion": "longitude fuera de rango: -180.01",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "61fb4894-a216-4621-a302-1a7f17317b97",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": -33.5010071942446,
+        "longitude": -180.01
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "longitude"
+            ],
+            "msg": "Input should be greater than or equal to -180",
+            "input": -180.01,
+            "ctx": {
+              "ge": -180.0
+            }
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-07",
+      "descripcion": "Latitud ausente",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "57b4f370-ac49-480b-aea2-8db80ea99c53",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "longitude": -70.75
+      },
+      "respuesta": {
+        "detail": "Se requieren coordenadas verificables para validar los 3 km"
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-08",
+      "descripcion": "Longitud ausente",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "2b322c07-b382-4995-9c1d-98b299fa0af5",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": -33.5010071942446
+      },
+      "respuesta": {
+        "detail": "Se requieren coordenadas verificables para validar los 3 km"
+      },
+      "estado": "APROBADA"
+    },
+    {
+      "id": "CP-R07-09",
+      "descripcion": "Coordenada no numerica",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "documentos_antes": 2,
+      "documentos_despues": 2,
+      "documento_encontrado": false,
+      "solicitud": {
+        "codigo_compra": "0636cff7-5209-4bc1-9376-df19eb7bcf70",
+        "modalidad": "delivery",
+        "items": [
+          {
+            "product_id": "1",
+            "quantity": 2
+          },
+          {
+            "product_id": "2",
+            "quantity": 3
+          }
+        ],
+        "direccion": "Calle ficticia 100",
+        "latitude": "no-numerica",
+        "longitude": -70.75
+      },
+      "respuesta": {
+        "detail": [
+          {
+            "type": "float_parsing",
+            "loc": [
+              "body",
+              "latitude"
+            ],
+            "msg": "Input should be a valid number, unable to parse string as a number",
+            "input": "no-numerica"
+          }
+        ]
+      },
+      "estado": "APROBADA"
+    }
+  ],
+  "alcance": "Valida reglas de Orders con dobles de prueba. No acredita integracion REST ni MongoDB reales."
+}

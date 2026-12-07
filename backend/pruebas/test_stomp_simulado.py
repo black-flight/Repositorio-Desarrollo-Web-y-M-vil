@@ -43,6 +43,66 @@ class Mongo(dict):
 
 def main():
     pedido={'id':'ORD-TEST-1','estado':'pagado','total':12000,'modalidad':'retiro','referencia_pago':'PAY-TEST'}
+    # Credenciales ficticias exclusivas del broker simulado.
+    configured = {
+        "ACTIVEMQ_USER": "usuario-stomp-solo-test",
+        "ACTIVEMQ_PASSWORD": "clave-stomp-solo-test"
+    }
+
+    checks = 0
+
+    for key in configured:
+
+        for missing_value in (None, "", "   "):
+
+            os.environ.update(configured)
+
+            if missing_value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = missing_value
+
+            previous_messages = len(mensajes)
+
+            actions = [
+                (
+                    "productor",
+                    lambda: productor.publicar_pedido_pagado(
+                        pedido, "operacion-config-test"
+                    )
+                ),
+                ("consumidor", consumidor.main)
+            ]
+
+            for label, action in actions:
+
+                try:
+                    action()
+
+                except RuntimeError as exc:
+
+                    assert str(exc) == (
+                        "Credenciales STOMP no configuradas"
+                    )
+
+                else:
+                    raise AssertionError(
+                        "Se acepto configuracion invalida"
+                    )
+
+                assert len(mensajes) == previous_messages
+
+                print(
+                    "OK |", label, "|", key,
+                    "| configuracion invalida rechazada"
+                )
+
+                checks += 1
+
+    os.environ.update(configured)
+
+    print("Controles de configuracion:", checks, "/ 12")
+
     productor.publicar_pedido_pagado(pedido,'operacion-123456')
     assert mensajes[0][0]=='/queue/tokyo.orders'
     ev=mensajes[0][1]

@@ -1,0 +1,96 @@
+=== R08 TRAZABILIDAD REAL DE PEDIDO ===
+Fecha: 2026-12-04T17:57:53.325670-03:00
+Proyecto: tokyo-noodles-limpio
+Pedido: ORD-C00167343F83
+Operacion HTTP observada: ef652b9b-d1b2-4564-b8ed-400a6df3535b
+Endpoint: POST /api/orders
+HTTP observado en navegador: 200
+OK | Instalacion principal detenida
+
+=== 1. INTEGRIDAD DE LA CAPTURA ===
+Captura: R08_02_PEDIDO_NETWORK.png
+SHA256: d124c0e4458128fa7c18017be59a9fc26c1079feb61d0c2997b602f6b523c558
+Dimensiones: 1438x803
+CP-R08-06 | Integridad de captura revisada | APROBADA
+
+=== 2. RECUPERAR REGISTROS ===
+
+--- OPERACION HTTP 200 ---
+orders-1  | 2026-12-04 20:36:42,667 INFO tokyo_noodles.orders operacion_id=ef652b9b-d1b2-4564-b8ed-400a6df3535b service=orders secret_check=ok
+orders-1  | 2026-12-04 20:36:42,672 INFO tokyo_noodles operacion_id=ef652b9b-d1b2-4564-b8ed-400a6df3535b service=orders method=POST path=/orders status=200
+auth-1       | 2026-12-04 20:36:42,635 INFO tokyo_noodles.auth operacion_id=ef652b9b-d1b2-4564-b8ed-400a6df3535b service=auth action=introspect active=true user_id=USR-510946680
+gateway-1    | 2026-12-04 20:36:42,611 INFO tokyo_noodles.gateway operacion_id=ef652b9b-d1b2-4564-b8ed-400a6df3535b service=vault action=kv_read path=secret/data/gateway status=ok
+gateway-1    | 2026-12-04 20:36:42,638 INFO tokyo_noodles.gateway operacion_id=ef652b9b-d1b2-4564-b8ed-400a6df3535b service=auth action=introspect authorized=True
+gateway-1    | 2026-12-04 20:36:42,639 INFO tokyo_noodles.gateway operacion_id=ef652b9b-d1b2-4564-b8ed-400a6df3535b service=api-gateway action=route target=http://orders:9002 path=orders
+gateway-1    | 2026-12-04 20:36:42,687 INFO tokyo_noodles operacion_id=ef652b9b-d1b2-4564-b8ed-400a6df3535b service=api-gateway method=POST path=/api/orders status=200
+CP-R08-07 | Gateway registra POST orders HTTP 200 | APROBADA
+CP-R08-08 | Lectura Vault exitosa | APROBADA
+CP-R08-09 | Sesion autenticada mediante introspeccion | APROBADA
+CP-R08-10 | Orders valida secreto y responde HTTP 200 | APROBADA
+
+=== 3. LOCALIZAR INSERCION ORIGINAL ===
+Registros insert_order encontrados: 1
+Operacion de insercion: 55a784ee-c285-4395-963a-b6905465d8ec
+orders-1  | 2026-12-04 20:36:26,766 INFO tokyo_noodles.orders operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=orders secret_check=ok
+orders-1  | 2026-12-04 20:36:33,769 INFO tokyo_noodles.orders operacion_id=55a784ee-c285-4395-963a-b6905465d8ec db=mongo action=insert_order order_id=ORD-C00167343F83
+orders-1  | 2026-12-04 20:36:33,785 INFO tokyo_noodles operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=orders method=POST path=/orders status=201
+inventory-1  | 2026-12-04 20:36:33,502 INFO tokyo_noodles.inventory operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=inventory secret_check=ok
+inventory-1  | 2026-12-04 20:36:33,580 INFO tokyo_noodles operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=inventory method=GET path=/products/1 status=200
+auth-1       | 2026-12-04 20:36:20,319 INFO tokyo_noodles.auth operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=auth action=introspect active=true user_id=USR-510946680
+clients-1    | 2026-12-04 20:36:32,980 INFO tokyo_noodles operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=clients method=GET path=/clients/USR-510946680 status=200
+gateway-1    | 2026-12-04 20:36:20,304 INFO tokyo_noodles.gateway operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=vault action=kv_read path=secret/data/gateway status=ok
+gateway-1    | 2026-12-04 20:36:20,321 INFO tokyo_noodles.gateway operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=auth action=introspect authorized=True
+gateway-1    | 2026-12-04 20:36:20,699 INFO tokyo_noodles.gateway operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=api-gateway action=route target=http://orders:9002 path=orders
+gateway-1    | 2026-12-04 20:36:30,969 INFO tokyo_noodles operacion_id=55a784ee-c285-4395-963a-b6905465d8ec service=api-gateway method=POST path=/api/orders status=502
+CP-R08-11 | Insercion original identificada | APROBADA
+CP-R08-12 | Consulta Inventory durante insercion original | APROBADA
+CP-R08-13 | Reintento sin nueva insercion | APROBADA
+
+=== 4. CONSULTA INDEPENDIENTE MONGODB ===
+{
+  "documentos_por_id": 1,
+  "documentos_por_codigo_compra": 1,
+  "pedido": {
+    "id": "ORD-C00167343F83",
+    "client_id": "USR-510946680",
+    "items": [
+      {
+        "product_id": "1",
+        "nombre": "Shio Ramen",
+        "cantidad": 1,
+        "precio_unitario": 13800,
+        "subtotal": 13800
+      }
+    ],
+    "total": 13800,
+    "modalidad": "retiro",
+    "estado": "pendiente_pago",
+    "fecha": "2026-12-04T20:36:33.596204+00:00",
+    "codigo_compra": "e24aa0aa-03c1-450a-be5a-61f01fb57f09"
+  }
+}
+CP-R08-14 | Pedido unico por ID y codigo de compra | APROBADA
+CP-R08-15 | Total estado y producto coinciden con interfaz | APROBADA
+
+=== 5. COMPROBAR PAGO PENDIENTE ===
+[
+  {
+    "id": "PAY-4B0F0645D41A",
+    "order_id": "ORD-C00167343F83",
+    "client_id": "USR-510946680",
+    "monto": 13800,
+    "estado": "pendiente"
+  }
+]
+CP-R08-16 | Pago pendiente unico asociado al pedido | APROBADA
+
+=== RESULTADO FINAL ===
+Controles aprobados: 11/11
+Captura revisada visualmente en chat: SI
+Correspondencia binaria con imagen del chat: NO VERIFICADA
+Solicitudes HTTP adicionales: NO
+Consultas MongoDB: SOLO LECTURA
+Pedidos creados por auditoria: NO
+Pagos confirmados: NO
+Credenciales modificadas: NO
+Resultado: APROBADO

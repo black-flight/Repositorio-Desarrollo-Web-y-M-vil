@@ -1,50 +1,242 @@
-# Informe de arquitectura — versión simplificada E3
+# Arquitectura de Tokyo Noodles
 
-## Caso y prioridad E2
+## Descripción
 
-El caso 19 exige catálogo, registro, roles, pedidos, pago externo, preparación posterior a pago, delivery gratuito hasta 3 km, anulación motivada, venta y caja, boleta digital, correo validado, reportes, mantenimiento e impresión de despacho. El proyecto académico adapta el caso a Tokyo Noodles con tecnologías trabajadas en la asignatura: MongoDB/FastAPI en vez de Oracle/.NET que aparecen en los RNF del texto original. **No se afirma equivalencia con todas las exigencias del caso:** emisión tributaria, correo externo y pago real tienen dependencias no integradas.
+Tokyo Noodles utiliza una arquitectura de microservicios orientada a la gestión de clientes, productos, pedidos, pagos y operaciones comerciales.
 
-## Componentes y autoridad de datos
+La aplicación separa la presentación, autenticación, lógica de negocio, persistencia, administración de secretos y comunicación mediante eventos.
 
-| Componente | Autoridad y protocolos | Permisos |
-|---|---|---|
-| Frontend PHP/JS | Pantallas responsive Bootstrap; Fetch al Gateway; no contiene secretos | Visitante, user, staff, admin |
-| API Gateway FastAPI | CORS, rutas permitidas, token introspectado, secreto Vault, correlación | Puerta única externa `8000` |
-| Auth Service | Hash PBKDF2, sesiones token, roles, vencimiento, introspección | Solo Gateway para registro e introspección; puertos privados |
-| Inventory | Productos, disponibilidad y precios oficiales en Mongo | Lectura a usuario, mutación admin |
-| Clients | Perfiles, correo, desafíos por código y estado de verificación | Propietario/admin |
-| Orders | Carrito confirmado, cálculo, estado, cancelación, ventas y emisión de evento | Propietario, staff y admin por ruta |
-| Payments | Intento único por pedido, pago demo protegido y aviso comercial | Propietario, admin, identidad `payments` para Orders |
-| GraphQL Express/Apollo | Lectura `resumenPedido` agregando Orders + Inventory | Solo Gateway; no publicar 8090 a host |
-| MongoDB | Persistencia e índices únicos, deduplicación eventos | Solo red Docker privada |
-| Vault KV v2 | Valores secretos para Gateway/Auth/Payments/GraphQL | Demo de desarrollo, modo dev |
-| ActiveMQ STOMP | Cola `/queue/tokyo.orders` con `order.paid` | Productor Orders; consumidor deduplica |
-| Correo HTTP externo | Aceptación REST opcional; bitácora ficticia si no hay proveedor | Clave API en `.env` no versionado |
+## Componentes
 
-### Secuencia protegida recomendada para el video
+| Componente | Tecnología | Responsabilidad |
+| :--- | :--- | :--- |
+| Frontend | PHP, Bootstrap y JavaScript | Interfaz web responsiva |
+| API Gateway | FastAPI y HTTPX | Acceso centralizado a servicios comerciales |
+| Auth Service | FastAPI y MongoDB | Identidad, credenciales y sesiones |
+| Inventory | FastAPI y MongoDB | Productos, precios y disponibilidad |
+| Clients | FastAPI y MongoDB | Perfiles y verificación de correo |
+| Orders | FastAPI y MongoDB | Pedidos, estados, totales y ventas |
+| Payments | FastAPI y MongoDB | Solicitudes y confirmación de pagos simulados |
+| GraphQL Gateway | Express y Apollo Server | Agregación de Orders e Inventory |
+| Events Consumer | Python y STOMP | Recepción y deduplicación de eventos |
+| MongoDB | MongoDB 7 | Persistencia |
+| Vault | HashiCorp Vault 1.20 | Administración de secretos |
+| ActiveMQ | Apache ActiveMQ Classic 6.1.7 | Comunicación mediante eventos |
 
-`F12 -> POST /api/orders -> Gateway (operacion_id, Vault KV, token) -> Auth introspect -> Orders (verifica secreto) -> Clients (perfil) -> Inventory (precio) -> Mongo (insert) -> Gateway -> F12 X-Operacion`. Logs idénticos `operacion_id=...` en la cadena. No mostrar secretos ni tokens. En pago: `Gateway -> Payments -> Orders (pagado) -> STOMP producer -> ActiveMQ -> consumer -> Mongo events_consumed`.
+## Despliegue
 
-### Unicidad, concurrencia y pagos
+Los componentes se ejecutan mediante Docker Compose.
 
-Orders define índice compuesto único `(client_id,codigo_compra)` condicionado a presencia de `codigo_compra` en documentos nuevos. La carga útil (sin código) se firma con SHA-256, y otra carga con mismo código devuelve 409. Primer insert 201, repetición 200 con mismo pedido; concurrentes se resuelven mediante `DuplicateKeyError`. Payments tiene índice único `order_id`; el estado pagado lo confirma exclusivamente el servicio autorizado mediante secreto interno y condición de estado. Los clientes no envían importes ni estados de pago confiables.
+La configuración principal se encuentra en compose.yaml.
 
-### STOMP directo, sin sondeo de pendientes
+La configuración complementaria de seguridad se encuentra en compose.override.yaml.
 
-Después de persistir `pagado`, Orders publica `order.paid` con `order_id`, `total_clp`, modalidad, referencia de pago y `operacion_id`. `event_published` es solo registro de `send()` local, **no acuse de consumidor**. Si la conexión falla, queda `event_status=fallido` y la compra permanece pagada; admin/staff puede invocar `/api/orders/{id}/publish-event` o botón de gestión. Mongo `events_consumed.event_id` único impide tratar dos veces el mismo evento entregado. Si la caída ocurre mientras el estado queda `publicando`, esa condición debe diagnosticarse manualmente; se sacrifica recuperación automática del patrón anterior.
+MongoDB y los microservicios de negocio no publican sus puertos directamente al anfitrión.
 
-### Comprobantes y correo
+Las interfaces disponibles localmente son:
 
-El `GET /orders/{id}/comprobante` devuelve comprobante comercial **NO tributario**. La notificación de pago genera `comprobante_compra` en Mongo (modo DEMO) o envía vía adaptador REST `httpx` con estado API aceptado/error. Para registro, Clients guarda hash de código de seis cifras y vencimiento de 15 minutos; permite cinco intentos, marca `correo_verificado=true` únicamente cuando el desafío fue enviado en modo HTTP y el código fue presentado. En DEMO se marca `correo_verificacion_demo` pero **NO** `correo_verificado`: el código retornado no demuestra que el buzón exista. El contrato genérico necesita integración y credenciales con un proveedor real para demostrar entrega.
+| Componente | Dirección |
+| :--- | :--- |
+| Frontend | http://127.0.0.1:8080 |
+| Gateway | http://127.0.0.1:8000 |
+| Vault | http://127.0.0.1:8200 |
+| ActiveMQ | http://127.0.0.1:8161 |
+| STOMP | 127.0.0.1:61613 |
 
-### Delivery y validaciones
+La exposición de Vault y ActiveMQ está restringida a la interfaz local del anfitrión.
 
-Distancia local: `delta_lat*111.2`, `delta_lon*111.2*cos(radians(lat_tienda))`, luego raíz de suma de cuadrados. Valida finitud y rango; verifica distancia **sin redondear** contra 3 km; las coordenadas deben corresponder al domicilio, no geocodifica ni mide rutas viales. Configuración actual de sucursal es ficticia.
+Esta configuración no constituye aislamiento completo entre todos los contenedores.
 
-### Secrets, límites y decisiones de aplicabilidad
+## Identidad y autorización
 
-`INTERNAL_GATEWAY_SECRET`, `AUTH_INTROSPECTION_SECRET`, `GRAPHQL_GATEWAY_SECRET`, `PAYMENT_TEST_SECRET` se guardan en Vault KV v2 de **desarrollo**, con env locales excluidas del repo. El pago demo solo se habilita en entorno local y para admin. `EMAIL_API_KEY` se inyecta por `.env` solo en contenedores Clients y Payments, nunca se muestra ni devuelve al navegador. En producción deben usarse Vault no-dev y control de acceso de mínimos privilegios. No gRPC ni servicio analítico independiente: no se justifica una transferencia de alto volumen o stream; el reporte de ventas lo agrega Orders con Mongo.
+Auth Service almacena las contraseñas mediante PBKDF2-HMAC-SHA256 con salt.
 
-### UML y diagramas
+Las sesiones utilizan tokens opacos con expiración y mecanismos de revocación.
 
-`docs/uml/` conserva diagramas de dominio y políticas Gateway editables de E2; el diagrama de comunicación del despliegue actualizado está en `docs/arquitectura/ARQUITECTURA_SIMPLIFICADA.mmd` y el modelo C4 editable en `TokyoNoodles.dsl`. Verificar visualmente antes de defensa.
+Gateway consulta Auth Service mediante introspección.
+
+Las operaciones protegidas comprueban identidad, roles y propiedad de recursos.
+
+Los roles principales son user, staff y admin.
+
+Las restricciones de la interfaz se complementan con controles en el backend.
+
+## Administración de secretos
+
+Vault almacena secretos de integración mediante KV v2.
+
+El servicio vault-init configura los secretos y la política gateway-read.
+
+Vault genera automáticamente un token restringido para Gateway.
+
+La política autoriza la lectura de secret/data/gateway.
+
+Gateway no recibe el token raíz.
+
+El token restringido se almacena en un archivo privado con permisos 600 dentro del volumen vault_gateway_token.
+
+El volumen se monta en modo de solo lectura para Gateway.
+
+La credencial tiene una vigencia configurada de 168 horas.
+
+El token puede regenerarse mediante vault-init.
+
+Cada microservicio recibe una selección de las variables necesarias para sus operaciones.
+
+Los secretos de integración compartidos se conservan únicamente donde son necesarios.
+
+## Persistencia y permisos
+
+MongoDB utiliza la base de datos tokyo_noodles_eval2.
+
+La autenticación es obligatoria.
+
+El servicio mongo-init configura los usuarios y roles personalizados.
+
+| Usuario | Colecciones autorizadas |
+| :--- | :--- |
+| tokyo_auth | auth_users, auth_sessions |
+| tokyo_inventory | products |
+| tokyo_clients | clients, email_verifications, inserción en notifications |
+| tokyo_orders | orders |
+| tokyo_payments | payments, inserción en notifications |
+| tokyo_events | events_consumed |
+| tokyo_audit | Lectura de la base y actualización de auth_sessions |
+
+La administración de MongoDB utiliza una cuenta independiente.
+
+El servicio mongo-audit pertenece al perfil de auditoría y no forma parte de la ejecución comercial habitual.
+
+Su permiso de actualización de sesiones permite comprobar escenarios de expiración inducida.
+
+Debe utilizarse exclusivamente en un entorno controlado.
+
+El volumen mongo_data conserva los registros persistentes.
+
+## Pedidos e idempotencia
+
+Orders obtiene los precios oficiales y disponibilidad desde Inventory.
+
+Los importes se calculan en el backend.
+
+Cada pedido utiliza un codigo_compra asociado al cliente.
+
+Un índice único permite controlar la creación concurrente de pedidos.
+
+La huella del contenido permite detectar el uso del mismo código para una solicitud diferente.
+
+Los reintentos válidos recuperan el pedido existente.
+
+Los reintentos con contenido incompatible reciben HTTP 409.
+
+Payments mantiene una solicitud de pago única por pedido.
+
+## Pagos
+
+La integración de pagos funciona en modalidad simulada.
+
+La confirmación requiere una identidad administrativa autorizada.
+
+Payments solicita a Orders la actualización protegida del pedido.
+
+La persistencia del pago y el pedido no depende de que ActiveMQ esté disponible.
+
+No existe una integración bancaria real.
+
+## GraphQL
+
+GraphQL Gateway proporciona la consulta resumenPedido.
+
+La consulta combina el pedido registrado en Orders con la disponibilidad actual de Inventory.
+
+Gateway valida la identidad y reenvía la operación mediante una credencial interna.
+
+GraphQL aplica controles sobre propiedad, tamaño, profundidad y cantidad de campos.
+
+La agregación está disponible desde el carrito de compras.
+
+Los errores de las dependencias se representan como errores de consulta.
+
+## Mensajería
+
+Orders publica el evento order.paid después de confirmar el pago.
+
+ActiveMQ exige credenciales válidas para las conexiones STOMP.
+
+Events Consumer registra los eventos recibidos en MongoDB.
+
+La unicidad de event_id evita duplicar registros de consumo.
+
+ActiveMQ utiliza un volumen persistente dedicado.
+
+El campo event_published representa el registro de envío del publicador.
+
+No constituye un acuse transaccional de consumo.
+
+Si ActiveMQ no está disponible, el pago se conserva y el fallo de publicación queda registrado.
+
+La recuperación permite reintentar la publicación mediante una operación autorizada.
+
+## Correo y comprobantes
+
+Clients administra los códigos y estados de verificación de correo.
+
+Payments registra notificaciones relacionadas con el comprobante comercial.
+
+Cuando no existe un proveedor externo configurado, se utiliza la modalidad DEMO.
+
+Esta modalidad no acredita entrega de correo ni existencia del buzón.
+
+El comprobante comercial es informativo y no constituye una boleta tributaria.
+
+## Despacho
+
+Orders valida un radio máximo de 3 kilómetros mediante una aproximación de distancia en línea recta.
+
+Las coordenadas deben ser válidas y finitas.
+
+La comparación con el límite se realiza antes del redondeo de la distancia.
+
+No se utiliza geocodificación ni cálculo de rutas viales.
+
+## Trazabilidad
+
+El identificador X-Operacion permite correlacionar solicitudes HTTP y registros de servicios.
+
+Gateway registra la lectura de secretos y la introspección.
+
+Orders y Payments registran las operaciones de persistencia.
+
+El evento order.paid conserva el identificador de operación.
+
+Events Consumer registra la recepción y persistencia del evento.
+
+Las evidencias de trazabilidad se encuentran en docs/evaluacion/evidencias.
+
+## Decisiones de arquitectura
+
+REST se utiliza para las operaciones comerciales.
+
+GraphQL se utiliza para consultas agregadas.
+
+STOMP se utiliza para la comunicación mediante eventos.
+
+Los reportes de ventas se obtienen desde Orders y MongoDB.
+
+No se incorpora gRPC ni un servicio analítico independiente porque las necesidades actuales no justifican su complejidad.
+
+La decisión se encuentra documentada en docs/decisiones/ADR_Analitica_y_Comunicacion.md.
+
+## Limitaciones
+
+Vault opera en modo de desarrollo y requiere inicialización después de perder su estado en memoria.
+
+Las comunicaciones internas no utilizan TLS.
+
+La autorización del broker no está diferenciada por cola.
+
+La cuenta de auditoría dispone de permisos amplios de lectura y debe mantenerse fuera de la ejecución comercial habitual.
+
+No existe garantía de entrega transaccional de eventos ante todos los escenarios de fallo.
+
+El despliegue está destinado a desarrollo y validación local.

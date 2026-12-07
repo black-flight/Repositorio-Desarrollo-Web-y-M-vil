@@ -1,0 +1,53 @@
+{
+  "run_id": "ff11b2fe-c8a6-405c-93f5-72ddeba13145",
+  "fecha_utc": "2026-11-28T06:29:34.462666+00:00",
+  "contexto": {
+    "pedido": "ORD-55920989B190",
+    "pago": "PAY-8D7BD0723CB1",
+    "broker_detenido": true,
+    "broker_activo_final": true
+  },
+  "resultados": [
+    {
+      "id": "F01",
+      "descripcion": "Broker detenido: pago conservado y evento fallido",
+      "estado": "FALLIDA",
+      "http": 503,
+      "operacion_id": "12d8c1e7-9773-4659-817c-08039179e21d",
+      "observacion": {
+        "antes": {
+          "pedido_estado": "pendiente_pago",
+          "pago_estado": "pendiente",
+          "event_status": "esperando_pago",
+          "event_published": false,
+          "total": 13800,
+          "eventos": []
+        },
+        "despues": {
+          "pedido_estado": "pagado",
+          "pago_estado": "pendiente",
+          "event_status": "publicando",
+          "event_published": false,
+          "total": 13800,
+          "eventos": []
+        }
+      }
+    },
+    {
+      "id": "PRECONDICION",
+      "descripcion": "Ejecucion interrumpida",
+      "estado": "BLOQUEADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "tipo": "RuntimeError",
+        "motivo": "No se cumple precondicion de reintento"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 0,
+    "FALLIDA": 1,
+    "BLOQUEADA": 1
+  }
+}

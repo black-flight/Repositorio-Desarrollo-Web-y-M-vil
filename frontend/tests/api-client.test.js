@@ -63,6 +63,17 @@ require('../api.js');
     assert.equal(almacen.has('tn_access_token'), false);
     assert.equal(almacen.has('tn_access_token_expires_at'), false);
     assert.equal(llamadas.length, 7);
+    for (const [detail, expected] of [
+        [[{loc: ["body", "comuna"], msg: "Minimo 2 caracteres", input: "privado"}], "comuna: Minimo 2 caracteres"],
+        ["Fuera de cobertura", "Fuera de cobertura"]
+    ]) {
+        global.fetch = async () => new Response(JSON.stringify({detail}), {
+            status: 422, headers: {"X-Operacion": "op-422"}
+        });
+        await assert.rejects(() => TokyoAPI.register({}), e =>
+            e.message === expected && e.status === 422 && e.operacionId === "op-422");
+    }
+    console.log("Regresion 422 OK");
     console.log('Frontend API client tests: 7 requests verified; auth, public catalogue, codigo_compra, payment, GraphQL and logout OK.');
 })().catch((error) => {
     console.error(error);

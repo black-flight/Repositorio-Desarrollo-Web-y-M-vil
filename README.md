@@ -1,94 +1,110 @@
-
 # Tokyo Noodles
 
-**Plataforma web de gestión comercial, clientes, pedidos y pagos**
-**Evaluaciones 2 y 3 — Desarrollo Web y Móvil**
-**Integrante:** Patricio Frez
-**Validación local:** 23 de noviembre de 2026
-**Modalidad:** desarrollo y demostración académica.
+Plataforma web para la gestión de pedidos, clientes, productos y operaciones comerciales de un restaurante especializado en comida japonesa.
 
-## 1. Descripción
+## Funcionalidades
 
-Tokyo Noodles adapta el caso gastronómico Fukusuke Sushi-Delivery a una aplicación web responsiva que permite consultar productos, registrarse, iniciar sesión, administrar un carrito, crear pedidos y consultar su estado.
+### Clientes
 
-El personal autorizado puede gestionar pedidos, consultar reportes y confirmar pagos simulados.
+- Consulta del menú y promociones.
+- Registro e inicio de sesión.
+- Gestión del perfil personal.
+- Carrito de compras.
+- Pedidos con retiro en local o despacho a domicilio.
+- Solicitudes de pago simulado.
+- Historial y seguimiento de pedidos.
+- Comprobantes comerciales.
 
-La Evaluación 2 desarrolla la arquitectura y los servicios. La Evaluación 3 integra el frontend con el backend y verifica los recorridos mediante pruebas, trazabilidad y evidencias.
+### Administración
 
-## 2. Arquitectura
+- Gestión del catálogo y disponibilidad.
+- Consulta de pedidos.
+- Confirmación de pagos simulados.
+- Actualización de estados de preparación.
+- Reportes de ventas.
 
-La solución utiliza:
+## Tecnologías
 
-| Componente | Tecnología y responsabilidad |
-|---|---|
-| Frontend | PHP, HTML, CSS, JavaScript y Bootstrap |
-| API Gateway | FastAPI; entrada HTTP, autorización y enrutamiento |
-| Auth Service | Cuentas, login, roles, sesiones e introspección |
-| Inventory | Catálogo, stock, disponibilidad y precios |
-| Clients | Perfiles y verificación de correo |
-| Orders | Pedidos, totales, estados y control de duplicados |
-| Payments | Solicitudes y confirmación simulada de pagos |
-| GraphQL Gateway | Node.js, Express y Apollo; agregación de Orders e Inventory |
-| MongoDB | Persistencia de cuentas, pedidos, pagos y eventos |
-| HashiCorp Vault | Almacenamiento de secretos de integración |
-| ActiveMQ/STOMP | Publicación y consumo de eventos |
-| Docker Compose | Despliegue local de los componentes |
+| Área | Tecnologías |
+| :--- | :--- |
+| Frontend | PHP, HTML, CSS, JavaScript, Bootstrap |
+| Backend | Python, FastAPI, Node.js, Express |
+| Consultas | REST, GraphQL, Apollo Server |
+| Persistencia | MongoDB |
+| Seguridad | HashiCorp Vault |
+| Mensajería | Apache ActiveMQ, STOMP |
+| Infraestructura | Docker, Docker Compose |
 
-El recorrido principal es:
+## Arquitectura
+
+El frontend se comunica con un API Gateway que centraliza el acceso a los servicios comerciales.
+
+Auth Service administra usuarios, roles y sesiones.
+
+Inventory, Clients, Orders y Payments mantienen las operaciones de negocio.
+
+GraphQL Gateway integra pedidos y disponibilidad de productos.
+
+ActiveMQ permite publicar eventos que son procesados por un consumidor independiente.
+
+MongoDB conserva los registros persistentes y Vault administra los secretos de integración utilizados por Gateway.
+
+Los diagramas se encuentran en docs/arquitectura.
+
+## Estructura
 
 ```text
-Navegador
-   |
-   v
-API Gateway
-   |------ Vault
-   |------ Auth Service
-   |
-   +------ Inventory
-   +------ Clients
-   +------ Orders
-   +------ Payments
-   +------ GraphQL Gateway
-              |
-              v
-           MongoDB
-
-Orders -> ActiveMQ -> Consumidor -> MongoDB
+frontend/
+backend/
+    api-gateway/
+    auth-service/
+    inventory/
+    clients/
+    orders/
+    payments/
+    graphql-gateway/
+    mensajeria/
+    common/
+    domain/
+    pruebas/
+    scripts/
+docs/
+compose.yaml
+compose.override.yaml
+Dockerfile.frontend
+Dockerfile.python
+Dockerfile.graphql
+requirements.txt
+.env.example
+.gitignore
+.dockerignore
 ```
 
-Los microservicios se comunican dentro de la red de Docker. El navegador accede a los servicios mediante el API Gateway.
+## Requisitos
 
-Los diagramas editables y las decisiones de diseño se encuentran en `docs/arquitectura/`, `docs/uml/` y `docs/decisiones/`.
-
-## 3. Requisitos
-
-- Docker Desktop con motor Linux y Docker Compose.
-- Python para ejecutar scripts de preparación y pruebas.
-- Conexión a Internet durante la construcción inicial.
-- Navegador moderno.
-- VS Code o editor equivalente.
-
-Entorno utilizado durante las pruebas:
-
-- Windows y PowerShell.
-- Python 3.14.3 en el equipo anfitrión.
-- Python 3.12 en los contenedores del backend.
+- Docker Desktop con contenedores Linux.
 - Docker Compose.
-- Navegador Brave.
+- Python 3.14 para los scripts locales.
+- Node.js para las pruebas JavaScript.
+- Git.
+- Navegador web actualizado.
+- Conexión a Internet durante la construcción inicial.
 
-## 4. Instalación y ejecución
+## Instalación
 
-Abrir la carpeta del proyecto que contiene `compose.yaml`.
+Abrir PowerShell en la carpeta raíz del proyecto.
 
-En una instalación nueva, generar la configuración local:
+### Configurar el entorno
 
 ```powershell
 py -3.14 backend/scripts/init_local_env.py
 ```
 
-El archivo `.env` contiene las credenciales locales y no debe subirse al repositorio. Se conserva `.env.example` como referencia.
+El script utiliza .env.example para generar credenciales locales.
 
-Iniciar el sistema:
+Si el archivo .env ya existe, conserva su configuración.
+
+### Iniciar los servicios
 
 ```powershell
 docker compose config --quiet
@@ -96,181 +112,180 @@ docker compose up -d --build
 docker compose ps -a
 ```
 
-Verificar la conectividad:
+Los servicios vault-init y mongo-init realizan tareas de inicialización y deben finalizar con código de salida 0.
 
-```powershell
-py -3.14 backend/scripts/preflight_e3.py
-```
+MongoDB debe alcanzar el estado healthy.
 
-En el primer arranque, Docker descarga las imágenes e instala dependencias.
+### Acceso
 
-El contenedor `vault-init` debe finalizar con código 0. Esta finalización es normal. MongoDB debe aparecer saludable y los demás servicios deben permanecer ejecutándose.
+| Componente | Dirección |
+| :--- | :--- |
+| Aplicación | http://127.0.0.1:8080 |
+| API Gateway | http://127.0.0.1:8000/docs |
+| Vault | http://127.0.0.1:8200 |
+| ActiveMQ | http://127.0.0.1:8161 |
 
-### Direcciones locales
+Las credenciales locales se encuentran en .env.
 
-| Recurso | Dirección |
-|---|---|
-| Aplicación web | http://127.0.0.1:8080 |
-| Documentación API Gateway | http://127.0.0.1:8000/docs |
-| Consola ActiveMQ | http://127.0.0.1:8161 |
+No deben compartirse ni incorporarse al repositorio.
 
-No se requiere instalar MongoDB, Vault o ActiveMQ manualmente para este despliegue.
-
-Para detener los contenedores sin eliminar los datos:
+### Detener la aplicación
 
 ```powershell
 docker compose down
 ```
 
-No utilizar `docker compose down -v` salvo que se desee eliminar expresamente la base de datos de prueba.
+Los volúmenes persistentes se conservan.
 
-## 5. Funcionalidades y recorrido de uso
+## Seguridad
 
-1. Consultar el catálogo desde el menú.
-2. Crear una cuenta ficticia desde el registro.
-3. Iniciar sesión y consultar el perfil.
-4. Agregar productos al carrito.
-5. Seleccionar retiro o despacho.
-6. Confirmar el pedido.
-7. Consultar el historial del cliente.
-8. Confirmar el pago simulado desde una cuenta administradora.
-9. Consultar el estado actualizado y el comprobante comercial.
+### Autenticación y autorización
 
-Inventory establece los precios oficiales. Orders registra la compra y calcula el total. Payments registra y administra la solicitud de pago.
+Las contraseñas se almacenan mediante PBKDF2-HMAC-SHA256 con salt.
 
-Los pedidos incorporan un `codigo_compra` para controlar reintentos. MongoDB utiliza un índice de unicidad que evita la creación duplicada de pedidos bajo la misma clave de compra.
+Las sesiones utilizan tokens opacos con expiración, introspección y revocación.
 
-El API Gateway utiliza autenticación, introspección de tokens y controles de autorización. Los permisos no dependen únicamente de ocultar elementos del frontend.
+Las operaciones protegidas comprueban roles y propiedad de los recursos.
 
-## 6. Pruebas y resultados de Evaluación 3
+### Vault
 
-### 6.1. Pruebas ejecutadas
+Gateway utiliza un token generado automáticamente por Vault.
 
-El 23 de noviembre de 2026 se registraron los siguientes resultados:
+La política de acceso restringe las operaciones a la lectura de la ruta de secretos autorizada.
 
-| Prueba | Resultado observado |
-|---|---|
-| Preflight de conectividad | 5 aprobadas de 5 |
-| Suite ampliada E3 | 24 aprobadas de 24 |
-| Pruebas ampliadas fallidas | 0 |
-| Pruebas ampliadas bloqueadas | 0 |
-| Registro y autenticación | Confirmados |
-| Creación de pedido desde frontend | Confirmada |
-| Pago simulado | Confirmado |
-| Persistencia de pedido y pago | Confirmada |
-| Consumo de evento | Observado en MongoDB |
+El token se almacena en un archivo privado montado en modo de solo lectura.
 
-Estos resultados corresponden al entorno local y a las ejecuciones identificadas; no representan automáticamente la aprobación de toda la rúbrica.
+La credencial raíz no se entrega a Gateway.
 
-### 6.2. Evidencias
+El token restringido dispone de una vigencia configurada de 168 horas.
 
-Los registros generados se encuentran en:
-
-```text
-docs/evaluacion/evidencias/
-├── preflight_20261123_192856.json
-├── run_ampliada_20261123_203010.json
-└── persistencia_pago_ORD-510247AA3E16.txt
-```
-
-El pedido manual de referencia fue:
-
-- Pedido: `ORD-510247AA3E16`.
-- Pago: `PAY-FE104807841F`.
-- Producto: Shio Ramen.
-- Total: $13.800.
-- Resultado final: pedido y pago en estado `pagado`.
-- Eventos consumidos observados: 1.
-
-El campo `event_status` del pedido indicó `enviado_sin_confirmacion_de_consumo`. El consumo se corroboró mediante una consulta independiente de MongoDB, no mediante una confirmación del publicador.
-
-### 6.3. Repetir pruebas
+Para regenerarlo con Vault disponible:
 
 ```powershell
-py -3.14 backend/scripts/preflight_e3.py
-py -3.14 backend/pruebas/pruebas_ampliadas_e3.py
+docker compose run --rm --no-deps vault-init
 ```
 
-Si falta `httpx`:
+### MongoDB
+
+La base de datos exige autenticación.
+
+Los microservicios utilizan usuarios independientes con permisos diferenciados por colección.
+
+MongoDB no publica su puerto directamente al anfitrión.
+
+### ActiveMQ
+
+El broker exige credenciales válidas para establecer conexiones STOMP.
+
+Los eventos se conservan mediante un volumen persistente.
+
+El consumidor utiliza identificadores únicos para evitar registros duplicados.
+
+### Archivos privados
+
+Los siguientes archivos y directorios no deben publicarse:
+
+- .env y archivos con credenciales.
+- Tokens y claves privadas.
+- Respaldos privados.
+- Bases de datos locales.
+- Registros con información sensible.
+- Dependencias descargadas.
+- Archivos temporales.
+
+## Flujo de compra
+
+1. El cliente consulta el catálogo.
+2. Selecciona productos y cantidades.
+3. Inicia sesión y registra el pedido.
+4. Orders calcula los importes con precios oficiales.
+5. Payments registra la solicitud de pago.
+6. Un usuario autorizado confirma el pago simulado.
+7. Orders actualiza el estado del pedido.
+8. Se publica el evento order.paid.
+9. Events Consumer registra su recepción.
+10. El cliente consulta el pedido y su comprobante.
+
+## Reglas del negocio
+
+- Los precios se obtienen desde Inventory.
+- Los productos deben encontrarse disponibles.
+- Las cantidades deben ser válidas.
+- Los pedidos utilizan un código de compra para controlar reintentos.
+- Los pagos se asocian a un pedido único.
+- La confirmación de pagos requiere autorización.
+- El despacho considera un radio máximo de 3 kilómetros.
+- Los cambios de estado respetan las condiciones del pedido.
+
+## Pruebas
+
+Instalar la dependencia HTTP de los scripts locales.
 
 ```powershell
 py -3.14 -m pip install httpx==0.28.1
 ```
 
-La suite ampliada solicita la contraseña administrativa configurada localmente. Cada ejecución puede crear nuevos registros ficticios y genera un reporte de evidencias independiente.
-
-Para consultar la persistencia de un pedido existente:
+### Conectividad
 
 ```powershell
-docker compose exec orders python -m backend.pruebas.verificar_persistencia_e3 --pedido ORD-510247AA3E16
+py -3.14 backend/scripts/preflight_e3.py
 ```
 
-La consulta anterior depende de que ese pedido exista en la base de datos local. En una instalación nueva debe crearse primero un pedido de prueba.
+### Integración
 
-También están disponibles pruebas de integración, reglas del negocio, clientes API y verificaciones aisladas en `backend/pruebas/` y `frontend/tests/`.
+```powershell
+py -3.14 backend/pruebas/ejecutar_integracion_e3_cliente_nuevo.py
+py -3.14 backend/pruebas/pruebas_ampliadas_e3.py
+```
 
-## 7. Documentación de Evaluación 2 y Evaluación 3
+### Auditorías
 
-Los principales documentos del expediente son:
+Iniciar el servicio independiente de auditoría.
 
-| Archivo o carpeta | Contenido |
-|---|---|
-| `docs/evaluacion/INFORME_ARQUITECTURA.md` | Arquitectura, servicios y responsabilidades |
-| `docs/evaluacion/INFORME_EVALUACION3.md` | Integración, pruebas, incidencias y conclusiones |
-| `docs/evaluacion/PLAN_VALIDACION_E3.md` | Criterios y alcance de validación |
-| `docs/evaluacion/PROTOCOLOS_AMPLIADOS_E3.md` | Protocolos de las pruebas |
-| `docs/evaluacion/MATRIZ_TRAZABILIDAD_E3.csv` | Relación entre requisitos y pruebas |
-| `docs/evaluacion/MATRIZ_AMPLIADA_E3.csv` | Cobertura y escenarios adicionales |
-| `docs/evaluacion/REGISTRO_EJECUCIONES_E3.md` | Ejecuciones y resultados |
-| `docs/evaluacion/evidencias/` | Evidencias generadas |
-| `docs/evaluacion/CHECKLIST_E3_VIDEO.md` | Guía de grabación |
-| `docs/arquitectura/` | Diagramas de arquitectura |
-| `docs/uml/` | Diagramas UML editables |
-| `docs/decisiones/` | Decisiones técnicas y aplicabilidad de componentes |
+```powershell
+docker compose --profile auditoria up -d mongo-audit
+```
 
-Las capturas y grabaciones deben identificarse con la ejecución y versión a la que corresponden. No se deben presentar resultados simulados como ejecuciones reales.
+Ejecutar las pruebas.
 
-## 8. Limitaciones
+```powershell
+py -3.14 backend/pruebas/auditoria_seguridad_e3.py
+py -3.14 backend/pruebas/auditoria_limites_e3.py
+py -3.14 backend/pruebas/auditoria_recuperacion_e3.py
+```
 
-La implementación corresponde a un entorno académico de desarrollo.
+Eliminar el contenedor temporal al finalizar.
 
-- Vault utiliza modo de desarrollo; no es adecuado para producción.
-- El pago es simulado y no realiza cargos bancarios.
-- El comprobante es comercial y no constituye boleta electrónica tributaria del SII.
-- El envío de correos en modo DEMO no acredita recepción real ni existencia del buzón.
-- El radio de despacho de 3 km se calcula mediante una aproximación en línea recta, no mediante rutas viales.
-- La publicación directa por ActiveMQ no garantiza entrega transaccional fuerte ante todos los tipos de fallo.
-- La suite automatizada no sustituye la evaluación manual en escritorio y móvil.
+```powershell
+docker compose --profile auditoria rm --stop --force mongo-audit
+```
 
-No se incorporan analítica externa ni gRPC porque no se identificó una necesidad justificada para estos componentes dentro del alcance adoptado. La decisión está documentada en `docs/decisiones/ADR_Analitica_y_Comunicacion.md`.
+Las auditorías deben ejecutarse con datos ficticios en un entorno controlado.
 
-## 9. Uso de inteligencia artificial
+La auditoría de recuperación interrumpe temporalmente ActiveMQ.
 
-Durante el desarrollo de Tokyo Noodles se utilizó **ChatGPT de OpenAI** como herramienta de apoyo técnico y documental.
+### Cliente JavaScript
 
-Su utilización comprendió:
+```powershell
+node frontend/tests/api-client.test.js
+```
 
-- Revisión y adaptación de propuestas de código.
-- Apoyo en depuración de errores de Docker, configuración y microservicios.
-- Propuesta y estructuración de casos de prueba.
-- Organización y revisión de documentación técnica.
-- Revisión de errores y mejoras de la interfaz de usuario.
+## Limitaciones
 
-El uso de IA fue asistido. Las propuestas se revisaron e integraron en el proyecto y se contrastaron con pruebas locales, solicitudes HTTP, registros de servicios, capturas de interfaz y consultas a MongoDB.
+- El despliegue está destinado a desarrollo local.
+- Vault funciona en modo de desarrollo.
+- Las comunicaciones internas no utilizan TLS.
+- Los pagos no realizan cargos bancarios.
+- El correo DEMO no acredita entrega externa.
+- Los comprobantes son documentos comerciales informativos.
+- El radio de despacho utiliza distancia aproximada en línea recta.
+- La disponibilidad no representa reservas cuantitativas de inventario.
+- El envío de eventos no constituye una confirmación transaccional de consumo.
 
-## 10. Seguridad y entrega
+## Autor
 
-No deben incorporarse al repositorio:
+Patricio Frez
 
-- Archivo `.env` ni contraseñas locales.
-- Tokens de autenticación, claves de Vault o claves API.
-- Cookies o cabeceras sensibles.
-- Bases de datos privadas o información personal real.
-- Dependencias generadas, cachés o archivos temporales.
-- Registros completos que expongan credenciales.
+Repositorio:
 
-Se conserva `.env.example` para permitir configurar el proyecto en otro equipo.
-
-El repositorio debe contener código fuente, Docker Compose, dependencias declaradas, documentación, matrices y evidencias depuradas.
-
-La versión publicada en GitHub constituye el código entregable. La verificación reproducible requiere configurar secretos locales y ejecutar los protocolos indicados.
+https://github.com/black-flight/Repositorio-Desarrollo-Web-y-M-vil

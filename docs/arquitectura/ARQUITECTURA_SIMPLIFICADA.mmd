@@ -1,26 +1,61 @@
 flowchart LR
-  U[Frontend PHP JS Bootstrap] -->|REST + token| G[API Gateway FastAPI]
-  G -->|KV v2| V[Vault desarrollo]
-  G -->|X-Operacion + introspect| A[Auth Service]
-  G -->|REST privado| I[Inventory]
-  G -->|REST privado| C[Clients]
-  G -->|REST privado| O[Orders]
-  G -->|REST privado| P[Payments]
-  G -->|GraphQL privado| Q[Node Express GraphQL]
-  Q --> O
-  Q --> I
-  O -->|Consultar precio| I
-  O -->|Consultar perfil| C
-  P -->|Confirmar pago protegido| O
-  O -->|STOMP order.paid POST PAGO| B[ActiveMQ]
-  B -->|STOMP| S[Consumidor deduplicador]
-  A --> M[(MongoDB)]
-  I --> M
-  C --> M
-  O --> M
-  P --> M
-  S --> M
-  C -.->|HTTP REST opcional| E[API Correo]
-  P -.->|HTTP REST opcional| E
-  C -->|Si no hay API: DEMO sin entrega| M
-  P -->|Si no hay API: DEMO sin entrega| M
+    U[Frontend PHP JS Bootstrap]
+    G[API Gateway FastAPI]
+    V[Vault KV v2]
+    VI[Vault Init]
+    VT[(Token restringido)]
+    A[Auth Service]
+    I[Inventory]
+    C[Clients]
+    O[Orders]
+    P[Payments]
+    Q[GraphQL Gateway]
+    B[ActiveMQ]
+    S[Events Consumer]
+    M[(MongoDB autenticado)]
+    MI[Mongo Init]
+    AU[Mongo Audit]
+    BD[(Volumen ActiveMQ)]
+    MD[(Volumen MongoDB)]
+    E[API Correo opcional]
+
+    U -->|HTTP JSON Bearer| G
+
+    VI -->|Configura secretos y politica| V
+    VI -->|Genera token| VT
+    VT -->|Montaje de solo lectura| G
+    G -->|Lectura KV v2 restringida| V
+
+    G -->|Introspeccion| A
+    G -->|REST privado| I
+    G -->|REST privado| C
+    G -->|REST privado| O
+    G -->|REST privado| P
+    G -->|GraphQL privado| Q
+
+    Q -->|Consulta pedido| O
+    Q -->|Consulta disponibilidad| I
+
+    O -->|Precios oficiales| I
+    O -->|Consulta perfil| C
+    P -->|Confirmacion protegida| O
+    P -->|Consulta perfil| C
+
+    O -->|STOMP autenticado| B
+    B -->|Evento order.paid| S
+    B --- BD
+
+    MI -->|Usuarios y roles| M
+
+    A -->|Usuario Auth| M
+    I -->|Usuario Inventory| M
+    C -->|Usuario Clients| M
+    O -->|Usuario Orders| M
+    P -->|Usuario Payments| M
+    S -->|Usuario Events| M
+
+    M --- MD
+    AU -.->|Auditoria controlada| M
+
+    C -.->|HTTP opcional| E
+    P -.->|HTTP opcional| E

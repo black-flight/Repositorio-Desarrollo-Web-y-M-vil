@@ -1,0 +1,25 @@
+{
+  "run_id": "263947bb-c9fd-453a-848d-c75cd8a94677",
+  "fecha_utc": "2026-12-03T22:55:00.284398+00:00",
+  "alcance": "HTTP real y Mongo; entorno local, datos ficticios",
+  "contexto": {
+    "usuario_ficticio": "demof901a90c"
+  },
+  "resultados": [
+    {
+      "id": "PRECONDICION",
+      "descripcion": "Ejecucion interrumpida",
+      "estado": "BLOQUEADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "tipo": "RuntimeError"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 0,
+    "FALLIDA": 0,
+    "BLOQUEADA": 1
+  }
+}

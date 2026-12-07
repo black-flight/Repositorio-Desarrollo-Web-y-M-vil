@@ -1,0 +1,415 @@
+{
+  "run_id": "41887965-67a6-4f2e-96cb-0ad164736493",
+  "fecha": "2026-12-04T14:15:06.109653-03:00",
+  "entorno": "Gateway ASGI con dependencias simuladas",
+  "sha256": {
+    "backend\\api-gateway\\gateway.py": "af573831fd8b769e32f66052254742d4bf0d5307974699ae5b34056d63ed1e24",
+    "backend\\common\\tracing.py": "2ded84dce889d067b18e08fe2994b299d18b75648fb09d93baa418a99ed56f14",
+    "backend\\pruebas\\test_catalogo_registro_complementario.py": "dc0abe71e81fb3a93ac52a1d9f067489acf4f78796bc80472f73192ada250b2b"
+  },
+  "planificadas": 13,
+  "ejecutadas": 13,
+  "aprobadas": 13,
+  "fallidas": 0,
+  "resultados": [
+    {
+      "id": "CP-R01-01",
+      "modo": "normal",
+      "http_esperado": 200,
+      "estado": "APROBADA",
+      "http_observado": 200,
+      "operacion": "0f7ae30e-3029-4f86-8401-2840671a9e07",
+      "respuesta": {
+        "products": [
+          {
+            "id": "1",
+            "nombre": "Ramen",
+            "precio": 13800,
+            "available": true
+          }
+        ]
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "0f7ae30e-3029-4f86-8401-2840671a9e07"
+        },
+        {
+          "paso": "inventory",
+          "operacion": "0f7ae30e-3029-4f86-8401-2840671a9e07"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R01-02",
+      "modo": "empty",
+      "http_esperado": 200,
+      "estado": "APROBADA",
+      "http_observado": 200,
+      "operacion": "47732046-44dd-4ed5-bb92-380fa22f87bc",
+      "respuesta": {
+        "products": []
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "47732046-44dd-4ed5-bb92-380fa22f87bc"
+        },
+        {
+          "paso": "inventory",
+          "operacion": "47732046-44dd-4ed5-bb92-380fa22f87bc"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R01-03",
+      "modo": "inventory_http",
+      "http_esperado": 503,
+      "estado": "APROBADA",
+      "http_observado": 503,
+      "operacion": "4e5cad6b-4ef8-45d2-8873-4411bbfa86d9",
+      "respuesta": {
+        "products": [
+          {
+            "id": "1",
+            "nombre": "Ramen",
+            "precio": 13800,
+            "available": true
+          }
+        ]
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "4e5cad6b-4ef8-45d2-8873-4411bbfa86d9"
+        },
+        {
+          "paso": "inventory",
+          "operacion": "4e5cad6b-4ef8-45d2-8873-4411bbfa86d9"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R01-04",
+      "modo": "inventory_transport",
+      "http_esperado": 502,
+      "estado": "APROBADA",
+      "http_observado": 502,
+      "operacion": "33afda90-32d0-483f-b8fc-639b7d5a2d7f",
+      "respuesta": {
+        "detail": "Inventario no disponible"
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "33afda90-32d0-483f-b8fc-639b7d5a2d7f"
+        },
+        {
+          "paso": "inventory",
+          "operacion": "33afda90-32d0-483f-b8fc-639b7d5a2d7f"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R01-05",
+      "modo": "vault_error",
+      "http_esperado": 503,
+      "estado": "APROBADA",
+      "http_observado": 503,
+      "operacion": "84818a65-3d5c-48c5-925f-8b8dc9bc14c3",
+      "respuesta": {
+        "detail": "No se pudo consultar Vault"
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "84818a65-3d5c-48c5-925f-8b8dc9bc14c3"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R02-01",
+      "modo": "invalid",
+      "http_esperado": 422,
+      "estado": "APROBADA",
+      "http_observado": 422,
+      "operacion": "fb65d7ee-3261-4033-b64d-6dbb735648c2",
+      "respuesta": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "password"
+            ],
+            "msg": "String should have at least 8 characters",
+            "input": "x",
+            "ctx": {
+              "min_length": 8
+            }
+          }
+        ]
+      },
+      "llamadas": [],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R02-02",
+      "modo": "normal",
+      "http_esperado": 201,
+      "estado": "APROBADA",
+      "http_observado": 201,
+      "operacion": "ab537df7-2d9a-4b8f-9bd1-48ebed9703e6",
+      "respuesta": {
+        "user_id": "USR-123456789",
+        "username": "cliente_test",
+        "perfil_registrado": true,
+        "verificacion_correo": {
+          "estado": "demo"
+        }
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "ab537df7-2d9a-4b8f-9bd1-48ebed9703e6"
+        },
+        {
+          "paso": "auth_create",
+          "operacion": "ab537df7-2d9a-4b8f-9bd1-48ebed9703e6"
+        },
+        {
+          "paso": "clients_create",
+          "operacion": "ab537df7-2d9a-4b8f-9bd1-48ebed9703e6"
+        },
+        {
+          "paso": "email",
+          "operacion": "ab537df7-2d9a-4b8f-9bd1-48ebed9703e6"
+        }
+      ],
+      "cuentas_simuladas": 1,
+      "perfiles_simulados": 1
+    },
+    {
+      "id": "CP-R02-03",
+      "modo": "auth_conflict",
+      "http_esperado": 409,
+      "estado": "APROBADA",
+      "http_observado": 409,
+      "operacion": "7af5f0a2-389a-4d1c-89db-fcaeed43a47f",
+      "respuesta": {
+        "detail": "conflicto simulado"
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "7af5f0a2-389a-4d1c-89db-fcaeed43a47f"
+        },
+        {
+          "paso": "auth_create",
+          "operacion": "7af5f0a2-389a-4d1c-89db-fcaeed43a47f"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R02-04",
+      "modo": "clients_conflict",
+      "http_esperado": 409,
+      "estado": "APROBADA",
+      "http_observado": 409,
+      "operacion": "3b9da2b6-2dc8-4664-974c-ab6262fc2801",
+      "respuesta": {
+        "detail": "El perfil no pudo registrarse; se revirtió la cuenta Auth"
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "3b9da2b6-2dc8-4664-974c-ab6262fc2801"
+        },
+        {
+          "paso": "auth_create",
+          "operacion": "3b9da2b6-2dc8-4664-974c-ab6262fc2801"
+        },
+        {
+          "paso": "clients_create",
+          "operacion": "3b9da2b6-2dc8-4664-974c-ab6262fc2801"
+        },
+        {
+          "paso": "auth_rollback",
+          "operacion": "3b9da2b6-2dc8-4664-974c-ab6262fc2801"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R02-05",
+      "modo": "clients_transport",
+      "http_esperado": 503,
+      "estado": "APROBADA",
+      "http_observado": 503,
+      "operacion": "cfbf5840-b16f-48ee-90c2-9997530e1fd7",
+      "respuesta": {
+        "detail": "Clients no disponible; cuenta revertida"
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "cfbf5840-b16f-48ee-90c2-9997530e1fd7"
+        },
+        {
+          "paso": "auth_create",
+          "operacion": "cfbf5840-b16f-48ee-90c2-9997530e1fd7"
+        },
+        {
+          "paso": "clients_create",
+          "operacion": "cfbf5840-b16f-48ee-90c2-9997530e1fd7"
+        },
+        {
+          "paso": "auth_rollback",
+          "operacion": "cfbf5840-b16f-48ee-90c2-9997530e1fd7"
+        }
+      ],
+      "cuentas_simuladas": 0,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R02-06",
+      "modo": "retry",
+      "http_esperado": 201,
+      "estado": "APROBADA",
+      "primer_intento": {
+        "http": 409,
+        "llamadas": [
+          {
+            "paso": "vault",
+            "operacion": "73d3c562-3dd7-4070-add1-1a9f367334df"
+          },
+          {
+            "paso": "auth_create",
+            "operacion": "73d3c562-3dd7-4070-add1-1a9f367334df"
+          },
+          {
+            "paso": "clients_create",
+            "operacion": "73d3c562-3dd7-4070-add1-1a9f367334df"
+          },
+          {
+            "paso": "auth_rollback",
+            "operacion": "73d3c562-3dd7-4070-add1-1a9f367334df"
+          }
+        ]
+      },
+      "http_observado": 201,
+      "operacion": "5c1b26b2-1c7a-4a2e-80e5-35bafb85ecdb",
+      "respuesta": {
+        "user_id": "USR-123456789",
+        "username": "cliente_test",
+        "perfil_registrado": true,
+        "verificacion_correo": {
+          "estado": "demo"
+        }
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "5c1b26b2-1c7a-4a2e-80e5-35bafb85ecdb"
+        },
+        {
+          "paso": "auth_create",
+          "operacion": "5c1b26b2-1c7a-4a2e-80e5-35bafb85ecdb"
+        },
+        {
+          "paso": "clients_create",
+          "operacion": "5c1b26b2-1c7a-4a2e-80e5-35bafb85ecdb"
+        },
+        {
+          "paso": "email",
+          "operacion": "5c1b26b2-1c7a-4a2e-80e5-35bafb85ecdb"
+        }
+      ],
+      "cuentas_simuladas": 1,
+      "perfiles_simulados": 1
+    },
+    {
+      "id": "CP-R02-07",
+      "modo": "rollback_error",
+      "http_esperado": 503,
+      "estado": "APROBADA",
+      "http_observado": 503,
+      "operacion": "e541d693-9301-433e-8357-ab4b96214e58",
+      "respuesta": {
+        "detail": "Registro incompleto: contactar soporte para conciliación"
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "e541d693-9301-433e-8357-ab4b96214e58"
+        },
+        {
+          "paso": "auth_create",
+          "operacion": "e541d693-9301-433e-8357-ab4b96214e58"
+        },
+        {
+          "paso": "clients_create",
+          "operacion": "e541d693-9301-433e-8357-ab4b96214e58"
+        },
+        {
+          "paso": "auth_rollback",
+          "operacion": "e541d693-9301-433e-8357-ab4b96214e58"
+        }
+      ],
+      "cuentas_simuladas": 1,
+      "perfiles_simulados": 0
+    },
+    {
+      "id": "CP-R02-08",
+      "modo": "email_error",
+      "http_esperado": 201,
+      "estado": "APROBADA",
+      "http_observado": 201,
+      "operacion": "7132b749-53de-4ef0-8305-1c52170454dd",
+      "respuesta": {
+        "user_id": "USR-123456789",
+        "username": "cliente_test",
+        "perfil_registrado": true,
+        "verificacion_correo": {
+          "estado": "fallido",
+          "detalle": "Perfil creado; no se pudo generar notificación"
+        }
+      },
+      "llamadas": [
+        {
+          "paso": "vault",
+          "operacion": "7132b749-53de-4ef0-8305-1c52170454dd"
+        },
+        {
+          "paso": "auth_create",
+          "operacion": "7132b749-53de-4ef0-8305-1c52170454dd"
+        },
+        {
+          "paso": "clients_create",
+          "operacion": "7132b749-53de-4ef0-8305-1c52170454dd"
+        },
+        {
+          "paso": "email",
+          "operacion": "7132b749-53de-4ef0-8305-1c52170454dd"
+        }
+      ],
+      "cuentas_simuladas": 1,
+      "perfiles_simulados": 1
+    }
+  ],
+  "alcance": "Valida orquestacion y compensacion del Gateway. No acredita persistencia real, interfaz visual ni perdida de respuesta posterior a una escritura."
+}

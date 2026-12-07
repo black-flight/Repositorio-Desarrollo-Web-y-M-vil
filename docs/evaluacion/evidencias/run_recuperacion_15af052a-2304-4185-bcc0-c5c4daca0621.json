@@ -1,0 +1,25 @@
+{
+  "run_id": "15af052a-2304-4185-bcc0-c5c4daca0621",
+  "fecha_utc": "2026-11-28T06:25:20.688667+00:00",
+  "contexto": {
+    "broker_activo_final": true
+  },
+  "resultados": [
+    {
+      "id": "PRECONDICION",
+      "descripcion": "Ejecucion interrumpida",
+      "estado": "BLOQUEADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "tipo": "RuntimeError",
+        "motivo": "login admin: HTTP 401, esperado 200"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 0,
+    "FALLIDA": 0,
+    "BLOQUEADA": 1
+  }
+}

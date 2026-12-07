@@ -1,0 +1,73 @@
+﻿
+
+id             : P18
+descripcion    : Perfil sin sesión rechazado
+estado         : APROBADA
+esperado_http  : {401}
+observado_http : 401
+operacion_id   : 94843158-8f34-4fb2-9366-c623ef905790
+observacion    :
+
+id             : P19
+descripcion    : Cliente no puede administrar estados
+estado         : APROBADA
+esperado_http  : {403}
+observado_http : 403
+operacion_id   : 8af13b3d-4649-4233-a670-6a5eb675751e
+observacion    :
+
+id             : P21
+descripcion    : Código de compra en Mongo (reintento)
+estado         : APROBADA
+esperado_http  : {200}
+observado_http : 200
+operacion_id   : 8bc2e610-f87f-4b9c-a989-c73aca8f9742
+observacion    : mismo_id=True
+
+id             : P22
+descripcion    : Código de compra rechaza contenido distinto
+estado         : APROBADA
+esperado_http  : {409}
+observado_http : 409
+operacion_id   : abd70344-83f3-4602-a7ee-31bbde7f8119
+observacion    :
+
+id             : P26
+descripcion    : Usuario no confirma pagos de prueba
+estado         : APROBADA
+esperado_http  : {403}
+observado_http : 403
+operacion_id   : 129aca90-2363-4941-8ed6-1d00c44f0fa2
+observacion    :
+
+id             : P27
+descripcion    : Fuera de radio 3 km rechazado
+estado         : APROBADA
+esperado_http  : {422}
+observado_http : 422
+operacion_id   : 22bbb3b9-97d7-4fd4-af19-63d5b2e9881e
+observacion    :
+
+id             : P28
+descripcion    : Dentro de radio 3 km crea pedido
+estado         : APROBADA
+esperado_http  : {201}
+observado_http : 201
+operacion_id   : 66f08522-bc15-4a5d-8f69-1c566ab9c7ad
+observacion    :
+
+id             : P39
+descripcion    : Compras concurrentes un solo documento
+estado         : APROBADA
+esperado_http  : {200, 201}
+observado_http : 201
+operacion_id   : 24d74c79-ba39-466e-9863-1b107ec72915
+observacion    : concurrent_status=[200, 201] mismo_id=True documentos=1
+
+id             : P37
+descripcion    : Revocación efectiva
+estado         : APROBADA
+esperado_http  : {401}
+observado_http : 401
+operacion_id   : 193041ad-1588-4553-ad85-abbfe555e105
+observacion    :

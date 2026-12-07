@@ -1,0 +1,53 @@
+=== REGRESION FINAL STOMP F01-F04 ===
+Fecha: 2026-12-06T16:07:30.195637-03:00
+Proyecto: tokyo-noodles-limpio
+OK | Instalacion principal detenida
+OK | Volumenes independientes
+
+=== PREFLIGHT PREVIO ===
+OK  gateway            HTTP=200 esperado=[200] 252.7ms
+OK  catalogo_publico   HTTP=200 esperado=[200] 34.3ms
+OK  frontend           HTTP=200 esperado=[200] 41.8ms
+OK  verificacion_correo HTTP=200 esperado=[200] 3.8ms
+OK  sin_sesion         HTTP=401 esperado=[401] 30.8ms
+Registro: docs\evaluacion\evidencias\preflight_20261206_160732.json
+OK | Preflight aprobado
+
+=== INICIAR CONTENEDOR DE AUDITORIA ===
+
+=== EJECUTAR F01-F04 ===
+[APROBADA] F01 Broker detenido: pago conservado y evento fallido HTTP=200 {'antes': {'pedido_estado': 'pendiente_pago', 'pago_estado': 'pendiente', 'event_status': 'esperando_pago', 'event_published': False, 'total': 13800, 'eventos': []}, 'despues': {'pedido_estado': 'pagado', 'pago_estado': 'pagado', 'event_status': 'fallido', 'event_published': False, 'total': 13800, 'eventos': []}}
+[APROBADA] F02 Broker recuperado y evento consumido HTTP=200 {'pedido_estado': 'pagado', 'pago_estado': 'pagado', 'event_status': 'enviado_sin_confirmacion_de_consumo', 'event_published': True, 'total': 13800, 'eventos': [{'event_id': 'ORDER_PAID:ORD-3576B99C17D8', 'event_type': 'order.paid', 'order_id': 'ORD-3576B99C17D8', 'operacion_id': '08f97487-2ed1-4dfc-8e08-ba9291e36da8'}]}
+[APROBADA] F03 Reintento posterior no duplica evento HTTP=200 {'pedido_estado': 'pagado', 'pago_estado': 'pagado', 'event_status': 'enviado_sin_confirmacion_de_consumo', 'event_published': True, 'total': 13800, 'eventos': [{'event_id': 'ORDER_PAID:ORD-3576B99C17D8', 'event_type': 'order.paid', 'order_id': 'ORD-3576B99C17D8', 'operacion_id': '08f97487-2ed1-4dfc-8e08-ba9291e36da8'}]}
+[APROBADA] F04 Reporte contrastado con lectura Mongo independiente HTTP=200 {'desde': '2026-12-01', 'hasta': '2026-12-06', 'api': {'cantidad_pedidos': 3, 'monto_total_clp': 41400, 'ventas_por_estado': {'pagado': {'cantidad_pedidos': 3, 'monto_clp': 41400}}}, 'mongo': {'cantidad_pedidos': 3, 'monto_total_clp': 41400, 'ventas_por_estado': {'pagado': {'cantidad_pedidos': 3, 'monto_clp': 41400}}}}
+Resumen: {'APROBADA': 4, 'FALLIDA': 0, 'BLOQUEADA': 0}
+Evidencia: docs\evaluacion\evidencias\run_recuperacion_887fcf67-b82a-4a23-867f-387f32eaae58.json
+Broker activo: True
+Codigo de salida: 0
+
+=== CONSERVAR EVIDENCIAS ===
+OK | run_recuperacion_887fcf67-b82a-4a23-867f-387f32eaae58.json
+
+=== VERIFICAR ACTIVE MQ ===
+Broker activo: True
+
+=== RETIRAR CONTENEDOR DE AUDITORIA ===
+Contenedor retirado: True
+
+=== PREFLIGHT POSTERIOR ===
+OK  gateway            HTTP=200 esperado=[200] 90.9ms
+OK  catalogo_publico   HTTP=200 esperado=[200] 26.9ms
+OK  frontend           HTTP=200 esperado=[200] 3.0ms
+OK  verificacion_correo HTTP=200 esperado=[200] 25.4ms
+OK  sin_sesion         HTTP=401 esperado=[401] 27.3ms
+Registro: docs\evaluacion\evidencias\preflight_20261206_160959.json
+
+=== RESULTADO FINAL ===
+Auditoria F01-F04: APROBADA
+Reportes JSON conservados: 1
+ActiveMQ activo: True
+Preflight posterior: APROBADO
+Credenciales modificadas: NO
+Volumenes eliminados: NO
+Instalacion principal intervenida: NO
+Resultado: APROBADO

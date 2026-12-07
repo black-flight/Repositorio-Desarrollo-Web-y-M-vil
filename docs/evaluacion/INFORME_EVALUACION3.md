@@ -1,161 +1,261 @@
-
 # Informe de Evaluación 3
-## Integración frontend-backend y validación basada en evidencias
 
-**Proyecto:** Tokyo Noodles
-**Integrante:** Patricio Frez
-**Fecha de validación:** 23 de noviembre de 2026
-**Entorno:** Windows, PowerShell, Docker Compose, MongoDB y Brave.
-**Versión:** implementación local corregida; commit definitivo pendiente de registrar.
+## Integración y validación de Tokyo Noodles
 
-## 1. Objetivo y alcance
+Proyecto: Tokyo Noodles\
+Integrante: Patricio Frez\
+Fecha de validación complementaria: 3 de diciembre de 2026\
+Entorno: Windows, Brave y Docker Compose\
+Referencia inicial de Git: aa8a184\
+Versión definitiva: pendiente de identificación mediante commit.
 
-Validar la integración de la aplicación Tokyo Noodles, desde las acciones realizadas en el frontend hasta los servicios privados y la persistencia de los datos.
+## 1. Objetivo
 
-Se seleccionaron tres recorridos críticos:
+Validar la integración de Tokyo Noodles desde la interfaz web hasta los servicios privados, incluyendo autenticación, autorización, persistencia, pedidos, pagos simulados y recuperación de mensajería.
 
-- F01: consulta del catálogo desde Inventory mediante el Gateway.
-- F02: registro, autenticación y consulta autorizada de perfil.
-- F03: creación de pedido, solicitud de pago, confirmación simulada y persistencia.
+El trabajo considera el fortalecimiento de los mecanismos de seguridad y la comprobación de continuidad de las funcionalidades existentes.
 
-Se incorporaron escenarios de éxito, rechazo, límites y control de duplicados. Las pruebas automatizadas se complementaron con un recorrido manual desde el navegador.
+## 2. Alcance funcional
 
-## 2. Arquitectura
+La validación se organiza en tres recorridos críticos.
 
-El frontend utiliza PHP, HTML, CSS, JavaScript y Bootstrap.
+### RC01. Catálogo
 
-Las solicitudes pasan por un API Gateway FastAPI, que utiliza Auth Service para la identidad y Vault para secretos de integración.
+Consulta del menú, precios y disponibilidad mediante Inventory y API Gateway.
 
-Los subsistemas Inventory, Clients, Orders y Payments implementan las operaciones comerciales. MongoDB almacena los registros persistentes.
+### RC02. Identidad y acceso
 
-GraphQL agrega información procedente de Orders e Inventory. ActiveMQ/STOMP permite publicar eventos, que son procesados por un consumidor independiente.
+Registro de clientes, autenticación, consulta de perfiles, restricciones de propiedad, permisos administrativos, expiración y revocación de sesiones.
 
-Los servicios privados no se exponen directamente al navegador.
+### RC03. Compra y pago
 
-## 3. Preparación del entorno
+Creación de pedidos, cálculo de importes, validación de despacho, solicitud de pago, confirmación simulada, actualización de estados, comprobantes y publicación de eventos.
 
-Se utilizó Docker Desktop y Compose para iniciar los contenedores.
+Los requisitos R01 a R13 conservan sus identificadores originales en las matrices.
 
-Durante el proceso se corrigieron dos incidencias de arranque:
+## 3. Arquitectura
 
-- INC01: error de sintaxis del script vault-init.
-- INC02: error de importación Python por ausencia de PYTHONPATH=/app.
+La aplicación utiliza PHP, HTML, CSS, Bootstrap y JavaScript para la interfaz web.
 
-Posteriormente, Vault finalizó su inicialización correctamente, MongoDB quedó saludable y Gateway, Auth y los servicios privados respondieron a las pruebas de integración.
+El API Gateway centraliza las solicitudes comerciales y comprueba la identidad mediante Auth Service.
 
-## 4. Estrategia y resultados
+Inventory, Clients, Orders y Payments administran las operaciones de negocio.
 
-La validación incluyó:
+GraphQL integra información procedente de Orders e Inventory.
 
-1. Pruebas de conectividad.
-2. Registro y autenticación de usuarios ficticios.
-3. Validación de roles y permisos.
-4. Consulta y persistencia de perfiles.
-5. Creación de pedidos y control de reintentos.
-6. Rechazo de entradas inválidas.
-7. Validación del radio de entrega.
-8. Consulta de agregación GraphQL.
-9. Confirmación administrativa de pagos simulados.
-10. Consulta independiente de MongoDB.
-11. Observación de consumo de evento.
+MongoDB mantiene la persistencia y ActiveMQ permite la publicación y recepción de eventos mediante STOMP.
 
-### Ejecuciones registradas
+HashiCorp Vault proporciona secretos de integración al Gateway mediante una política restringida.
 
-| RUN | Ejecución | Resultado |
-|---|---|---|
-| RUN01 | Preflight | 5/5 aprobadas |
-| RUN02 | Suite ampliada E3 | 24/24 aprobadas, 0 fallidas, 0 bloqueadas |
-| RUN03 | Compra y pago desde frontend | Confirmados mediante consulta de MongoDB |
+La descripción de los componentes y sus relaciones se encuentra en INFORME_ARQUITECTURA.md y en los diagramas de arquitectura.
 
-### Pedido utilizado en RUN03
+## 4. Fortalecimiento de seguridad
 
-- Pedido: ORD-510247AA3E16.
-- Pago: PAY-FE104807841F.
-- Producto: Shio Ramen.
-- Monto: $13.800.
-- Estado inicial del pedido: pendiente_pago.
-- Estado final del pedido: pagado.
-- Estado final del pago: pagado.
-- Eventos consumidos observados: 1.
+Se incorporaron los siguientes controles:
 
-La verificación se realizó posteriormente mediante un script ejecutado dentro del contenedor de Orders, conectado con MongoDB.
+- Exclusión de archivos privados del repositorio y de las imágenes Docker.
+- Distribución selectiva de variables de entorno.
+- Separación del token raíz de Vault.
+- Generación automática del token de Gateway mediante Vault.
+- Política de lectura restringida.
+- Archivo privado de credenciales con permisos 600.
+- Montaje de solo lectura para el token de Gateway.
+- Autenticación obligatoria de MongoDB.
+- Usuarios y permisos diferenciados por colección.
+- Autenticación obligatoria de ActiveMQ.
+- Volumen persistente dedicado a la mensajería.
+- Cuenta independiente para las auditorías.
+- Rotación de secretos internos.
 
-Aunque se observó consumo de evento, Orders conservó el valor `enviado_sin_confirmacion_de_consumo`. Por lo tanto, no se concluye que exista confirmación transaccional de entrega.
+La migración conservó los 35 pedidos contabilizados antes de la intervención.
 
-## 5. Incidencias y correcciones
+Esta comparación acredita la cantidad observada de pedidos, pero no una verificación íntegra de todos los documentos.
 
-### INC01 — Inicialización de Vault
+## 5. Metodología de validación
 
-El contenedor vault-init fallaba con código 2 debido a la interpretación del script de shell.
+Se utilizaron pruebas HTTP, consultas independientes de MongoDB, comprobaciones de permisos, registros de servicios y recorridos desde el navegador.
 
-Se modificó la definición de Compose y se configuró la autenticación mediante VAULT_TOKEN.
+Las ejecuciones utilizaron datos ficticios.
 
-Resultado posterior: inicialización completada con código 0.
+Los escenarios contemplan resultados exitosos, rechazo de operaciones no autorizadas, entradas inválidas, concurrencia, reintentos, límites de despacho y recuperación de ActiveMQ.
 
-### INC02 — Importación de módulos Python
+Los protocolos y criterios se mantienen en los siguientes documentos:
 
-Auth Service y Gateway se reiniciaban debido a un error ModuleNotFoundError.
+- PLAN_VALIDACION_E3.md
+- PROTOCOLOS_AMPLIADOS_E3.md
+- PROTOCOLO_SEGURIDAD.md
+- MATRIZ_TRAZABILIDAD_E3.csv
+- MATRIZ_AMPLIADA_E3.csv
 
-Se estableció PYTHONPATH=/app en la configuración de los servicios Python.
+## 6. Resultados observados
 
-Resultado posterior: servicios iniciados, autenticación y pruebas HTTP funcionando.
+| Conjunto | Aprobadas | Fallidas | Bloqueadas |
+| :--- | :---: | :---: | :---: |
+| Seguridad de Vault | 8 | 0 | 0 |
+| MongoDB y ActiveMQ | 7 | 0 | 0 |
+| Conectividad | 5 | 0 | 0 |
+| Integración principal | 14 | 0 | 0 |
+| Suite ampliada | 24 | 0 | 0 |
+| Auditoría de seguridad | 11 | 0 | 0 |
+| Auditoría de límites | 7 | 0 | 0 |
+| Auditoría de recuperación | 4 | 0 | 0 |
+| Persistencia visual | 8 | 0 | 0 |
+| Total | 88 | 0 | 0 |
 
-### INC03 — Presentación de errores de validación
+El total reúne los últimos resultados de cada conjunto y puede contener escenarios relacionados o repetidos.
 
-Durante el registro, una respuesta HTTP 422 se presentó como [object Object].
+La auditoría de siete controles de infraestructura fue ejecutada antes de la última rotación de secretos.
 
-Un registro posterior devolvió HTTP 201 y fue persistido correctamente. La presentación del error 422 permanece como incidencia abierta, sin corrección validada.
+La regresión del cliente JavaScript verificó siete solicitudes simuladas y la representación de errores HTTP 422.
 
-### INC04 — Verificación de correo DEMO
+Los registros históricos fallidos y bloqueados permanecen disponibles.
 
-Se registró una notificación en modo DEMO sin entrega externa.
+El detalle de archivos, versiones y resultados se encuentra en CONSOLIDADO_VALIDACION_FINAL.md y REGISTRO_EJECUCIONES_E3.md.
 
-Los logs mostraron una verificación HTTP 200 y un intento posterior HTTP 404. No se acredita recepción de correo real ni validación de existencia del buzón.
+## 7. Recorridos visuales y persistencia
 
-## 6. Indicadores e interpretación
+| Entorno | Pedido | Pago | Total CLP | Estado |
+| :--- | :--- | :--- | :---: | :--- |
+| Escritorio | ORD-087457C9D2D5 | PAY-A0D182291F5A | 24910 | listo |
+| Móvil emulado | ORD-2881799A1C5C | PAY-1E2459B53878 | 13800 | pagado |
 
-La aprobación observada en RUN01 fue 5/5 = 100%.
+El recorrido de escritorio incluye evidencia de creación de pedido, solicitud de pago, consulta GraphQL, confirmación administrativa, transición de estado y comprobante.
 
-La aprobación observada en RUN02 fue 24/24 = 100%, con cero fallos y cero bloqueos registrados.
+La prueba móvil se realizó mediante emulación de 390 x 844 en Brave.
 
-Estos indicadores representan el resultado de las pruebas ejecutadas, no el porcentaje completo de requisitos satisfechos ni una calificación académica.
+Las compras corresponden a operaciones distintas realizadas con el mismo cliente.
 
-Para calcular cobertura del diseño, ejecución total del plan y logro demostrado global se requiere reconciliar la totalidad de requisitos, criterios, pruebas, ejecuciones y evidencias de las matrices. No se declara un valor sin esa conciliación.
+La comprobación independiente de MongoDB confirmó los pedidos, pagos asociados y un registro de evento consumido por cada compra.
 
-## 7. Limitaciones
+Los ocho controles de persistencia fueron aprobados.
 
-- El entorno es local y académico.
-- El pago está simulado.
-- El comprobante comercial no es una boleta tributaria del SII.
-- El correo DEMO no representa entrega externa.
-- El radio de despacho utiliza una aproximación en línea recta.
-- Vault utiliza modo de desarrollo.
-- La mensajería no garantiza entrega transaccional fuerte en todos los escenarios.
-- El alcance de las pruebas no demuestra rendimiento ni seguridad de producción.
-- La repetición independiente de todos los flujos y la validación móvil requieren evidencia adicional.
+## 8. Trazabilidad
 
-La ausencia de analítica externa y gRPC se fundamenta en la decisión de aplicabilidad documentada.
+### Escritorio
 
-## 8. Conclusiones
+Identificador de operación:
 
-En el entorno evaluado se comprobó la comunicación entre frontend, Gateway, Auth Service y microservicios privados, así como la persistencia de un pedido y un pago simulado.
+df3ddbfd-1539-4f72-b0b3-fde0f342639a
 
-Las 24 pruebas ampliadas registraron los resultados HTTP esperados, incluyendo controles de autenticación, autorización, duplicados, concurrencia, límites de entrega, GraphQL y pagos.
+### Móvil
 
-Las conclusiones se restringen a estas ejecuciones. No se afirma que el sistema esté preparado para producción, cumpla procesos tributarios reales o integre proveedores externos de correo y pago.
+Identificador de operación:
 
-El expediente de entrega incorpora scripts reproducibles, matrices, protocolos, resultados de ejecución y documentación de incidencias. La grabación y sus capturas correlacionadas deben incorporarse a este expediente al completarse.
+d8054fb7-5c90-41cd-9481-2a050a9196a0
 
-## 9. Reproducción y evidencias
+Ambas operaciones aparecen en los registros de Gateway, Auth, Payments, Orders y Events Consumer.
 
-Para reproducir la integración se debe utilizar el README principal, preparar un .env local, levantar Docker Compose, ejecutar el preflight y posteriormente la suite ampliada.
+Se observó lectura de secretos desde Vault, introspección autorizada, confirmación del pago, publicación STOMP, registro de notificación DEMO y persistencia del evento consumido.
 
-Las evidencias se almacenan en:
+Las evidencias principales son:
 
-`docs/evaluacion/evidencias/`
+- evidencias/TRAZABILIDAD_VISUAL_20261203_215300.txt
+- evidencias/PERSISTENCIA_VISUAL_20261203_214829.txt
+- evidencias/E3_capturas_finales/
 
-El índice de ejecuciones se mantiene en:
+La correlación fue comprobada en el backend.
 
-`docs/evaluacion/REGISTRO_EJECUCIONES_E3.md`
+La cabecera X-Operacion del navegador no se vinculó directamente a estas dos operaciones en las capturas finales.
 
-No se incluyen credenciales reales, contraseñas, tokens ni datos personales en las evidencias publicadas.
+## 9. Recuperación y consistencia
+
+La auditoría de recuperación utilizó el pedido ORD-62D6E688C2AD por 13800 CLP.
+
+Durante la interrupción de ActiveMQ, el pedido y su pago permanecieron confirmados.
+
+El sistema registró el fallo de publicación.
+
+Después de recuperar el broker se observó un evento consumido y persistido.
+
+Un reintento posterior no produjo registros duplicados.
+
+La consulta de ventas coincidió con la lectura independiente de MongoDB, registrando tres pedidos pagados por 41400 CLP durante el período consultado.
+
+Estos importes corresponden al momento de ejecución de la auditoría.
+
+## 10. Incidencias y aprendizaje
+
+Las ejecuciones permitieron identificar y corregir problemas de arranque, configuración y permisos.
+
+Entre las principales incidencias se encuentran:
+
+- Inicialización del entorno Docker.
+- Descarga de imágenes base.
+- Respuestas transitorias de Gateway y GraphQL.
+- Presentación de errores HTTP 422 en JavaScript.
+- Autenticación insuficiente de ActiveMQ.
+- Ausencia de autenticación en MongoDB.
+- Permisos excesivos de las credenciales de integración.
+- Referencias de las auditorías al contenedor Auth.
+- Advertencia de Vault por el uso de identificadores personalizados.
+
+Las correcciones se contrastaron mediante nuevas ejecuciones.
+
+Las causas exactas de algunas interrupciones transitorias de conectividad no fueron determinadas.
+
+El historial de incidencias y los reportes originales se mantienen disponibles para revisión.
+
+## 11. Indicadores
+
+### Cobertura de diseño
+
+Las matrices identifican 13 requisitos y sus referencias a criterios y pruebas.
+
+La cobertura completa de criterios debe calcularse mediante la conciliación individual de cada requisito.
+
+### Ejecución del plan
+
+La ejecución se calcula dividiendo las pruebas ejecutadas, aprobadas y fallidas, por las pruebas planificadas.
+
+Los casos bloqueados o no ejecutados deben mantenerse diferenciados.
+
+### Aprobación observada
+
+Los últimos resultados de los nueve conjuntos registran 88 comprobaciones aprobadas y ninguna fallida.
+
+La aprobación observada en ese conjunto consolidado es del 100 por ciento.
+
+Este resultado no representa todas las ejecuciones históricas ni la cobertura completa del sistema.
+
+### Logro demostrado
+
+El logro demostrado se determina mediante requisitos respaldados por sus criterios, ejecuciones y evidencias correspondientes.
+
+No se equipara automáticamente con la aprobación de las suites.
+
+La conciliación definitiva queda registrada en las matrices y el consolidado de validación.
+
+## 12. Limitaciones
+
+- El despliegue corresponde a un entorno local.
+- Vault opera en modo de desarrollo.
+- Las comunicaciones internas no utilizan TLS.
+- Los pagos son simulados.
+- El correo DEMO no acredita entrega externa.
+- Los comprobantes no constituyen documentos tributarios.
+- El radio de despacho se calcula mediante distancia aproximada en línea recta.
+- La disponibilidad no representa reservas cuantitativas de inventario.
+- La mensajería no garantiza entrega transaccional en todos los escenarios.
+- La validación móvil utiliza emulación.
+- Las compras visuales finales utilizaron el mismo cliente.
+- La instalación independiente debe comprobarse antes de publicar la versión definitiva.
+
+La ausencia de gRPC y de un servicio analítico independiente se fundamenta en ADR_Analitica_y_Comunicacion.md.
+
+## 13. Conclusión
+
+Los resultados respaldan la integración de los componentes de Tokyo Noodles y la continuidad de sus operaciones después de fortalecer la infraestructura.
+
+Las pruebas demostraron restricciones de acceso, conservación de registros, idempotencia, validación de límites y recuperación de mensajería.
+
+La comparación anterior y posterior a las modificaciones permitió verificar mejoras concretas en Vault, MongoDB y ActiveMQ.
+
+La aplicación mantiene las limitaciones propias de un entorno local y no se presenta como una implementación certificada para producción.
+
+La versión definitiva deberá incluir el código correspondiente, instrucciones de instalación reproducibles, resultados originales, matrices de trazabilidad y material audiovisual complementario.
+
+## Actualizaci?n de validaci?n complementaria
+
+Se incorporan los resultados posteriores del [cierre complementario](CIERRE_COMPLEMENTARIO_E3.md), incluyendo sus evidencias, incidencias y limitaciones.
+
+Los resultados actualizados complementan las ejecuciones hist?ricas descritas en este documento. Para el estado t?cnico de cierre se deben consultar las matrices actualizadas y el informe complementario.

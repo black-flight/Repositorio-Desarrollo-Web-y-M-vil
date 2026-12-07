@@ -6,7 +6,7 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
 
         visitante = person "Visitante" "Consulta el sitio web, el menu y las promociones."
 
-        cliente = person "Cliente de la API" "Realiza solicitudes autenticadas de catalogo, perfil, pedidos y pagos."
+        cliente = person "Cliente" "Consulta el catálogo y realiza solicitudes autenticadas de perfil, pedidos y pagos."
 
         administrador = person "Administrador" "Utiliza operaciones administrativas protegidas."
 
@@ -18,7 +18,7 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
             tags "SistemaPrincipal"
 
 
-            frontend = container "Frontend responsivo" "Interfaz web de catálogo, promociones, login y carrito; consume el API Gateway mediante fetch, Bearer y X-Operacion y codigo_compra en JSON." "PHP, HTML, CSS y JavaScript" {
+            frontend = container "Frontend responsivo" "Interfaz web de catálogo, promociones, login y carrito; consume el API Gateway mediante fetch, Bearer y X-Operacion y codigo_compra en JSON." "PHP, HTML, CSS, JavaScript y Bootstrap" {
                 tags "Frontend"
             }
 
@@ -34,7 +34,7 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
                     tags "Componente"
                 }
 
-                secretos = component "Cliente Vault" "Recupera las credenciales internas desde el almacenamiento KV v2." "HTTPX" {
+                secretos = component "Cliente Vault" "Recupera secretos KV v2 mediante un token generado por Vault, con politica de lectura y archivo privado montado en modo de solo lectura." "HTTPX" {
                     tags "Componente"
                 }
 
@@ -52,27 +52,27 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
             }
 
 
-            auth = container "Auth Service" "Administra usuarios, credenciales, roles, sesiones, expiracion e introspeccion de tokens." "Python, FastAPI, Motor y MongoDB" {
+            auth = container "Auth Service" "Administra usuarios, credenciales, roles, sesiones, expiracion e introspeccion de tokens." "Python, FastAPI y MongoDB" {
                 tags "Seguridad"
             }
 
 
-            inventory = container "Inventory" "Administra el catalogo de productos, sus precios, disponibilidad y operaciones de mantenimiento." "Python, FastAPI, Motor y MongoDB" {
+            inventory = container "Inventory" "Administra el catalogo de productos, sus precios, disponibilidad y operaciones de mantenimiento." "Python, FastAPI y MongoDB" {
                 tags "Microservicio"
             }
 
 
-            clients = container "Clients" "Gestiona los perfiles y datos personales de clientes, con controles de identidad y propiedad del recurso." "Python, FastAPI, Motor y MongoDB" {
+            clients = container "Clients" "Gestiona los perfiles y datos personales de clientes, con controles de identidad y propiedad del recurso." "Python, FastAPI y MongoDB" {
                 tags "Microservicio"
             }
 
 
-            orders = container "Orders" "Registra pedidos, consulta los precios oficiales, calcula totales y controla las transiciones de estado." "Python, FastAPI, Motor y MongoDB" {
+            orders = container "Orders" "Registra pedidos, calcula totales con precios oficiales, valida el radio de delivery, evita duplicados por codigo_compra y publica order.paid tras confirmar el pago." "Python, FastAPI y MongoDB" {
                 tags "Microservicio"
             }
 
 
-            payments = container "Payments" "Administra solicitudes de pago persistentes y la confirmacion simulada protegida del entorno local." "Python, FastAPI, Motor y MongoDB" {
+            payments = container "Payments" "Administra solicitudes de pago persistentes y su unicidad por pedido; permite confirmación simulada protegida y registra notificaciones de comprobante en modo DEMO cuando no hay proveedor externo." "Python, FastAPI y MongoDB" {
                 tags "Microservicio"
             }
 
@@ -82,18 +82,18 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
             }
 
 
-            mongo = container "MongoDB" "Persiste productos, clientes, pedidos, pagos, usuarios y sesiones en colecciones separadas de tokyo_noodles_eval2." "MongoDB" {
+            mongo = container "MongoDB" "Persiste los datos de negocio en tokyo_noodles_eval2 con autenticacion obligatoria, usuarios independientes y permisos por coleccion." "MongoDB" {
                 tags "Datos"
             }
 
 
-            mensajeria = container "Scripts de mensajeria" "Productor y consumidor STOMP independientes de las operaciones transaccionales del backend." "Python y STOMP" {
-                tags "Complementario"
+            eventsConsumer = container "Events Consumer" "Consume eventos order.paid publicados por Orders mediante ActiveMQ y registra cada event_id una sola vez en MongoDB; no confirma directamente el consumo al publicador." "Python y STOMP" {
+                tags "Mensajeria"
             }
         }
 
 
-        vault = softwareSystem "HashiCorp Vault" "Administrador de secretos utilizado en el entorno local con KV v2." {
+        vault = softwareSystem "HashiCorp Vault" "Administrador KV v2 en modo desarrollo. Vault Init configura secretos, politica de lectura y token restringido para Gateway." {
             tags "Infraestructura"
         }
 
@@ -102,7 +102,7 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
             tags "Infraestructura"
         }
 
-        broker = softwareSystem "ActiveMQ" "Broker utilizado por los mensajeria directa posterior a pago STOMP." {
+        broker = softwareSystem "ActiveMQ" "Broker persistente que exige autenticacion STOMP y entrega eventos order.paid a Events Consumer." {
             tags "Infraestructura"
         }
 
@@ -119,12 +119,12 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
 
         operador -> tokyo.gateway "Realiza pruebas y verifica endpoints" "HTTP/JSON"
 
-        operador -> tokyo.mensajeria "Observa logs y estado STOMP" "Terminal"
+        operador -> tokyo.eventsConsumer "Observa logs y estado STOMP" "Terminal"
 
 
         tokyo.gateway -> vault "Obtiene secretos de integracion en KV v2" "HTTP"
 
-        tokyo.gateway -> tokyo.auth "Inicia y cierra sesiones; introspecta tokens" "HTTP/JSON"
+        tokyo.gateway -> tokyo.auth "Registra usuarios, inicia y cierra sesiones; introspecta tokens" "HTTP/JSON"
 
         tokyo.gateway -> tokyo.inventory "Consulta y administra productos" "HTTP/JSON"
 
@@ -146,25 +146,27 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
 
         tokyo.payments -> tokyo.orders "Consulta importes oficiales y solicita transiciones de pago protegidas" "HTTP/JSON"
 
+        tokyo.payments -> tokyo.clients "Consulta el perfil del cliente asociado al pago" "HTTP/JSON"
+
         tokyo.graphql -> tokyo.orders "Consulta un pedido bajo control de propiedad" "HTTP/JSON"
 
         tokyo.graphql -> tokyo.inventory "Consulta el catalogo para incorporar disponibilidad actual" "HTTP/JSON"
 
 
-        tokyo.auth -> tokyo.mongo "Persiste usuarios y hashes de sesiones" "Motor"
+        tokyo.auth -> tokyo.mongo "Persiste usuarios y hashes de sesiones" "Driver MongoDB para Python"
 
-        tokyo.inventory -> tokyo.mongo "Lee y modifica productos" "Motor"
+        tokyo.inventory -> tokyo.mongo "Lee y modifica productos" "Driver MongoDB para Python"
 
-        tokyo.clients -> tokyo.mongo "Lee y modifica perfiles" "Motor"
+        tokyo.clients -> tokyo.mongo "Lee y modifica perfiles" "Driver MongoDB para Python"
 
-        tokyo.orders -> tokyo.mongo "Lee y modifica pedidos" "Motor"
+        tokyo.orders -> tokyo.mongo "Lee y modifica pedidos" "Driver MongoDB para Python"
 
-        tokyo.payments -> tokyo.mongo "Lee y modifica solicitudes de pago" "Motor"
+        tokyo.payments -> tokyo.mongo "Lee y modifica solicitudes de pago" "Driver MongoDB para Python"
 
 
         tokyo.orders -> broker "Publica order.paid después de pago" "STOMP"
-        broker -> tokyo.mensajeria "Entrega mensaje al consumidor" "STOMP"
-        tokyo.mensajeria -> tokyo.mongo "Persiste una recepción por event_id" "Motor"
+        broker -> tokyo.eventsConsumer "Entrega mensaje al consumidor" "STOMP"
+        tokyo.eventsConsumer -> tokyo.mongo "Persiste una recepción por event_id" "Driver MongoDB para Python"
 
 
         tokyo.gateway.entrada -> tokyo.gateway.autenticacion "Deriva solicitudes que necesitan identidad"
@@ -256,7 +258,7 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
                 color #FFFFFF
             }
 
-            element "Complementario" {
+            element "Mensajeria" {
                 background #66798C
                 color #FFFFFF
             }

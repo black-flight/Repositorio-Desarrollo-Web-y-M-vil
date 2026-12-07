@@ -1,0 +1,213 @@
+{
+  "run_id": "be7a0cb5-cd6e-4a37-bdc6-c5fd43bc201c",
+  "fecha": "2026-12-06T16:13:30.958723-03:00",
+  "proyecto": "tokyo-noodles-limpio",
+  "alcance": "HTTP real y consulta independiente a MongoDB",
+  "contexto": {
+    "orders_sha256": "e72e5f64416ca0a80a69096e9ee90257f0bbd66044413ae7c632b31085348422",
+    "productos_catalogo": [
+      [
+        "1",
+        2,
+        13800,
+        27600
+      ],
+      [
+        "2",
+        3,
+        14200,
+        42600
+      ]
+    ],
+    "total_esperado": 70200,
+    "cliente_id": "USR-424129803",
+    "pedidos_iniciales": 0,
+    "pedidos_finales": 2
+  },
+  "planificadas": 8,
+  "conteos": {
+    "APROBADA": 8,
+    "FALLIDA": 0,
+    "BLOQUEADA": 0
+  },
+  "interrupcion": null,
+  "logout_correcto": true,
+  "resultados": [
+    {
+      "id": "INT-R04-01",
+      "codigo_compra": "d88c9737-0af2-44be-9756-c381fa2edc7f",
+      "http_esperado": 201,
+      "http_observado": 201,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": null,
+      "operacion_id": "1c149007-7499-4ee0-97bd-03e26c0d378e",
+      "respuesta": {
+        "id": "ORD-78C5D339A919",
+        "total": 70200,
+        "estado": "pendiente_pago",
+        "items": [
+          [
+            "1",
+            2,
+            13800,
+            27600
+          ],
+          [
+            "2",
+            3,
+            14200,
+            42600
+          ]
+        ],
+        "delivery_distance_km": null
+      },
+      "documentos_mongo": 1,
+      "mongo": [
+        {
+          "id": "ORD-78C5D339A919",
+          "items": [
+            {
+              "product_id": "1",
+              "nombre": "Shio Ramen",
+              "cantidad": 2,
+              "precio_unitario": 13800,
+              "subtotal": 27600
+            },
+            {
+              "product_id": "2",
+              "nombre": "Miso Ramen",
+              "cantidad": 3,
+              "precio_unitario": 14200,
+              "subtotal": 42600
+            }
+          ],
+          "total": 70200,
+          "estado": "pendiente_pago",
+          "delivery_distance_km": null,
+          "codigo_compra": "d88c9737-0af2-44be-9756-c381fa2edc7f"
+        }
+      ]
+    },
+    {
+      "id": "INT-R04-02",
+      "codigo_compra": "f48600c7-dd05-4897-b808-5561b0bac943",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": null,
+      "operacion_id": "d0056fcd-ff8c-4a47-b3e4-59ba109b0a55",
+      "documentos_mongo": 0,
+      "mongo": []
+    },
+    {
+      "id": "INT-R04-03",
+      "codigo_compra": "1fa0b72d-b9f9-42bf-8bca-a80bbd5016e5",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": null,
+      "operacion_id": "4be6bcfd-65a3-43b5-9ffc-d891fbf9b0f4",
+      "documentos_mongo": 0,
+      "mongo": []
+    },
+    {
+      "id": "INT-R04-04",
+      "codigo_compra": "305425df-de44-4aef-aa5d-c2f026adcb2a",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": null,
+      "operacion_id": "af44348c-1a31-4e96-b4a1-838217362f38",
+      "documentos_mongo": 0,
+      "mongo": []
+    },
+    {
+      "id": "INT-R07-01",
+      "codigo_compra": "a4e28104-67e1-461c-84ce-e3168c1cba03",
+      "http_esperado": 201,
+      "http_observado": 201,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": 2.999,
+      "operacion_id": "f2dd23d2-7483-44b1-b8d2-3d8fefd2a78e",
+      "respuesta": {
+        "id": "ORD-5E1F17A3D6EB",
+        "total": 70200,
+        "estado": "pendiente_pago",
+        "items": [
+          [
+            "1",
+            2,
+            13800,
+            27600
+          ],
+          [
+            "2",
+            3,
+            14200,
+            42600
+          ]
+        ],
+        "delivery_distance_km": 2.999
+      },
+      "documentos_mongo": 1,
+      "mongo": [
+        {
+          "id": "ORD-5E1F17A3D6EB",
+          "items": [
+            {
+              "product_id": "1",
+              "nombre": "Shio Ramen",
+              "cantidad": 2,
+              "precio_unitario": 13800,
+              "subtotal": 27600
+            },
+            {
+              "product_id": "2",
+              "nombre": "Miso Ramen",
+              "cantidad": 3,
+              "precio_unitario": 14200,
+              "subtotal": 42600
+            }
+          ],
+          "total": 70200,
+          "estado": "pendiente_pago",
+          "delivery_distance_km": 2.999,
+          "codigo_compra": "a4e28104-67e1-461c-84ce-e3168c1cba03"
+        }
+      ]
+    },
+    {
+      "id": "INT-R07-02",
+      "codigo_compra": "62c93c84-5291-459f-ab4e-cefa058f6545",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": 3.001,
+      "operacion_id": "b3264302-fec5-4b33-9d2f-439a349943bc",
+      "documentos_mongo": 0,
+      "mongo": []
+    },
+    {
+      "id": "INT-R07-03",
+      "codigo_compra": "8b5ebf56-acd8-4d1c-b134-99cf9881ed2b",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": null,
+      "operacion_id": "27c5eaf1-05b1-4774-8197-d769f8c82f1e",
+      "documentos_mongo": 0,
+      "mongo": []
+    },
+    {
+      "id": "INT-R07-04",
+      "codigo_compra": "ae131d75-7c38-43b3-9649-1c3dfaaab4b2",
+      "http_esperado": 422,
+      "http_observado": 422,
+      "estado": "APROBADA",
+      "distancia_objetivo_km": null,
+      "operacion_id": "0c085814-90cc-42bc-bd37-a0e585c075cf",
+      "documentos_mongo": 0,
+      "mongo": []
+    }
+  ]
+}

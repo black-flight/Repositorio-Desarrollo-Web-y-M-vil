@@ -1,0 +1,280 @@
+{
+  "evaluacion": "E3 ampliada",
+  "run_id": "e1ed8c16-40bb-43ef-b612-ac38deac2ff3",
+  "fecha_utc": "2026-12-04T00:19:35.839181+00:00",
+  "tipo": "HTTP real contra servicios iniciados, no sustituye E2E desde navegador",
+  "version": "Adjuntar commit o hash de ZIP al registro de la ejecución",
+  "resultados": [
+    {
+      "id": "P15",
+      "descripcion": "Alta Auth + perfil Clients",
+      "estado": "APROBADA",
+      "esperado_http": [
+        201
+      ],
+      "observado_http": 201,
+      "operacion_id": "95111ffc-66c8-4d90-9de7-79d6564631ae",
+      "observacion": ""
+    },
+    {
+      "id": "P16",
+      "descripcion": "Login del nuevo usuario",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "b4a318c9-50c0-4aa9-b0dd-13313370e739",
+      "observacion": ""
+    },
+    {
+      "id": "P17",
+      "descripcion": "Perfil persistente propio",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "2e92b597-5aef-408c-ac76-de8b8482e8dc",
+      "observacion": "id_coincide=True"
+    },
+    {
+      "id": "P18",
+      "descripcion": "Perfil sin sesión rechazado",
+      "estado": "APROBADA",
+      "esperado_http": [
+        401
+      ],
+      "observado_http": 401,
+      "operacion_id": "f71fd1ec-1c48-4a2c-9ab1-6813c8d4aca6",
+      "observacion": ""
+    },
+    {
+      "id": "P19",
+      "descripcion": "Cliente no puede administrar estados",
+      "estado": "APROBADA",
+      "esperado_http": [
+        403
+      ],
+      "observado_http": 403,
+      "operacion_id": "35d5237f-5438-4fa6-96e6-442fb447288e",
+      "observacion": ""
+    },
+    {
+      "id": "P20",
+      "descripcion": "Creación de pedido en Orders",
+      "estado": "APROBADA",
+      "esperado_http": [
+        201
+      ],
+      "observado_http": 201,
+      "operacion_id": "50d34f31-6f25-42bd-970d-adca8c02d273",
+      "observacion": ""
+    },
+    {
+      "id": "P21",
+      "descripcion": "Código de compra en Mongo (reintento)",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "fb49274c-63df-4437-813c-0ba72b3dc419",
+      "observacion": "mismo_id=True"
+    },
+    {
+      "id": "P22",
+      "descripcion": "Código de compra rechaza contenido distinto",
+      "estado": "APROBADA",
+      "esperado_http": [
+        409
+      ],
+      "observado_http": 409,
+      "operacion_id": "076642cd-a580-4ea1-b921-0e81e30d190c",
+      "observacion": ""
+    },
+    {
+      "id": "P23",
+      "descripcion": "Lectura independiente de persistencia",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "6c2e7d25-8a1a-484e-ae1b-75dab5f7bdbf",
+      "observacion": ""
+    },
+    {
+      "id": "P24",
+      "descripcion": "Solicitud de pago vinculada a Orders",
+      "estado": "APROBADA",
+      "esperado_http": [
+        201
+      ],
+      "observado_http": 201,
+      "operacion_id": "f7c797eb-f21d-4c02-85fc-130db8befadc",
+      "observacion": ""
+    },
+    {
+      "id": "P25",
+      "descripcion": "Unicidad de pago por pedido",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200,
+        201
+      ],
+      "observado_http": 201,
+      "operacion_id": "3cb03411-3fae-4d0e-9c73-d0a8c862d001",
+      "observacion": "mismo_id=True"
+    },
+    {
+      "id": "P26",
+      "descripcion": "Usuario no confirma pagos de prueba",
+      "estado": "APROBADA",
+      "esperado_http": [
+        403
+      ],
+      "observado_http": 403,
+      "operacion_id": "12ca4c02-5836-4522-a050-d0f6a2d536b9",
+      "observacion": ""
+    },
+    {
+      "id": "P27",
+      "descripcion": "Fuera de radio 3 km rechazado",
+      "estado": "APROBADA",
+      "esperado_http": [
+        422
+      ],
+      "observado_http": 422,
+      "operacion_id": "1705ecaa-336d-4bbb-8e54-4ad903c79e47",
+      "observacion": ""
+    },
+    {
+      "id": "P28",
+      "descripcion": "Dentro de radio 3 km crea pedido",
+      "estado": "APROBADA",
+      "esperado_http": [
+        201
+      ],
+      "observado_http": 201,
+      "operacion_id": "ae11255e-ed44-463f-b471-387d3b49883b",
+      "observacion": ""
+    },
+    {
+      "id": "P39",
+      "descripcion": "Compras concurrentes un solo documento",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200,
+        201
+      ],
+      "observado_http": 201,
+      "operacion_id": "2bdc6147-2162-42c7-8c94-63ba346e62f4",
+      "observacion": "concurrent_status=[200, 201] mismo_id=True documentos=1"
+    },
+    {
+      "id": "P29",
+      "descripcion": "Lectura GraphQL Orders + Inventory",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "7a9ab97d-32b5-4e1a-b69d-57efe1f0fde5",
+      "observacion": ""
+    },
+    {
+      "id": "P30",
+      "descripcion": "Login administrativo",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "0052eaae-eb0e-4546-add0-9797d80aa284",
+      "observacion": ""
+    },
+    {
+      "id": "P31",
+      "descripcion": "Confirmación simulada de pago protegida",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "bb761a33-596c-49a9-8777-5ee0b76ebe47",
+      "observacion": ""
+    },
+    {
+      "id": "P32",
+      "descripcion": "Persistencia del estado pagado",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "3d554cd3-a96e-44b1-8722-468839ce1d6e",
+      "observacion": "estado=pagado"
+    },
+    {
+      "id": "P33",
+      "descripcion": "Comprobante comercial no tributario",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "2a8cbcf0-7831-46f1-91c8-9eb97154df8b",
+      "observacion": "tipo=COMPROBANTE_COMERCIAL_NO_TRIBUTARIO"
+    },
+    {
+      "id": "P34",
+      "descripcion": "Reporte de ventas de administrador",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "b2efe1e4-480b-479d-bda7-b2403abf0eae",
+      "observacion": ""
+    },
+    {
+      "id": "P35",
+      "descripcion": "Estado del publicador ActiveMQ",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "c2af2a2d-dd0e-4a79-af0a-fc7ad8bd0010",
+      "observacion": ""
+    },
+    {
+      "id": "P36",
+      "descripcion": "Logout cuenta nueva",
+      "estado": "APROBADA",
+      "esperado_http": [
+        200
+      ],
+      "observado_http": 200,
+      "operacion_id": "d2edd311-1a20-4b62-9d3e-5e006b37c4d1",
+      "observacion": ""
+    },
+    {
+      "id": "P37",
+      "descripcion": "Revocación efectiva",
+      "estado": "APROBADA",
+      "esperado_http": [
+        401
+      ],
+      "observado_http": 401,
+      "operacion_id": "db186e41-ee0b-4850-9547-2851e06d6791",
+      "observacion": ""
+    }
+  ],
+  "conteos": {
+    "APROBADA": 24,
+    "FALLIDA": 0,
+    "BLOQUEADA": 0
+  }
+}

@@ -1,0 +1,30 @@
+=== DIAGNOSTICO AUTH HTTP 503 ===
+Fecha: 2026-12-04T12:30:37.109983-03:00
+Proyecto: tokyo-noodles-limpio
+OK | Instalacion principal detenida
+
+=== 1. ESTADO DE SERVICIOS ===
+gateway | activo=True
+auth | activo=True
+mongo | activo=True
+
+=== 2. COMUNICACION GATEWAY - AUTH ===
+{"http": 200, "elapsed_ms": 21244.6}
+
+=== 3. AUTH - MONGODB Y CUENTA ADMIN ===
+mongo_ping: True
+usuario_existe: True
+usuario_activo: True
+rol_admin: True
+clave_local_coincide: True
+clave_entorno_coincide: True
+elapsed_ms: 3034.3
+
+=== 4. LOGIN ADMINISTRATIVO REAL ===
+Error de transporte: ReadTimeout
+
+=== RESULTADO FINAL ===
+Login correcto: False
+Identidad administrativa: False
+Sesion cerrada: False
+Resultado: REVISAR

@@ -1,9 +1,9 @@
 
 # Registro de ejecuciones — Evaluación 3
 
-**Proyecto:** Tokyo Noodles
-**Fecha:** 23 de noviembre de 2026
-**Entorno:** Windows, Docker Compose, Python 3.14.3 y navegador Brave.
+**Proyecto:** Tokyo Noodles\
+**Fecha:** 23 de noviembre de 2026\
+**Entorno:** Windows, Docker Compose, Python 3.14.3 y navegador Brave.\
 **Versión:** copia local de TokyoNoodles-Evaluacion3 con correcciones de Compose y frontend. Commit definitivo pendiente de registrar.
 
 ## 1. Ejecuciones realizadas
@@ -84,3 +84,78 @@ No se borran resultados fallidos ni se atribuyen pruebas de una versión anterio
 - Hash del commit final publicado en GitHub.
 
 La matriz de trazabilidad y los protocolos de prueba se encuentran en esta misma carpeta.
+
+## Actualización del 3 de diciembre de 2026
+
+### Fortalecimiento de infraestructura y regresión
+
+Se incorporó autenticación obligatoria en MongoDB y ActiveMQ, permisos diferenciados por colección, distribución selectiva de secretos y una política restringida de acceso a Vault.
+
+Los secretos internos fueron renovados. El token de Gateway es generado automáticamente por Vault y se obtiene desde un volumen de solo lectura.
+
+### Resultados observados
+
+| Conjunto | Aprobadas | Fallidas | Bloqueadas |
+| :--- | :---: | :---: | :---: |
+| Vault | 8 | 0 | 0 |
+| MongoDB y ActiveMQ | 7 | 0 | 0 |
+| Conectividad | 5 | 0 | 0 |
+| Integración | 14 | 0 | 0 |
+| Suite ampliada | 24 | 0 | 0 |
+| Seguridad | 11 | 0 | 0 |
+| Límites | 7 | 0 | 0 |
+| Recuperación | 4 | 0 | 0 |
+| Persistencia visual | 8 | 0 | 0 |
+
+El cliente JavaScript verificó adicionalmente siete solicitudes simuladas y la representación de errores HTTP 422.
+
+Los resultados corresponden a distintas ejecuciones. Los siete controles de infraestructura fueron realizados antes de la última rotación de secretos.
+
+Los registros fallidos y bloqueados anteriores se conservan.
+
+### Trazabilidad de compras
+
+| Entorno | Pedido | Pago | Total CLP |
+| :--- | :--- | :--- | :---: |
+| Escritorio | ORD-087457C9D2D5 | PAY-A0D182291F5A | 24910 |
+| Móvil emulado | ORD-2881799A1C5C | PAY-1E2459B53878 | 13800 |
+
+Identificador de operación de escritorio:
+
+`df3ddbfd-1539-4f72-b0b3-fde0f342639a`
+
+Identificador de operación móvil:
+
+`d8054fb7-5c90-41cd-9481-2a050a9196a0`
+
+Ambos identificadores aparecen en los registros de Gateway, Auth, Payments, Orders y Events Consumer.
+
+Se comprobó la lectura de secretos desde Vault, confirmación del pago, publicación STOMP, registro de notificación DEMO y consumo de un evento por pedido.
+
+La consulta independiente de MongoDB confirmó los pedidos, pagos y eventos asociados.
+
+### Evidencias de referencia
+
+- CONSOLIDADO_VALIDACION_FINAL.md
+- evidencias/TRAZABILIDAD_VISUAL_20261203_215300.txt
+- evidencias/PERSISTENCIA_VISUAL_20261203_214829.txt
+- evidencias/E3_capturas_finales/
+
+Las compras se realizaron mediante operaciones distintas con el mismo cliente. La prueba móvil corresponde a emulación de 390 x 844.
+
+La versión publicada y la instalación independiente permanecen pendientes de comprobación.
+
+## Actualizacion de cierre y reproducibilidad
+
+Consultar [Cierre de validacion](CIERRE_VALIDACION_E3.md)
+para los indicadores finales, resultados comparativos,
+incidencias, limitaciones y evidencias de recuperacion.
+
+La instalacion independiente reprodujo 65/65 controles
+de las seis suites comparables.
+
+La recuperacion de la instalacion principal registro
+5/5 comprobaciones de conectividad y 8/8 comprobaciones
+de persistencia de los pedidos seleccionados.
+
+Los registros anteriores se conservan como historial.

@@ -1,0 +1,54 @@
+﻿Fecha de captura: 2026-11-27T23:49:07.7255072-03:00
+Navegador: Brave
+Viewport: 1713 x 1146
+Operacion: 5f9a92ef-abd3-4339-9477-e182de2e196f
+Tipo de pago: SIMULADO
+
+=== LOGS CORRELACIONADOS ===
+events-consumer-1  | 2026-11-28 02:46:19,297 INFO operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f event_id=ORDER_PAID:ORD-69EF06D0B7EB processing=stored_once
+auth-1             | 2026-11-28 02:46:07,074 INFO tokyo_noodles.auth operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=auth action=introspect active=true user_id=USR-003
+auth-1             | 2026-11-28 02:46:07,075 INFO tokyo_noodles operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=auth-service method=POST path=/introspect status=200
+gateway-1          | 2026-11-28 02:46:07,056 INFO tokyo_noodles.gateway operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=vault action=kv_read path=secret/data/gateway status=ok
+gateway-1          | 2026-11-28 02:46:07,077 INFO tokyo_noodles.gateway operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=auth action=introspect authorized=True
+gateway-1          | 2026-11-28 02:46:07,124 INFO tokyo_noodles.gateway operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=vault action=kv_read path=secret/data/gateway status=ok
+gateway-1          | 2026-11-28 02:46:15,944 INFO tokyo_noodles operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=api-gateway method=POST path=/api/payments/PAY-1D5F34BA9558/test-confirm status=200
+payments-1         | 2026-11-28 02:46:15,123 INFO tokyo_noodles.payments operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f db=mongo action=confirm_payment payment_id=PAY-1D5F34BA9558
+payments-1         | 2026-11-28 02:46:15,939 INFO tokyo_noodles.notifications operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=notifications tipo=comprobante_compra modo=demo estado=registrado_demo_sin_entrega
+payments-1         | 2026-11-28 02:46:15,942 INFO tokyo_noodles operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=payments method=POST path=/payments/PAY-1D5F34BA9558/test-confirm status=200
+orders-1           | 2026-11-28 02:46:10,586 INFO tokyo_noodles.orders operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=orders secret_check=ok
+orders-1           | 2026-11-28 02:46:11,033 INFO tokyo_noodles.orders operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f db=mongo action=confirm_paid_order order_id=ORD-69EF06D0B7EB
+orders-1           | 2026-11-28 02:46:14,950 INFO tokyo_noodles.stomp operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f event_id=ORDER_PAID:ORD-69EF06D0B7EB stomp=send_called
+orders-1           | 2026-11-28 02:46:15,024 INFO tokyo_noodles.orders operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f db=mongo event=send_registered order_id=ORD-69EF06D0B7EB
+orders-1           | 2026-11-28 02:46:15,027 INFO tokyo_noodles operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=orders method=POST path=/orders/ORD-69EF06D0B7EB/confirm-payment status=200
+orders-1           | 2026-11-28 02:46:15,569 INFO tokyo_noodles.orders operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=orders secret_check=ok
+orders-1           | 2026-11-28 02:46:15,573 INFO tokyo_noodles operacion_id=5f9a92ef-abd3-4339-9477-e182de2e196f service=orders method=GET path=/orders/ORD-69EF06D0B7EB/comprobante status=200
+
+=== PEDIDO PAGADO ===
+[
+  {
+    id: 'ORD-69EF06D0B7EB',
+    total: 13800,
+    estado: 'pagado',
+    event_status: 'enviado_sin_confirmacion_de_consumo'
+  }
+]
+
+=== PAGO CONFIRMADO ===
+[
+  {
+    id: 'PAY-1D5F34BA9558',
+    order_id: 'ORD-69EF06D0B7EB',
+    monto: 13800,
+    estado: 'pagado'
+  }
+]
+
+=== EVENTO CONSUMIDO ===
+[
+  {
+    event_id: 'ORDER_PAID:ORD-69EF06D0B7EB',
+    event_type: 'order.paid',
+    order_id: 'ORD-69EF06D0B7EB',
+    operacion_id: '5f9a92ef-abd3-4339-9477-e182de2e196f'
+  }
+]

@@ -1,0 +1,117 @@
+{
+  "run_id": "7cdf9a1f-4786-40e7-ab1a-f0dac81d4252",
+  "fecha_utc": "2026-11-28T06:39:31.739663+00:00",
+  "contexto": {
+    "pedido": "ORD-3FFC12317554",
+    "pago": "PAY-DB46E6F14F8F",
+    "broker_detenido": true,
+    "broker_activo_final": true
+  },
+  "resultados": [
+    {
+      "id": "F01",
+      "descripcion": "Broker detenido: pago conservado y evento fallido",
+      "estado": "APROBADA",
+      "http": 200,
+      "operacion_id": "6bfcccee-990c-4006-92a4-80784010beeb",
+      "observacion": {
+        "antes": {
+          "pedido_estado": "pendiente_pago",
+          "pago_estado": "pendiente",
+          "event_status": "esperando_pago",
+          "event_published": false,
+          "total": 13800,
+          "eventos": []
+        },
+        "despues": {
+          "pedido_estado": "pagado",
+          "pago_estado": "pagado",
+          "event_status": "fallido",
+          "event_published": false,
+          "total": 13800,
+          "eventos": []
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "descripcion": "Broker recuperado y evento consumido",
+      "estado": "APROBADA",
+      "http": 200,
+      "operacion_id": "5cd4e263-11a0-4033-be71-189bb301ce55",
+      "observacion": {
+        "pedido_estado": "pagado",
+        "pago_estado": "pagado",
+        "event_status": "enviado_sin_confirmacion_de_consumo",
+        "event_published": true,
+        "total": 13800,
+        "eventos": [
+          {
+            "event_id": "ORDER_PAID:ORD-3FFC12317554",
+            "event_type": "order.paid",
+            "order_id": "ORD-3FFC12317554",
+            "operacion_id": "5cd4e263-11a0-4033-be71-189bb301ce55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03",
+      "descripcion": "Reintento posterior no duplica evento",
+      "estado": "APROBADA",
+      "http": 200,
+      "operacion_id": "a9303e78-b271-4c85-8d78-f25bef86cb76",
+      "observacion": {
+        "pedido_estado": "pagado",
+        "pago_estado": "pagado",
+        "event_status": "enviado_sin_confirmacion_de_consumo",
+        "event_published": true,
+        "total": 13800,
+        "eventos": [
+          {
+            "event_id": "ORDER_PAID:ORD-3FFC12317554",
+            "event_type": "order.paid",
+            "order_id": "ORD-3FFC12317554",
+            "operacion_id": "5cd4e263-11a0-4033-be71-189bb301ce55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F04",
+      "descripcion": "Reporte contrastado con lectura Mongo independiente",
+      "estado": "APROBADA",
+      "http": 200,
+      "operacion_id": "d03f134d-b12e-418c-bc3d-c1c92802092e",
+      "observacion": {
+        "desde": "2026-11-01",
+        "hasta": "2026-11-28",
+        "api": {
+          "cantidad_pedidos": 10,
+          "monto_total_clp": 138000,
+          "ventas_por_estado": {
+            "pagado": {
+              "cantidad_pedidos": 10,
+              "monto_clp": 138000
+            }
+          }
+        },
+        "mongo": {
+          "cantidad_pedidos": 10,
+          "monto_total_clp": 138000,
+          "ventas_por_estado": {
+            "pagado": {
+              "cantidad_pedidos": 10,
+              "monto_clp": 138000
+            }
+          }
+        }
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 4,
+    "FALLIDA": 0,
+    "BLOQUEADA": 0
+  }
+}
