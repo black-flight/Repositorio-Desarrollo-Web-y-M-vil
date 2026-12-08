@@ -29,7 +29,14 @@ Se conserva el registro original sin modificaciones.
 
 [Regresion final](evidencias/CIERRE_COMPLEMENTARIO/REGRESION_FINAL_20261208_012245.json)
 
-SHA-256: `4ffd15d45c5feed321c1ac0c4c9991fbe8085d52564bb95350021c140d0f9708`
+### Integridad del registro
+
+| Representación | SHA-256 |
+|---|---|
+| Original Windows (CRLF) | `4ffd15d45c5feed321c1ac0c4c9991fbe8085d52564bb95350021c140d0f9708` |
+| Distribución Git (LF) | `ac4e517194ab5d657784602cebe4904b56e2d878f37429a176a225dad57b837b` |
+
+La diferencia corresponde exclusivamente a la representación de los finales de línea. El contenido y los resultados individuales permanecen iguales.
 
 La rectificacion no modifica los resultados individuales ni implica
 una nueva ejecucion de las pruebas.

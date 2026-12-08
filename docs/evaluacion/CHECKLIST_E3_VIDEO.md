@@ -1,18 +1,34 @@
-# Checklist del video — 5 componentes obligatorios
+# Guía de comprobación audiovisual
 
-- [ ] Contenedores reales `docker compose ps` (13 servicios, verificar estado; `vault-init` finalizado).
-- [ ] Versión/commit anotado, navegador, fecha hora, tamaño viewport, datos ficticios y RUN.
-- [ ] F12 Network: `POST /api/orders`, resultado HTTP, `ORD-...`, `X-Operacion`; **no mostrar token Bearer**.
-- [ ] Gateway: mismo `operacion_id`, lectura KV de Vault y ruta a Orders.
-- [ ] Auth: mismo `operacion_id`, resultado de introspección/rol sin token.
-- [ ] Backend Orders: mismo `operacion_id`, `secret_check=ok` y lectura de Clients/Inventory.
-- [ ] Persistencia: `db=mongo action=insert_order` con igual ID y lectura independiente de ORD desde Mongo.
-- [ ] Repetición del mismo `codigo_compra` sin duplicar; payload distinto 409; prueba concurrencia P39.
-- [ ] Pago simulado protegido, posterior evento `order.paid`, consumidor registrado una vez; si falla, mostrar reintento controlado.
-- [ ] Correo demo claramente no enviado, o API externa real + código recibido (si existe proveedor).
-- [ ] Delivery 3 km, comprobante no tributario y reportes admin.
-- [ ] GraphQL privado agrega Orders + Inventory y maneja error.
-- [ ] Ejecutar al menos 2 RUN independientes, escritorio y móvil emulado; conservar logs y fallos sin modificar.
-- [ ] No grabar contraseñas, cookies, tokens, secretos, `.env` ni información personal real.
+## Material de referencia
 
-**Guion sugerido:** 1) versión/arquitectura; 2) login y carrito en navegador; 3) F12 y `X-Operacion`; 4) Gateway Vault/Auth, Orders secret y Mongo; 5) pago demo, STOMP/consumer y comprobante; 6) rechazo/reintento; 7) limitaciones y conclusiones según RUN real. **Sin pruebas Docker no grabar afirmando éxito.**
+- Cuatro partes originales de Evaluación 3.
+- Grabación complementaria de recuperación E2.
+- Evidencias técnicas del cierre del 8 de diciembre.
+
+Consultar el [índice audiovisual](INDICE_VIDEO.md) para localizar cada demostración.
+
+## Componentes y respaldo
+
+| Componente | Respaldo documental |
+|---|---|
+| Despliegue y versión | Informe técnico, preflight e instalación independiente |
+| Identidad y permisos | Registros de seguridad, Vault y roles MongoDB |
+| Integración funcional | Grabaciones, solicitudes HTTP y matrices |
+| Persistencia y mensajería | Registros MongoDB, STOMP y pruebas de recuperación |
+| GraphQL | Respuestas de interfaz, pruebas aisladas y auditoría real |
+| Rendimiento | Registros de carga del 8 de diciembre |
+| Reproducibilidad | Scripts, configuración y protocolos |
+
+La verificación del alcance y resultado de cada prueba se realiza mediante el inventario consolidado y la matriz de trazabilidad.
+
+El correo y el pago se presentan en modalidad DEMO. Los recorridos de navegador se interpretan conforme a las dimensiones registradas.
+
+Las grabaciones deben mantenerse separadas de las credenciales, configuraciones privadas y archivos de entorno.
+
+## Referencias
+
+- [Índice audiovisual](INDICE_VIDEO.md)
+- [Matriz de mejoras E2](MATRIZ_MEJORAS_RECUPERACION_E2.md)
+- [Inventario de pruebas](INVENTARIO_PRUEBAS_FINAL.csv)
+- [Índice de evidencias](INDICE_EVIDENCIAS_FINAL.md)

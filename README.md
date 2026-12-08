@@ -5,6 +5,7 @@
 - **Versión:** entrega final de integración
 - **Rama:** `evaluacion3-entrega-final`
 - **Base de consolidación:** `9665510`
+- **Versión técnica de referencia:** `1a5847e721369fa123edfd497330e13abd2075bb`
 
 ## Índice
 
@@ -311,7 +312,7 @@ Las credenciales se generan localmente mediante `.env.example` y el script de in
 
 El archivo `.env`, los respaldos privados y las claves no forman parte de la distribución.
 
-La última auditoría contrastó 40 valores de credenciales locales contra 345 archivos candidatos a la entrega, sin coincidencias detectadas.
+La auditoría previa a la publicación contrastó 40 valores de credenciales locales contra los 349 archivos de la versión técnica, sin coincidencias detectadas.
 
 Este resultado corresponde a los archivos revisados en esa ejecución y no constituye una certificación exhaustiva de seguridad.
 
@@ -546,57 +547,42 @@ La evidencia original de los fallos permanece disponible.
 
 ## 14. Indicadores
 
-### 14.1. Cobertura del diseño
+El [inventario de pruebas](docs/evaluacion/INVENTARIO_PRUEBAS_FINAL.csv) consolida retrospectivamente los casos del plan, sus ampliaciones y las evidencias disponibles. La referencia técnica es `1a5847e`. Las fechas y versiones de cada ejecución se conservan en los registros originales.
 
-Requisitos con criterios y pruebas definidos / requisitos identificados.
+### 14.1. Método de consolidación
 
-**13/13 = 100 %.**
+Se identifica cada caso por su objetivo, condición y nivel de prueba. Los identificadores equivalentes se agrupan, mientras que las verificaciones aisladas, de integración real y de interfaz se distinguen cuando prueban condiciones diferentes. Las repeticiones por entorno, viewport o reintento se conservan en el historial. Las solicitudes de carga, capturas auxiliares y resúmenes de suites no se suman como casos adicionales.
 
-Mide la vinculación documental, no la aprobación funcional.
+El estado del ciclo del 3 al 8 de diciembre corresponde a la última observación registrada de cada caso en ese período. Los resultados intermitentes y los bloqueos anteriores permanecen en el historial. El inventario distingue los casos sin nueva ejecución durante el ciclo de los que carecen de un recorrido completo acreditado. Se trata de una conciliación documental posterior, no de un plan íntegramente fijado antes de las ejecuciones.
 
-### 14.2. Ejecución del plan
+### 14.2. Resultados del plan consolidado
 
-Para el subconjunto de seis suites comparables:
-
-**65/65 = 100 % por instalación.**
-
-El denominador incluye los controles de esas seis suites. No representa la totalidad de los protocolos manuales y complementarios.
-
-No se presenta un porcentaje global de ejecución de casos únicos porque los registros históricos y complementarios contienen repeticiones y niveles de prueba diferentes.
-
-### 14.3. Aprobación observada
-
-Últimas ejecuciones de las seis suites comparables:
-
-**65/65 = 100 % por instalación.**
-
-En el historial de la instalación independiente, incluyendo la primera ejecución ampliada:
-
-| Estado | Cantidad |
+| Estado | Casos distintos |
 |---|---:|
-| Aprobados | 83 |
-| Fallidos | 1 |
-| Bloqueados | 5 |
-| Total registrado | 89 |
+| Aprobados | 200 |
+| Fallidos | 0 |
+| Bloqueados | 0 |
+| Sin ejecución acreditada en el ciclo | 16 |
+| Total | 216 |
 
-Aprobación histórica de ejecuciones efectivas: 83/84 = 98,81 %.
+De los 16 casos sin ejecución acreditada durante el ciclo, nueve tienen observaciones visuales históricas y siete carecen de un recorrido completo documentado. Se conservan 11 registros adicionales de precondiciones o interrupciones de suites, sin tratarlos como casos de negocio nuevos.
 
-Ejecución histórica registrada: 84/89 = 94,38 %.
+### 14.3. Indicadores
 
-Estas cantidades incluyen repeticiones. No se interpretan como casos únicos.
+| Indicador | Cálculo | Resultado |
+|---|---|---:|
+| Cobertura del diseño | 13/13 requisitos con criterios y pruebas | 100 % |
+| Ejecución del plan consolidado | 200/216 casos distintos | 92,59 % |
+| Aprobación observada en el ciclo | 200/200 casos ejecutados, según último resultado | 100 % |
+| Logro demostrado conservador | 12/13 requisitos | 92,31 % |
 
-### 14.4. Logro demostrado
+R11 está demostrado en modalidad DEMO. La clasificación corresponde a los criterios técnicos de las matrices, no a la totalidad de procesos comerciales del caso original.
 
-La clasificación técnica de cierre de las matrices identifica:
+### 14.4. Revalidación del 8 de diciembre y comparación histórica
 
-- 12 requisitos demostrados.
-- 1 requisito demostrado exclusivamente en modalidad DEMO.
+El 8 de diciembre se acreditaron 63 casos distintos aprobados del inventario. Los 153 restantes no se revalidaron individualmente ese día. Este subconjunto no representa una nueva ejecución íntegra de los 216 casos sobre el commit publicado.
 
-El indicador conservador, excluyendo el requisito limitado a DEMO, corresponde a **12/13 = 92,31 %**.
-
-Dentro del alcance técnico que admite la simulación de correo, los 13 requisitos disponen de una conclusión respaldada por evidencias.
-
-Esto no implica que todos los protocolos visuales, escenarios externos o procesos del caso comercial original hayan sido ejecutados íntegramente.
+Las seis suites comparables registraron 65/65 controles aprobados en cada instalación el 3 de diciembre. En la instalación independiente, incluyendo el primer intento de la suite ampliada, se registraron 83 aprobaciones, una falla y cinco bloqueos en 89 resultados. La aprobación de ejecuciones efectivas fue 83/84 = 98,81 % y la ejecución registrada fue 84/89 = 94,38 %. Estos recuentos históricos incluyen repeticiones y no se suman al indicador de casos distintos.
 
 ## 15. Decisiones arquitectónicas
 
@@ -760,25 +746,20 @@ Una instalación independiente debe utilizar un nombre de proyecto diferente, cr
 
 La comprobación de persistencia posterior al arranque no equivale a una prueba completa de restauración desde un respaldo externo.
 
-## 17. Limitaciones y trabajo futuro
+## 17. Alcance de la validación y continuidad
 
-- El despliegue corresponde a un entorno local.
-- Vault funciona en modo desarrollo.
-- Las comunicaciones internas no utilizan TLS.
-- Los pagos no realizan cargos bancarios.
-- El correo DEMO no acredita entrega externa.
-- Los comprobantes no tienen carácter tributario.
-- El radio de despacho utiliza distancia aproximada en línea recta.
-- La disponibilidad no representa reservas cuantitativas.
-- La compensación de registro no garantiza atomicidad distribuida.
-- La mensajería no acredita entrega transaccional en todos los escenarios.
-- Las pruebas móviles utilizan emulación del navegador.
-- Los datos y las cargas de prueba son sintéticos.
-- Los fallos GraphQL complementarios se comprobaron mediante API real, sin repetir la interfaz visual en cada escenario.
-- No se acredita cobertura exhaustiva del código ni de todos los escenarios de seguridad.
-- No se ha validado la capacidad de producción.
+| Aspecto | Condición evaluada |
+|---|---|
+| Infraestructura | Despliegue local mediante Docker Compose, Vault en modo desarrollo y comunicaciones internas HTTP sin TLS. |
+| Integraciones externas | Pagos y correo en modalidad DEMO. Los comprobantes son comerciales y no tributarios. |
+| Reglas comerciales | Disponibilidad de productos y distancia de despacho aproximada en línea recta, sin reserva cuantitativa de inventario. |
+| Consistencia | Compensación de registros, idempotencia y recuperación de eventos en los escenarios documentados. No se acredita atomicidad distribuida ni entrega transaccional general. |
+| Interfaz | Escritorio y móvil emulado en las dimensiones registradas. |
+| Datos y rendimiento | Datos ficticios y cargas controladas en el entorno local. |
+| Cobertura | Controles funcionales y de seguridad identificados en las matrices. Los escenarios complementarios de fallo GraphQL se verificaron mediante API. |
+| Reproducción | Instalación independiente del 3 de diciembre y regresión posterior en la instalación principal. |
 
-Las prioridades futuras son TLS, gestión de secretos para producción, observabilidad, pruebas de restauración de respaldos, integración con proveedores reales y evaluación de capacidad bajo cargas representativas.
+Las prioridades de continuidad corresponden a TLS, configuración de infraestructura para producción, observabilidad, restauración desde respaldos, proveedores externos y evaluación de capacidad con cargas representativas.
 
 ## 18. Conclusiones
 
@@ -792,7 +773,7 @@ Las mediciones actuales cumplen los objetivos locales de rendimiento definidos.
 
 La clasificación técnica de cierre identifica doce requisitos demostrados y uno demostrado en modalidad DEMO, con las limitaciones registradas en las matrices.
 
-El sistema constituye una implementación funcional y reproducible dentro del entorno evaluado. No se presenta como una solución certificada para producción.
+El sistema constituye una implementación funcional dentro del entorno evaluado, respaldada por los procedimientos de instalación, pruebas y evidencias documentados.
 
 ## 19. Documentación y contribuciones
 
@@ -823,3 +804,8 @@ El material audiovisual complementa la documentación y las pruebas reproducible
 ### Repositorio
 
 https://github.com/black-flight/Repositorio-Desarrollo-Web-y-M-vil
+
+## Referencias audiovisuales
+
+- [Índice audiovisual](docs/evaluacion/INDICE_VIDEO.md)
+- [Matriz de mejoras de Evaluación 2](docs/evaluacion/MATRIZ_MEJORAS_RECUPERACION_E2.md)

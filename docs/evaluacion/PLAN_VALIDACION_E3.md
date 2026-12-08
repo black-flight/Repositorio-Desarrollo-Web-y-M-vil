@@ -1,38 +1,129 @@
-# Plan E3 — trazabilidad y prueba desde frontend
+# Plan de validación E3
 
-**Versión de protocolo:** vSIMPL-1. Los criterios se definen aquí ANTES de correr Docker. Anotar cambios posteriores y repetir las pruebas afectadas.
+**Proyecto:** Tokyo Noodles
 
-| Requisito | Criterio de aceptación | Prueba |
+**Responsable:** Patricio Frez Valenzuela
+
+**Protocolo inicial:** vSIMPL-1
+
+**Versión técnica de referencia:** 1a5847e721369fa123edfd497330e13abd2075bb
+
+## 1. Objetivo y alcance
+
+Validar la integración funcional, seguridad, persistencia, recuperación y rendimiento de Tokyo Noodles en Docker Compose local con datos ficticios.
+
+Esta revisión consolida el plan inicial, sus ampliaciones y los registros de ejecución. Los documentos anteriores permanecen disponibles en el historial Git.
+
+## 2. Inventario de flujos
+
+| Requisito | Flujo | Pantalla | Rol | Servicios |
+|---|---|---|---|---|
+| R01 | F01 | catalogo | visitante | Gateway,Inventory,Mongo |
+| R02 | F02 | registro | visitante | Gateway,Auth,Clients,Mongo |
+| R03 | F03 | login | usuario | Gateway,Auth,Vault |
+| R04 | F04 | carrito | usuario | Gateway,Orders,Clients,Inventory,Mongo |
+| R05 | F04 | carrito | usuario | Orders,Mongo |
+| R06 | F05 | gestion | admin | Payments,Orders,Mongo |
+| R07 | F06 | carrito | usuario | Gateway,Orders,MongoDB |
+| R08 | F07 | network+logs | usuario | Gateway,Vault,Auth,Orders,Mongo |
+| R09 | F08 | resumen GraphQL | usuario | Gateway,GraphQL,Orders,Inventory |
+| R10 | F09 | preparacion tras pago | admin,staff | Orders,ActiveMQ,Consumer,Mongo |
+| R11 | F10 | verificar-correo | usuario | Clients,Mongo,API HTTP opcional |
+| R12 | F11 | comprobante/reporte | admin,usuario | Orders,Mongo |
+| R13 | F12 | responsive | visitante,usuario | Frontend,Gateway |
+
+## 3. Riesgos y prioridades
+
+| Requisito | Prioridad | Impacto |
 |---|---|---|
-| R01 catálogo | `menu.php` refleja catálogo Inventory vía Gateway; errores y vacío visibles | P01, F01 |
-| R02 registro | Auth y Clients crean perfil; reversión si Clients falla | P15, P16 |
-| R03 identidad | Sin token 401; rol ajeno 403, token expirado 401 | P02, P18, P19 |
-| R04 pedidos | Total viene de Inventory y se persiste, propio vs ajeno | P07, P09, P23 |
-| R05 duplicados | Mismo cliente+codigo+payload -> mismo ORD; diferente -> 409; concurrencia solo un doc | P08, P20-P22, P39 |
-| R06 pagos | Un pago por pedido, confirmación de prueba protegida, pedido pagado | P10, P11, P24-P26, P31-P32 |
-| R07 radio | ≤3 km aproximados aceptados, >3 km rechazados, coordenadas válidas | P27-P28, aislada |
-| R08 correlación | Network devuelve `X-Operacion`; mismos logs Gateway/Auth/Orders/Mongo | M01 vídeo |
-| R09 GraphQL | Consulta privada agrega Orders + Inventory, permisos y error controlado | P12, P29 |
-| R10 mensajería | STOMP `order.paid` posterior al pago y consumidor único, falla sin perder pedido | M02 |
-| R11 correo | HTTP envía según contrato o DEMO Mongo explícito, código confirmado | M03 |
-| R12 comprobante y reportes | Comercial no tributario; venta por período admin | P33-P34 |
-| R13 responsable | Escritorio y móvil emulado registran dimensiones | M04 |
+| R01 | Alta | Imposibilidad de consultar productos |
+| R02 | Alta | Cuenta o perfil inconsistente |
+| R03 | Crítica | Acceso indebido |
+| R04 | Crítica | Pedidos o importes incorrectos |
+| R05 | Crítica | Duplicación de operaciones |
+| R06 | Crítica | Estado de pago inconsistente |
+| R07 | Alta | Despacho inválido |
+| R08 | Alta | Pérdida de trazabilidad |
+| R09 | Alta | Agregación incorrecta o acceso indebido |
+| R10 | Alta | Pérdida o duplicación de eventos |
+| R11 | Media | Validación de correo inconsistente |
+| R12 | Media | Información comercial incorrecta |
+| R13 | Alta | Interrupción de recorridos visuales |
 
-**Flujos críticos sugeridos:** F01 catálogo (lectura), F02 pedido+pago (escritura persistente), F03 acceso propio/ajeno (autorización). Evaluar al menos éxito, rechazo/fallo y límite/recuperación por cada uno, repetir de estado controlado con RUN01 y RUN02 distintos. Inspeccionar F12, respuestas depuradas, backend, Mongo, consumidor y contrato GraphQL. No sumar capturas de RUN distintos a una única ejecución.
+La clasificación individual formaliza la priorización al cierre documental. Se priorizan identidad, integridad de pedidos, idempotencia, pagos y recuperación.
 
-**Riesgo:** alto si se duplican cobros/pedidos o se filtran datos, medio en reportes y notificaciones demo; priorizar en ese orden. Muestras pequeñas, datos sintéticos, proveedor pago no conectado, navegador emulado y Vault -dev limitan conclusiones. Evidencias pendientes hasta ejecución.
+## 4. Criterios de aceptación
 
-## Actualizacion de cierre y reproducibilidad
+| Requisito | Criterio | Condición observable | Pruebas iniciales |
+|---|---|---|---|
+| R01 | CA01 | Catálogo de Inventory mediante Gateway. Estados normal, vacío, error y recuperación visibles. | P01 |
+| R02 | CA02 | Alta de cuenta y perfil consistente. Validación y compensación si Clients falla. | P15 |
+| R03 | CA03 | Autenticación, roles, propiedad, expiración y revocación aplicadas por el servidor. | P02,P18,P19 |
+| R04 | CA04 | Pedido persistido con precios y totales calculados por el servidor. Manipulaciones rechazadas. | P07,P09,P23 |
+| R05 | CA05 | Mismo cliente, código y contenido conservan un pedido. Contenido distinto genera conflicto. | P08,P20-P22,P39 |
+| R06 | CA06 | Un pago por pedido. Confirmación DEMO protegida y estado pagado persistido. | P10-P11,P24-P26,P31-P32 |
+| R07 | CA07 | Despacho dentro de 3 km. Rechazo fuera del radio y de coordenadas inválidas. | P27-P28 |
+| R08 | CA08 | Correlación de solicitud, respuesta, registros y persistencia mediante X-Operacion. | M01 |
+| R09 | CA09 | Resumen privado de Orders e Inventory con autorización, límites y recuperación. | P12,P29 |
+| R10 | CA10 | Evento posterior al pago, autenticación STOMP, consumo lógico único y recuperación. | M02 |
+| R11 | CA11 | Validación interna de código y persistencia en modalidad DEMO. | M03 |
+| R12 | CA12 | Comprobante comercial y reporte por período contrastados con persistencia. | P33-P34 |
+| R13 | CA13 | Catálogo, login, carrito y mensajes comprobados en las dimensiones registradas. | M04 |
 
-Consultar [Cierre de validacion](CIERRE_VALIDACION_E3.md)
-para los indicadores finales, resultados comparativos,
-incidencias, limitaciones y evidencias de recuperacion.
+## 5. Recorridos críticos
 
-La instalacion independiente reprodujo 65/65 controles
-de las seis suites comparables.
+| Recorrido | Flujos | Éxito | Rechazo, fallo o límite | Recuperación |
+|---|---|---|---|---|
+| Lectura | F01, F07, F08 | Catálogo y resumen disponibles | Vacío, dependencia detenida y consulta excesiva | Catálogo y agregación recuperados |
+| Escritura persistente | F04, F05, F06, F09, F11 | Pedido, pago, evento y comprobante | Manipulación, duplicado, fuera de radio y broker detenido | Reintento idempotente y recuperación |
+| Acceso protegido | F02, F03, F08 | Registro, sesión y recurso propio | Datos inválidos, sesión ausente o expirada y recurso ajeno | Compensación y nueva sesión |
 
-La recuperacion de la instalacion principal registro
-5/5 comprobaciones de conectividad y 8/8 comprobaciones
-de persistencia de los pedidos seleccionados.
+F01 a F12 identifican los flujos funcionales de las matrices. Los casos F01 a F04 de la suite de recuperación se interpretan dentro de esa suite. M01 a M08 identifican protocolos manuales.
 
-Los registros anteriores se conservan como historial.
+## 6. Estrategia de ejecución
+
+1. Preparar datos ficticios y cuentas por rol.
+2. Registrar versión, estado inicial y conectividad.
+3. Ejecutar integración, seguridad y límites.
+4. Verificar recorridos desde navegador.
+5. Provocar fallos controlados y comprobar recuperación y persistencia.
+6. Repetir pruebas afectadas y registrar cada ejecución por separado.
+7. Comparar rendimiento bajo condiciones equivalentes.
+
+Consultar los [protocolos ampliados](PROTOCOLOS_AMPLIADOS_E3.md).
+
+## 7. Inventario consolidado
+
+El [inventario de pruebas](INVENTARIO_PRUEBAS_FINAL.csv) contiene 216 casos distintos según el criterio de agrupación descrito en el informe técnico.
+
+| Requisito | Casos asociados | Aprobados en el ciclo | Sin ejecución acreditada en el ciclo |
+|---|---:|---:|---:|
+| R01 | 13 | 13 | 0 |
+| R02 | 24 | 21 | 3 |
+| R03 | 36 | 32 | 4 |
+| R04 | 18 | 17 | 1 |
+| R05 | 4 | 4 | 0 |
+| R06 | 14 | 12 | 2 |
+| R07 | 18 | 16 | 2 |
+| R08 | 15 | 15 | 0 |
+| R09 | 39 | 36 | 3 |
+| R10 | 34 | 32 | 2 |
+| R11 | 2 | 1 | 1 |
+| R12 | 5 | 4 | 1 |
+| R13 | 4 | 4 | 0 |
+
+Los controles transversales permanecen en el inventario. Los subtotales por requisito no se suman para obtener indicadores globales porque un caso puede relacionarse con varios requisitos.
+
+La conciliación del 3 al 8 de diciembre y la revalidación del 8 de diciembre se informan por separado. El commit de referencia identifica la consolidación técnica y no sustituye las versiones originales de ejecución.
+
+## 8. Registro y cierre
+
+Registrar requisito, criterio, caso, ejecución, fecha, versión, entorno, rol, precondición, resultado esperado, resultado observado, estado y evidencia.
+
+Conservar resultados iniciales, incidencias, recuperaciones y regresiones.
+
+- [Matriz de trazabilidad](MATRIZ_TRAZABILIDAD_E3.csv)
+- [Matriz ampliada](MATRIZ_AMPLIADA_E3.csv)
+- [Registro de ejecuciones](REGISTRO_EJECUCIONES_E3.md)
+- [Índice de evidencias](INDICE_EVIDENCIAS_FINAL.md)
+- [Informe técnico](../../README.md)

@@ -2,7 +2,9 @@
 
 Fecha de consolidacion: 8 de diciembre de 2026.
 
-Base Git: `9665510` con cambios locales de cierre.
+Base de consolidación: `9665510`.
+
+Versión técnica de referencia: `1a5847e721369fa123edfd497330e13abd2075bb`.
 
 Los registros anteriores conservan sus versiones y resultados.
 
@@ -297,3 +299,13 @@ Resultado tecnico: 15/15 controles aprobados.
 ## Integridad de la distribucion
 
 El inventario SHA-256 corresponde a los bytes almacenados en Git y distribuidos en el ZIP final. Las huellas registradas durante ejecuciones locales pueden diferir por la normalizacion LF/CRLF de Git.
+
+
+## Inventario consolidado de pruebas
+
+[Inventario de casos y ejecuciones](INVENTARIO_PRUEBAS_FINAL.csv). Cada fila conserva los identificadores de origen y las referencias de las observaciones. Los archivos originales permanecen en sus rutas.
+
+## Referencias audiovisuales
+
+- [Índice audiovisual](INDICE_VIDEO.md)
+- [Matriz de mejoras E2](MATRIZ_MEJORAS_RECUPERACION_E2.md)

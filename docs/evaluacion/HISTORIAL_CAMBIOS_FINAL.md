@@ -1,10 +1,13 @@
 # Historial de cambios
 
-Historial Git disponible antes del commit de cierre.
+Historial Git de la implementación hasta el cierre técnico del 8 de diciembre de 2026.
 
-Los cambios locales finales incluyen las pruebas complementarias, rendimiento, matrices, diagramas y el informe tecnico principal.
+La versión técnica de referencia corresponde al commit `1a5847e721369fa123edfd497330e13abd2075bb`, publicado en la rama `evaluacion3-entrega-final`.
+
+El cierre incorpora las pruebas complementarias, rendimiento, matrices, diagramas y el informe técnico principal.
 
 ```text
+1a5847e | 2026-12-08 | Consolidar entrega final E3 con pruebas, arquitectura e informe tecnico
 9665510 | 2026-12-06 | Consolidar seguridad, integracion, pruebas y documentacion de Tokyo Noodles
 aa8a184 | 2026-11-23 | Merge pull request #14 from black-flight/evaluacion3-integracion
 b2ef4bd | 2026-11-23 | Evaluacion 3: integracion, validacion y evidencias

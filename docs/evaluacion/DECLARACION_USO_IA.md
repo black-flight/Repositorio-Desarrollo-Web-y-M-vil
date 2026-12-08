@@ -18,12 +18,14 @@ La herramienta fue utilizada para apoyar las siguientes actividades:
 
 - Análisis de los requisitos y criterios de evaluación.
 - Organización de las etapas de desarrollo, validación y entrega.
-- Generación, adaptación y revisión de fragmentos y archivos de código, scripts de pruebas y configuración.
+- Preparación, generación, adaptación y revisión de fragmentos de código, scripts de pruebas y configuración.
 - Diagnóstico de errores de integración entre el frontend y los servicios backend.
 - Revisión de contratos REST y GraphQL.
 - Fortalecimiento de la administración de credenciales y permisos mediante Vault, MongoDB y ActiveMQ.
 - Interpretación de resultados de ejecución, identificación de fallos y propuesta de correcciones.
 - Elaboración y revisión de documentación técnica, matrices de trazabilidad, diagramas, informes y guiones de presentación.
+
+Como mecanismos técnicos complementarios se utilizaron PBKDF2 para el tratamiento de contraseñas, permisos diferenciados en MongoDB, políticas restringidas en Vault, controles de idempotencia, compensación de registros, pruebas de recuperación y validación de integridad mediante SHA-256.
 
 ## 3. Prompt representativo
 
@@ -31,7 +33,7 @@ A continuación, se presenta un prompt representativo que sintetiza las consulta
 
 > Actúa como un asistente técnico especializado en desarrollo web y móvil. Analiza mi proyecto Tokyo Noodles considerando los requisitos, contenidos y criterios de evaluación de la asignatura.
 
-> Ayúdame a organizar las etapas de desarrollo, validación y entrega, revisar el código existente y diagnosticar posibles errores de integración entre el frontend y los servicios backend, considerando los contratos REST y GraphQL.
+> Ayúdame a organizar las etapas de desarrollo, validación y entrega, preparar y revisar fragmentos de código y diagnosticar posibles errores de integración entre el frontend y los servicios backend, considerando los contratos REST y GraphQL.
 
 > Propón mejoras de seguridad relacionadas con la administración de credenciales, autenticación y permisos de acceso mediante Vault, MongoDB y ActiveMQ.
 
@@ -39,10 +41,10 @@ A continuación, se presenta un prompt representativo que sintetiza las consulta
 
 > Apóyame en la elaboración y revisión de la documentación técnica, matrices de trazabilidad, diagramas de arquitectura, informes de validación y guiones de presentación, manteniendo la coherencia entre los requisitos, las funcionalidades implementadas y las evidencias obtenidas.
 
-> Conserva las funcionalidades existentes y no inventes resultados de ejecución ni evidencias que no hayan sido comprobadas.
+> Conserva las funcionalidades existentes y utiliza los resultados de las pruebas efectivamente realizadas.
 
 ## 4. Declaración final
 
-Declaro que utilicé inteligencia artificial generativa como herramienta de apoyo durante el diagnóstico, fortalecimiento de seguridad, validación y documentación de Tokyo Noodles.
+Declaro que utilicé inteligencia artificial generativa como herramienta de apoyo técnico y documental durante la preparación, diagnóstico, fortalecimiento de seguridad y validación de Tokyo Noodles.
 
 Las evidencias de ejecución corresponden a las pruebas realizadas en mi entorno local, incluyendo sus resultados, incidencias y correcciones.

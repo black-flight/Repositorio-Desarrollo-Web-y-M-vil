@@ -1,6 +1,6 @@
 # Cierre de validación de Tokyo Noodles
 
-> Documento historico. El estado posterior se consolida en el [informe tecnico final](../../README.md) y el [indice final](INDICE_EVIDENCIAS_FINAL.md).
+> Documento histórico. El estado posterior se consolida en el [informe técnico final](../../README.md) y el [índice final](INDICE_EVIDENCIAS_FINAL.md).
 
 Fecha de ejecución: 03-12-2026.
 
@@ -264,8 +264,8 @@ parte del proceso de validación.
 Los resultados se interpretan dentro de los límites de
 las pruebas y no sustituyen una validación de producción.
 
-## Actualizaci?n de validaci?n complementaria
+## Actualización de validación complementaria
 
 Se incorporan los resultados posteriores del [cierre complementario](CIERRE_COMPLEMENTARIO_E3.md), incluyendo sus evidencias, incidencias y limitaciones.
 
-Los resultados actualizados complementan las ejecuciones hist?ricas descritas en este documento. Para el estado t?cnico de cierre se deben consultar las matrices actualizadas y el informe complementario.
+Los resultados actualizados complementan las ejecuciones históricas descritas en este documento. Para el estado técnico de cierre se deben consultar las matrices actualizadas y el informe complementario.

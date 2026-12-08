@@ -1,5 +1,7 @@
 # Consolidado de validación de Tokyo Noodles
 
+> Registro histórico correspondiente al 3 de diciembre de 2026. Consultar el [informe técnico final](../../README.md) para los resultados posteriores.
+
 ## Identificación
 
 - Proyecto: Tokyo Noodles.
@@ -14,7 +16,7 @@
 - HashiCorp Vault: 1.20.
 - ActiveMQ Classic: 6.1.7.
 - Referencia inicial del repositorio: aa8a184.
-- Versión definitiva: pendiente de commit y publicación.
+- Estado al momento de esta ejecución: anterior a la publicación definitiva.
 
 ## Objetivo
 
@@ -243,8 +245,8 @@ de persistencia de los pedidos seleccionados.
 
 Los registros anteriores se conservan como historial.
 
-## Actualizaci?n de validaci?n complementaria
+## Actualización de validación complementaria
 
 Se incorporan los resultados posteriores del [cierre complementario](CIERRE_COMPLEMENTARIO_E3.md), incluyendo sus evidencias, incidencias y limitaciones.
 
-Los resultados actualizados complementan las ejecuciones hist?ricas descritas en este documento. Para el estado t?cnico de cierre se deben consultar las matrices actualizadas y el informe complementario.
+Los resultados actualizados complementan las ejecuciones históricas descritas en este documento. Para el estado técnico de cierre se deben consultar las matrices actualizadas y el informe complementario.

@@ -1,6 +1,6 @@
 # Informe de Evaluación 3
 
-> Documento historico. El estado posterior se consolida en el [informe tecnico final](../../README.md) y el [indice final](INDICE_EVIDENCIAS_FINAL.md).
+> Documento histórico. El estado posterior se consolida en el [informe técnico final](../../README.md) y el [índice final](INDICE_EVIDENCIAS_FINAL.md).
 
 ## Integración y validación de Tokyo Noodles
 
@@ -9,7 +9,7 @@ Integrante: Patricio Frez\
 Fecha de validación complementaria: 3 de diciembre de 2026\
 Entorno: Windows, Brave y Docker Compose\
 Referencia inicial de Git: aa8a184\
-Versión definitiva: pendiente de identificación mediante commit.
+Estado al momento de esta validación: anterior al cierre técnico publicado.
 
 ## 1. Objetivo
 
@@ -256,8 +256,8 @@ La aplicación mantiene las limitaciones propias de un entorno local y no se pre
 
 La versión definitiva deberá incluir el código correspondiente, instrucciones de instalación reproducibles, resultados originales, matrices de trazabilidad y material audiovisual complementario.
 
-## Actualizaci?n de validaci?n complementaria
+## Actualización de validación complementaria
 
 Se incorporan los resultados posteriores del [cierre complementario](CIERRE_COMPLEMENTARIO_E3.md), incluyendo sus evidencias, incidencias y limitaciones.
 
-Los resultados actualizados complementan las ejecuciones hist?ricas descritas en este documento. Para el estado t?cnico de cierre se deben consultar las matrices actualizadas y el informe complementario.
+Los resultados actualizados complementan las ejecuciones históricas descritas en este documento. Para el estado técnico de cierre se deben consultar las matrices actualizadas y el informe complementario.

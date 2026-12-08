@@ -4,7 +4,7 @@
 **Proyecto:** Tokyo Noodles\
 **Fecha:** 23 de noviembre de 2026\
 **Entorno:** Windows, Docker Compose, Python 3.14.3 y navegador Brave.\
-**Versión:** copia local de TokyoNoodles-Evaluacion3 con correcciones de Compose y frontend. Commit definitivo pendiente de registrar.
+**Versión:** copia local de TokyoNoodles-Evaluacion3 con correcciones de Compose y frontend. Registro histórico anterior al cierre técnico publicado.
 
 ## 1. Ejecuciones realizadas
 
@@ -159,3 +159,53 @@ La recuperacion de la instalacion principal registro
 de persistencia de los pedidos seleccionados.
 
 Los registros anteriores se conservan como historial.
+
+
+## Cierre técnico del 8 de diciembre de 2026
+
+Versión técnica de referencia: `1a5847e721369fa123edfd497330e13abd2075bb`.
+
+Las ejecuciones se identifican mediante sus registros originales.
+La versión de referencia consolida los cambios y evidencias del cierre.
+
+| Ejecución | Resultado | Registro |
+|---|---:|---|
+| Rendimiento A | 160 solicitudes, 0 errores | [JSON](evidencias/RENDIMIENTO_FINAL/run_carga_20261208_002223_146875.json) |
+| Rendimiento B | 160 solicitudes, 0 errores | [JSON](evidencias/RENDIMIENTO_FINAL/run_carga_20261208_002908_328378.json) |
+| Catálogo y recuperación | Recuperación comprobada | [Registro](evidencias/CIERRE_COMPLEMENTARIO/R01_INDISPONIBILIDAD_20261208_004436.jsonl) |
+| Registro y compensación | 8/8 | [JSON](evidencias/CIERRE_COMPLEMENTARIO/run_registro_compensacion_real_20261208_004828.json) |
+| GraphQL real | 14/14 | [JSON](evidencias/CIERRE_COMPLEMENTARIO/run_graphql_real_20261208_005631.json) |
+| Integración | 14/14 | [JSON](evidencias/run_e3_20261208_012251.json) |
+| Seguridad | 11/11 | [JSON](evidencias/run_seguridad_e9fca826-065e-428d-a2b0-c4af3a088d56.json) |
+| Límites | 7/7 | [JSON](evidencias/run_limites_c7061002-4539-460a-8d5e-703b3a395de6.json) |
+| Regresión general | 15/15 | [JSON](evidencias/CIERRE_COMPLEMENTARIO/REGRESION_FINAL_20261208_012245.json) |
+| Validación del modelo C4 | Aprobada | [JSON](evidencias/CIERRE_COMPLEMENTARIO/VALIDACION_DSL_FINAL.json) |
+
+La [rectificación de regresión](RECTIFICACION_REGRESION_FINAL.md)
+documenta la diferencia entre el código de salida general y los
+15 resultados individuales aprobados.
+
+Los registros históricos conservan sus fechas, condiciones,
+resultados y versiones originales.
+
+Consultar el [índice final de evidencias](INDICE_EVIDENCIAS_FINAL.md)
+y el [informe técnico](../../README.md).
+
+
+## Conciliación de casos e interrupciones
+
+Consultar el [inventario de pruebas](INVENTARIO_PRUEBAS_FINAL.csv) para los resultados por caso. Las siguientes interrupciones de suite se conservan por separado de los casos individuales.
+
+| Registro | Estado |
+|---|---|
+| [run_recuperacion_da0642ff-6b5c-480e-a41c-46a6311027d4.json](evidencias/CIERRE_COMPLEMENTARIO/run_recuperacion_da0642ff-6b5c-480e-a41c-46a6311027d4.json) | BLOQUEADA |
+| [run_limites_263947bb-c9fd-453a-848d-c75cd8a94677.json](evidencias/run_limites_263947bb-c9fd-453a-848d-c75cd8a94677.json) | BLOQUEADA |
+| [run_recuperacion_15af052a-2304-4185-bcc0-c5c4daca0621.json](evidencias/run_recuperacion_15af052a-2304-4185-bcc0-c5c4daca0621.json) | BLOQUEADA |
+| [run_recuperacion_16f70a58-abcd-4f99-bfc4-386af9a693e5.json](evidencias/run_recuperacion_16f70a58-abcd-4f99-bfc4-386af9a693e5.json) | BLOQUEADA |
+| [run_recuperacion_3deb1249-79a6-4659-b304-e04b78523ba3.json](evidencias/run_recuperacion_3deb1249-79a6-4659-b304-e04b78523ba3.json) | BLOQUEADA |
+| [run_recuperacion_488434ab-b32b-4033-9dbc-61c7d52b3a57.json](evidencias/run_recuperacion_488434ab-b32b-4033-9dbc-61c7d52b3a57.json) | BLOQUEADA |
+| [run_recuperacion_abac72be-3441-4c69-af94-97d02e6894b9.json](evidencias/run_recuperacion_abac72be-3441-4c69-af94-97d02e6894b9.json) | BLOQUEADA |
+| [run_recuperacion_f57fc438-b3d1-4dfc-bc43-e363828c116a.json](evidencias/run_recuperacion_f57fc438-b3d1-4dfc-bc43-e363828c116a.json) | BLOQUEADA |
+| [run_recuperacion_f683cee9-4b5b-4af0-9dac-5db85b816c8d.json](evidencias/run_recuperacion_f683cee9-4b5b-4af0-9dac-5db85b816c8d.json) | BLOQUEADA |
+| [run_recuperacion_ff11b2fe-c8a6-405c-93f5-72ddeba13145.json](evidencias/run_recuperacion_ff11b2fe-c8a6-405c-93f5-72ddeba13145.json) | BLOQUEADA |
+| [run_seguridad_1c17f886-bda5-4a4c-a8ff-22b92e283ca1.json](evidencias/run_seguridad_1c17f886-bda5-4a4c-a8ff-22b92e283ca1.json) | BLOQUEADA |
