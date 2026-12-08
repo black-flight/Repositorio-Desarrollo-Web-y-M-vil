@@ -18,7 +18,7 @@ La herramienta fue utilizada para apoyar las siguientes actividades:
 
 - Análisis de los requisitos y criterios de evaluación.
 - Organización de las etapas de desarrollo, validación y entrega.
-- Revisión de fragmentos y archivos de código.
+- Generación, adaptación y revisión de fragmentos y archivos de código, scripts de pruebas y configuración.
 - Diagnóstico de errores de integración entre el frontend y los servicios backend.
 - Revisión de contratos REST y GraphQL.
 - Fortalecimiento de la administración de credenciales y permisos mediante Vault, MongoDB y ActiveMQ.

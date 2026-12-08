@@ -1,0 +1,1134 @@
+{
+  "fecha_local": "2026-12-08T00:29:26.888702-03:00",
+  "concurrencia": 6,
+  "solicitudes": 160,
+  "calentamiento": 8,
+  "pedido_id": "ORD-DA56FCE46D13",
+  "pedidos_visibles": 1,
+  "duracion_s": 5.624251399996865,
+  "p95_ms": 270.8128000012948,
+  "throughput": 28.448230461406684,
+  "errores": 0,
+  "resultados": [
+    {
+      "escenario": "Pedido propio",
+      "ms": 248.11269999918295,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "efeeea8c-ccbf-4ff9-9791-7e2e5caf4c2e"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 249.65899999369867,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "5dc4ed6b-2a45-4c57-808f-c17f4b4dc50a"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 265.19830000324873,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "b14bdc3f-8ced-4be7-b1db-f1a486b0d42f"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 265.34060000267345,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "8d1c17a1-f281-47d8-bad0-3b5b0fba9038"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 270.8128000012948,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "72ba6462-31a0-43b8-83d1-82702ca91033"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 300.3443999987212,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "23c23a9c-669c-48d4-b120-5cdb60cddf3d"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 174.84639999747742,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "865eb945-97f3-4aac-9299-ba006f919d2d"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 194.58640000084415,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "42fbc0e9-373b-4f60-9d93-b681734bbe4e"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 174.77759999746922,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "92be272f-5c46-488c-a4e9-e2a8688f8d81"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 192.96510000276612,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c843705f-f167-4911-ae09-b91c0a3cc6fb"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 242.06269999558572,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "9e420072-d8b6-41ce-acb5-f1c2340b43c5"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 244.69840000529075,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7f1cb75c-0dca-4a39-95dc-ea70ec32ec99"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 193.34320000052685,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "030c227c-db17-469e-8f91-82b6ca45ef67"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 195.91000000218628,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "117a4ec6-1bb4-4766-9a7d-f49ed43e7707"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 196.36309999623336,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1d1b066e-3d67-472f-9d05-393828e6a772"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 181.51129999750992,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "008f4fff-4c97-421c-af68-8b6c2e9e9cc0"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 242.0806999944034,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c2ffe5c9-ab03-4c92-bf85-51157bfd8e56"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 185.11430000216933,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a5817dbb-385f-4763-b9b4-ae621cb3a527"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 196.2822999994387,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "415de01c-0809-4edc-8fe3-40723c18878d"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 195.60189999901922,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "6eb650d4-cfd7-41eb-b910-9dbc13781e44"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 198.45419999910519,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "9ea9d5c8-e1fe-44af-94d6-7f3197d3db86"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 168.25949999474688,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1076f414-c170-429f-8882-f0769b282968"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 241.77169999893522,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "0d7fa124-0c22-46c4-8bc4-1efee5d65df7"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 252.424999998766,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "e3295852-93af-46ef-b6b7-df1abce37151"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 191.99940000544302,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a2a2795b-ab82-4e45-8e6f-8c8fce05a0ea"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 189.5239000004949,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "2686e854-1c62-47be-a594-66a69d257802"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 195.82130000344478,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a93c0ecb-8bfe-4a17-a8b6-b3b36ec94fdf"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 189.5541999983834,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1b573aec-1f7d-48d9-8365-625a0cf412f6"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 249.64929999987362,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "9250fefb-3fe9-452c-b2e2-1653ba5179da"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 181.42639999859966,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "20f8cf64-2fdf-4419-8a8d-c0bbcc187794"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 188.5580999951344,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "8f2cb705-6724-4540-92ce-3c8f3df86d51"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 187.55139999848325,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1d87c6a4-e30e-41cf-b0ee-56f599fc0e97"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 184.76229999942007,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "22318f3f-1a6b-4caa-a2f5-9bbcb634133a"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 264.9433999977191,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "5a32908d-aa51-44ff-92bd-b25af2f293e1"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 188.78240000049118,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "d65ecf04-aa81-45cc-a566-7096856cfbce"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 185.59739999909652,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "395f999b-cc43-402e-be21-d4bc232eb926"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 238.03049999696668,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "8a145c77-6a46-48e4-8aa5-c3648f418a3f"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 218.88120000221534,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7f787b0a-b90e-4808-9fa0-99aff3ba5379"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 220.81370000523748,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1b459ec6-4c5e-4770-a73d-bb41b4410515"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 193.49330000113696,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "8b9cf409-c908-4a8c-a720-fc650447ae09"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 223.4593999965,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "391c9f60-20ce-4789-bd9c-048501570f82"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 183.02509999921313,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "31caa37d-03fb-4e13-b418-36d601bce284"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 178.68509999971138,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "4802f5b7-d492-46a9-9836-7b5e3c349d08"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 196.45049999962794,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "386ae8e7-2b89-4df5-b86e-f4961e687279"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 171.58370000106515,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "675fcef8-8816-4685-9e1f-ecbd8e0e4fee"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 169.6001999953296,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "cfd684a7-3841-4de4-b7ce-21e401f91d34"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 245.1952999981586,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "230dc377-30c6-4a8c-9c93-dbd0618cd72a"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 194.84709999960614,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a9fa3120-f411-419a-bdec-d68c7e950265"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 248.36510000022827,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "df0cf1b7-56be-4e20-9384-c6c9d87c61e4"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 199.9283999975887,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "722365ac-e8dc-4e26-be79-d690be2c4a2b"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 197.05700000486104,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "fa4d8576-b712-4ef7-b12c-56af7e03ee19"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 196.61810000252444,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7e3ca24f-b96c-4dce-a7de-1f56bdf30d32"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 267.30720000341535,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "f00965e3-5fee-4a2f-a22a-823f1199fadc"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 190.96629999694414,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c38c3a45-969a-4220-99d8-97390fa0e070"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 181.60599999828264,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "b5d04ce0-68ed-428d-89f5-fdcfed6a4bad"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 187.11469999834662,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "41359457-6a09-4581-bd80-257578eb3d88"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 189.0547000002698,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "3f9c0aa2-615b-4f04-9d2d-c61276a6df11"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 234.20560000522528,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "5406bd52-74a3-430a-9f08-dc7c0aceeae5"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 205.4301999960444,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c35ceb35-2ef8-4209-9cfa-be2bf00eb694"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 192.91050000174437,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "ec1fe5c4-4a98-4752-8e84-c3c90ad1d019"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 272.16620000399416,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7ace3496-bf27-42d6-a317-419027c838cc"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 216.57620000041788,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a55031d5-6355-4be3-bf6c-7cc82bfc6737"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 212.65150000544963,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "d124b076-7fef-43a5-b7f2-da7f69d87d37"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 218.3191000003717,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "241aaaf3-fe19-4d62-8366-cf791834879d"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 289.97700000036275,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c4061eb1-1359-4504-ad58-a6288d2d98b6"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 209.8621000041021,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "611c8585-4fe3-4174-8e3a-4e60c76e674f"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 215.40989999630256,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "951f57a7-4820-46c5-ab7c-28d9f26f0f31"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 187.99209999997402,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1fae1286-b1c4-4c9e-ab69-deaf3c2b5552"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 268.74830000451766,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "60d79a31-88ac-4205-b750-818cd2cb7b9b"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 194.206000000122,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "957a2e07-3509-494b-96ad-e3f1fa96c77c"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 202.49989999865647,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "528a931c-8b39-47a0-b2e0-f0d44cb0f9cc"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 202.40950000152225,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "bb07fcea-0949-4633-bf42-69ca0405cc43"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 255.20719999622088,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "d881d3e2-123c-4b2d-8c5b-ff39ec37c440"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 206.0633000000962,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "66289a71-f8cc-4845-8880-41a8dbdf756f"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 210.4825999995228,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "98f55514-ba35-4c34-b845-ca218c39e098"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 206.01970000279834,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "51029d46-2746-44af-8936-491b69cb254b"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 273.7319000007119,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c87a0927-c7bc-4e86-9b47-2d7007353944"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 187.14470000122674,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c035cc6f-cd06-4b03-a795-942c3eade706"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 192.02650000079302,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "8d5049c1-76e0-4089-b1ea-48a71c407f62"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 192.14230000216048,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "414d3cf6-64c4-4c4f-a904-e1cd80ce66a2"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 237.3232000027201,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "aad9bf54-cad9-466e-a251-11af2f8ca36e"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 146.9202000007499,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "77f43d93-b5a6-4381-a235-9ef81ed17536"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 204.49250000092434,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "e7002670-fd43-457b-bf95-3deb1eaf8ae0"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 187.83620000613155,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "ac3ad75d-f7c9-437a-bcf7-03fc76036c9b"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 260.41170000098646,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "b22be756-61be-4043-ae7f-f0c7c343895b"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 188.2294000024558,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "11636158-07b0-4f29-9637-c99ae2426ac7"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 196.90280000213534,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "84c1c2f6-751b-446a-9a02-85be7f0b9cb1"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 267.5398999999743,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "641d24d9-34f5-4ab5-abb7-e97466fbd6c8"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 179.71039999974892,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "df12df04-d0f4-48a7-943a-288721e84247"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 188.80000000353903,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "c638af8f-5e08-4e84-bd88-ec001dc1c1b1"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 196.72500000160653,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "b062cfb5-5c78-4932-af9b-d4bf1ca58e08"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 195.35239999822807,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "e18553b3-0836-490d-afc8-186305f06158"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 259.8589999979595,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1fe213db-4542-4284-a6ad-d1865cdb12b5"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 207.293599996774,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "6340239e-04aa-4143-8ea7-3927a333238d"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 199.6625000028871,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "78723398-e978-4e35-b55e-5ad634e686aa"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 180.8413999970071,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7214334a-736e-4237-af58-45cecaeb6b12"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 261.19309999921825,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "1a650d3f-23cd-4056-ace0-d1e51a568ff1"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 211.55539999745088,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "fd45d229-81f9-4b13-b73d-5016169a9a10"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 186.3426999989315,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a8ef29b0-894b-49cb-9bfa-287f77433159"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 197.30999999592314,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "49c1a2a3-54a5-43f9-9e92-dfccb2ddb80f"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 234.6244000000297,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "e13d8fbf-c386-4406-b888-1dcae8fa1601"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 189.23200000426732,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "fcc31d3d-dc63-4757-83e4-621bacbce68d"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 206.66869999695336,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "956d83a0-3f26-442b-8621-fb079c9fe13a"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 186.7874999952619,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "13fa2b20-a8da-4837-bd22-1a552713f54c"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 169.23590000078548,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "60902eef-10d1-4ff7-8b3f-0bca2868258a"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 254.2706000022008,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "046c55e7-d2ae-43ae-94cd-27c4a598486a"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 216.4386000004015,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "af6dfc0d-f06a-4731-9629-c684e2053f14"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 189.14439999934984,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "19b230fb-b153-44cd-9ea3-ddac24394508"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 232.6792999956524,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "f99c0a14-3780-4310-8806-7695dfc7c030"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 201.7266999973799,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7cd389c6-5031-4efb-bd39-6fa43eafb0f2"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 226.94770000089193,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "23ce3d88-d1f6-46a6-8ac4-b46f90d91d5a"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 174.3609999975888,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "27d73a92-6f93-4737-8851-61238b6e0ea7"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 245.0805999978911,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "10d0579f-7608-480a-abba-a231b7aa8dfc"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 174.51399999845307,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "303e4ef0-881a-46ee-860b-74746e11cddd"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 171.05150000134017,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "38ee738f-c200-4dc1-b49e-0d92beafc303"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 221.60540000186302,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "68a5751c-05d0-481b-bbf9-f8dfff869ba2"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 169.796199996199,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "e7bc1bbc-991a-4329-9d19-a1387f12c68c"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 234.6657000016421,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a4463a5b-7177-49f5-af18-c52e47b69f92"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 178.64929999632295,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "3779f21a-6340-41b3-86ba-b3166aa18db8"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 210.86550000472926,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "b4c17ae2-a11d-4375-bb7e-b38d8610d84c"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 168.4763999946881,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "ca35967f-6859-40ca-a371-6fe1ca57073f"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 172.9579000020749,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "5f91b077-f640-4a86-99fb-97ae2f64ea0a"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 160.21750000072643,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "2ef52bea-543e-4a18-9c35-5ce900bb95f9"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 152.76209999865387,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "82d83d00-d6b6-48a2-8cfd-8e98e92eb265"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 180.03219999809517,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "d4c7c530-739c-46cf-b66b-1e944d57d005"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 180.35070000041742,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a1d90267-e095-4908-9594-f8f7e1dbdfdd"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 518.8849000041955,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "420d7a60-c43b-4133-825f-2fd0ce297575"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 411.6911000019172,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "a2831825-a260-465c-90f3-329390b2c216"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 188.40780000027735,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "ad17bb2b-24a0-43a5-a0d7-bf271edabab8"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 303.81540000234963,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "6fecb995-5ab4-48ea-8367-589076b0c03d"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 168.6448999971617,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "19889e76-d617-4f09-ae50-e074c897ac08"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 175.90159999963362,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "18efd4c9-0b92-4add-ac91-f3bf8bca81d8"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 250.58069999795407,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "dc2c7238-efcf-4fd7-bb61-edfcb208c4a6"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 182.03499999799533,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "3f96d83e-921a-4d6c-a600-ba51899003ca"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 179.70819999754895,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "70922a4d-2e9b-4f97-a8ff-688d5e631a0c"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 176.70599999837577,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "eb62a603-3259-4a14-99ae-80c14864492f"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 180.33609999838518,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7d77588d-f44f-4525-b180-3dc837543a86"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 258.6541999990004,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "abb48c74-a74e-497b-919d-06cae1392b24"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 189.2048000008799,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "9c46e7b2-d105-43e8-b12b-c0d509a7338b"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 187.8934999986086,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "b0b2c17d-af8a-40a7-8da2-69091f58469c"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 252.40340000163997,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "8e4f6a9f-4486-44fd-b683-8e5b36589403"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 188.2160999957705,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "bd6509d7-d78f-4025-9d10-c1cb0ce78be7"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 187.03580000146758,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "d26948d9-75d8-4989-8098-1aa1052a8a38"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 184.40510000073118,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "bf3a4a2f-113e-4bf9-93d3-906632b9af1e"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 246.07400000240887,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "61f4f8a6-09fa-4202-b744-d6aa87cca3ef"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 188.12780000007479,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "d2b98c75-47e5-4380-98fa-94f25cf30252"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 174.24100000062026,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "6ef0ae49-eff4-4611-94a2-0e2bd9072a93"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 187.04309999884572,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "607ea870-434d-4c1e-ac9f-52cbd58f5f44"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 249.30070000118576,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "0dc46320-2bbd-4732-835f-1335ab1e6a55"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 198.7821000002441,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "31b5f702-1481-4cb6-97fe-9664e4ecb31c"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 199.8340999998618,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "918c3bf5-1845-4f08-9675-2383006a9be1"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 188.5106999980053,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "dbd4c9d6-982d-4469-8cb8-449d31771d5e"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 275.4692000016803,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "db2605ea-0167-43f7-a2f4-adcdcac1c5f6"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 175.84239999996498,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "3941a796-4710-4bfe-b7f8-801a3ac41ede"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 176.42570000316482,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "9a7ae147-66fa-431f-b6b7-5fe19002cb1d"
+    },
+    {
+      "escenario": "Catalogo",
+      "ms": 167.51790000125766,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "ecd05f0d-8bf2-4887-b722-f622d74c76bc"
+    },
+    {
+      "escenario": "Listado de pedidos",
+      "ms": 138.51119999890216,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "516e1fdd-30e6-419c-9ebf-b1071dfcfea5"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 200.11230000091018,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "96df6066-b986-4147-b5fb-89f54ea4b5c4"
+    },
+    {
+      "escenario": "Pedido propio",
+      "ms": 132.32560000324156,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "7911be97-6262-43bb-b0e3-8ca3135e5908"
+    },
+    {
+      "escenario": "Resumen GraphQL",
+      "ms": 141.5502999952878,
+      "ok": true,
+      "codigo": 200,
+      "operacion_id": "499399a7-0462-46f2-8749-7ef7816d794d"
+    }
+  ]
+}

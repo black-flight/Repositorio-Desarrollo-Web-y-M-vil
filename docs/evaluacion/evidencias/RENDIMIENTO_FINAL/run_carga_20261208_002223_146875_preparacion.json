@@ -1,0 +1,15 @@
+{
+  "fecha_local": "2026-12-08T00:24:44.868443-03:00",
+  "tipo": "Preparacion previa a la medicion",
+  "usuario_prueba": "ana",
+  "codigo_compra": "5a19f1c4-f010-4914-8698-9f2daa2c8151",
+  "producto_id": "1",
+  "cantidad": 2,
+  "total_esperado": 27600,
+  "incluido_en_medicion": false,
+  "pago_realizado": false,
+  "http": 201,
+  "operacion_id": "34eade8a-87e3-4e6f-b93b-1892d1e096e3",
+  "pedido_id": "ORD-DA56FCE46D13",
+  "verificado_en_listado": true
+}

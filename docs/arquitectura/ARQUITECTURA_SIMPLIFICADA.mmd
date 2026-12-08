@@ -1,5 +1,6 @@
 flowchart LR
-    U[Frontend PHP JS Bootstrap]
+    U[Navegador web]
+    F[Frontend PHP JS Bootstrap]
     G[API Gateway FastAPI]
     V[Vault KV v2]
     VI[Vault Init]
@@ -19,7 +20,8 @@ flowchart LR
     MD[(Volumen MongoDB)]
     E[API Correo opcional]
 
-    U -->|HTTP JSON Bearer| G
+    U -->|Paginas y recursos HTTP| F
+    U -->|fetch HTTP JSON Bearer| G
 
     VI -->|Configura secretos y politica| V
     VI -->|Genera token| VT

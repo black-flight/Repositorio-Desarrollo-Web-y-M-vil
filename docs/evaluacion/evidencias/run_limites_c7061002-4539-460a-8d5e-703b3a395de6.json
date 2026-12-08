@@ -1,0 +1,109 @@
+{
+  "run_id": "c7061002-4539-460a-8d5e-703b3a395de6",
+  "fecha_utc": "2026-12-08T04:23:29.655645+00:00",
+  "alcance": "HTTP real y Mongo; entorno local, datos ficticios",
+  "contexto": {
+    "usuario_ficticio": "demo64523f9d",
+    "cliente_id": "USR-951379879",
+    "login_op": "471ec436-5f24-48a4-9b44-b1d5c5051188",
+    "pedido": "ORD-98B1B833A25E",
+    "pago": "PAY-72FD647B7035"
+  },
+  "resultados": [
+    {
+      "id": "L01",
+      "descripcion": "Registro invalido sin inserciones",
+      "estado": "APROBADA",
+      "http": 422,
+      "operacion_id": "a6f7005c-ed6e-4406-9d58-ae2e04223264",
+      "observacion": {
+        "antes": {
+          "usuarios": 0,
+          "clientes": 0
+        },
+        "despues": {
+          "usuarios": 0,
+          "clientes": 0
+        },
+        "campo": "comuna"
+      }
+    },
+    {
+      "id": "L02",
+      "descripcion": "Registro corregido persistido en Auth y Clients",
+      "estado": "APROBADA",
+      "http": 201,
+      "operacion_id": "5f75e0ae-753b-4c5f-91cd-640b1ea18327",
+      "observacion": {
+        "usuarios": 1,
+        "clientes": 1
+      }
+    },
+    {
+      "id": "L03",
+      "descripcion": "Delivery 3.001 km rechazado sin pedido ni pago",
+      "estado": "APROBADA",
+      "http": 422,
+      "operacion_id": "9c6d8e57-15f8-47ae-a3e2-780d5f8182eb",
+      "observacion": {
+        "distancia_km_objetivo": 3.001,
+        "sin_inserciones": true,
+        "codigo_compra": "1348ff1a-e604-482f-aafd-4ec4ecc41e69"
+      }
+    },
+    {
+      "id": "L04",
+      "descripcion": "Delivery 2.999 km aceptado y persistido",
+      "estado": "APROBADA",
+      "http": 201,
+      "operacion_id": "1a34fb2f-add6-4b2c-b189-79e74c608698",
+      "observacion": {
+        "distancia_mongo": 2.999,
+        "pedido": "ORD-98B1B833A25E",
+        "documentos": 1,
+        "total": 13800
+      }
+    },
+    {
+      "id": "L05",
+      "descripcion": "Reintento conserva exactamente un pedido",
+      "estado": "APROBADA",
+      "http": 200,
+      "operacion_id": "d4adc191-a2fd-4575-b764-018d253086c5",
+      "observacion": {
+        "documentos": 1,
+        "sin_cambios": true
+      }
+    },
+    {
+      "id": "L06",
+      "descripcion": "Reintento conserva exactamente un pago",
+      "estado": "APROBADA",
+      "http": 201,
+      "operacion_id": "365f79a4-2d1f-4de8-bb69-b8af48743429",
+      "observacion": {
+        "pago": "PAY-72FD647B7035",
+        "documentos": 1,
+        "sin_cambios": true
+      }
+    },
+    {
+      "id": "L07",
+      "descripcion": "Validacion DEMO persistida, sin verificacion externa",
+      "estado": "APROBADA",
+      "http": 200,
+      "operacion_id": "a2708ca8-8afb-49d9-ac7f-8d48a8508022",
+      "observacion": {
+        "demo": true,
+        "externa": false,
+        "usado": true,
+        "modo": "demo"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 7,
+    "FALLIDA": 0,
+    "BLOQUEADA": 0
+  }
+}

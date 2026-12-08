@@ -22,7 +22,11 @@ BASE_URL = "http://127.0.0.1:8000"
 CONCURRENCIA = 6
 SOLICITUDES = 160
 TIMEOUT_SEGUNDOS = 10.0
-REPORTE = Path(__file__).resolve().parents[2] / "docs" / "evaluacion" / "REPORTE_CARGA.md"
+REPORTE = (
+    Path(__file__).resolve().parents[2]
+    / "docs" / "evaluacion" / "evidencias" / "RENDIMIENTO_FINAL"
+    / ("run_carga_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f") + ".md")
+)
 
 
 def muestra_procesos() -> dict[int, dict]:
@@ -82,7 +86,8 @@ def peticion(cliente: httpx.Client, escenario: dict, token: str) -> dict:
             except (ValueError, TypeError, KeyError, AttributeError):
                 valido = False
         return {"escenario": escenario["nombre"], "ms": duracion,
-                "ok": valido, "codigo": respuesta.status_code}
+                "ok": valido, "codigo": respuesta.status_code,
+                "operacion_id": respuesta.headers.get("X-Operacion")}
     except httpx.RequestError as exc:
         return {"escenario": escenario["nombre"],
                 "ms": (time.perf_counter() - inicio) * 1000,
@@ -125,8 +130,111 @@ def ejecutar() -> int:
             return 1
         lista_pedidos = pedidos.json().get("orders", [])
         if not lista_pedidos:
-            print("ERROR: no hay pedidos para el usuario. Ejecuta primero pruebas_evaluacion2.py.")
-            return 1
+            from uuid import uuid4
+
+            print("El usuario no tiene pedidos registrados.")
+            disponibles = [
+                producto for producto in productos.json().get("products", [])
+                if producto.get("available") is True
+                and producto.get("id")
+                and isinstance(producto.get("precio"), int)
+                and producto["precio"] > 0
+            ]
+
+            if not disponibles:
+                print("ERROR: no hay productos disponibles.")
+                return 1
+
+            if input("Crear un pedido ficticio sin pagar [SI/no]: ").strip().upper() != "SI":
+                print("Preparacion cancelada.")
+                return 1
+
+            producto = disponibles[0]
+            codigo = str(uuid4())
+
+            cuerpo = {
+                "codigo_compra": codigo,
+                "modalidad": "retiro",
+                "items": [
+                    {
+                        "product_id": str(producto["id"]),
+                        "quantity": 2
+                    }
+                ]
+            }
+
+            REPORTE.parent.mkdir(parents=True, exist_ok=True)
+            evidencia = REPORTE.with_name(
+                REPORTE.stem + "_preparacion.json"
+            )
+
+            registro = {
+                "fecha_local": datetime.now().astimezone().isoformat(),
+                "tipo": "Preparacion previa a la medicion",
+                "usuario_prueba": usuario,
+                "codigo_compra": codigo,
+                "producto_id": str(producto["id"]),
+                "cantidad": 2,
+                "total_esperado": producto["precio"] * 2,
+                "incluido_en_medicion": False,
+                "pago_realizado": False
+            }
+
+            try:
+                creado = cliente.post(
+                    "/api/orders",
+                    headers=headers,
+                    json=cuerpo
+                )
+            except httpx.RequestError as exc:
+                registro["error"] = type(exc).__name__
+                evidencia.write_text(
+                    json.dumps(registro, indent=2),
+                    encoding="utf-8"
+                )
+                print("ERROR: no se pudo confirmar la creacion.")
+                return 1
+
+            registro["http"] = creado.status_code
+            registro["operacion_id"] = creado.headers.get("X-Operacion")
+
+            if creado.status_code == 201:
+                registro["pedido_id"] = creado.json().get("id")
+
+            evidencia.write_text(
+                json.dumps(registro, indent=2),
+                encoding="utf-8"
+            )
+
+            if creado.status_code != 201:
+                print(f"ERROR: creacion HTTP {creado.status_code}")
+                return 1
+
+            pedidos = cliente.get("/api/orders", headers=headers)
+
+            if pedidos.status_code != 200:
+                print("ERROR: no se pudo verificar el pedido.")
+                return 1
+
+            lista_pedidos = pedidos.json().get("orders", [])
+
+            if not any(
+                pedido.get("id") == registro["pedido_id"]
+                for pedido in lista_pedidos
+            ):
+                print("ERROR: pedido creado no encontrado.")
+                return 1
+
+            registro["verificado_en_listado"] = True
+
+            evidencia.write_text(
+                json.dumps(registro, indent=2),
+                encoding="utf-8"
+            )
+
+            print("OK: pedido ficticio creado y verificado.")
+            print("Pedido:", registro["pedido_id"])
+            print("Preparacion excluida de la medicion.")
         pedido_id = lista_pedidos[-1].get("id")
         if not pedido_id:
             print("ERROR: pedido sin identificador.")
@@ -188,7 +296,7 @@ def ejecutar() -> int:
         "# Reporte de rendimiento - Tokyo Noodles", "",
         f"- **Fecha y hora local:** {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M:%S %z')}",
         f"- **Entorno:** {platform.system()} {platform.release()}; Python {platform.python_version()}; {os.cpu_count()} procesadores logicos.",
-        "- **Topologia:** API Gateway en `127.0.0.1:8000` y microservicios/GraphQL en loopback; MongoDB y Vault locales.",
+        "- **Topologia:** API Gateway en `127.0.0.1:8000`; servicios internos, MongoDB y Vault en Docker Compose.",
         f"- **Concurrencia:** {CONCURRENCIA} clientes concurrentes (hilos).",
         f"- **Solicitudes medidas:** {len(resultados)}; calentamiento: 8 (excluidas).",
         "- **Carga:** consultas de catalogo, listado de pedidos, pedido propio y resumen GraphQL; proporcion 25 % cada una.",
@@ -239,7 +347,7 @@ def ejecutar() -> int:
         f"| Errores | <= 1 % | {'Cumple' if len(errores)/len(resultados) <= .01 else 'Revisar'} |",
         "", "## Interpretacion", "",
         "Los indicadores anteriores corresponden unicamente a la ejecucion registrada. No permiten inferir capacidad maxima de produccion ni comparar tecnologias sin una prueba A/B equivalente.",
-        "Las decisiones de comunicacion y separacion se documentan en `docs/decisiones/ADR_001_ANALITICA_GRPC.md`.",
+        "Las decisiones de comunicacion y separacion se documentan en `docs/decisiones/ADR_Analitica_y_Comunicacion.md`.",
         "", "## Reproduccion", "",
         "Desde la raiz del repositorio y con todos los servicios encendidos:", "",
         "```powershell", "python backend/pruebas/prueba_carga.py", "```", "",
@@ -248,6 +356,20 @@ def ejecutar() -> int:
 
     REPORTE.parent.mkdir(parents=True, exist_ok=True)
     REPORTE.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
+    REPORTE.with_suffix(".json").write_text(json.dumps({
+        "fecha_local": datetime.now().astimezone().isoformat(),
+        "concurrencia": CONCURRENCIA,
+        "solicitudes": len(resultados),
+        "calentamiento": 8,
+        "pedido_id": pedido_id,
+        "pedidos_visibles": len(lista_pedidos),
+        "duracion_s": duracion,
+        "p95_ms": percentil(latencias, .95),
+        "throughput": throughput,
+        "errores": len(errores),
+        "resultados": resultados,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Resultado: {len(resultados)} solicitudes, {len(errores)} errores, p95 {percentil(latencias,.95):.1f} ms, {throughput:.1f} req/s")
     print(f"CPU y RAM: {'registradas' if inicial and final else 'no disponibles en este entorno'}")
     print(f"Reporte generado: {REPORTE}")

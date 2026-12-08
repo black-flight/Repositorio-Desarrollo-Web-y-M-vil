@@ -1,5 +1,7 @@
 # Cierre de validaci?n complementaria
 
+> Documento historico. El estado posterior se consolida en el [informe tecnico final](../../README.md) y el [indice final](INDICE_EVIDENCIAS_FINAL.md).
+
 **Proyecto:** Tokyo Noodles
 
 **Responsable:** Patricio Frez

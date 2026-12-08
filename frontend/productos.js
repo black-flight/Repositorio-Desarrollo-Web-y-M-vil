@@ -19,9 +19,17 @@ async function cargarCatalogo() {
 
         const estado = document.getElementById("estado-catalogo");
         if (estado) {
-            // El catalogo se muestra directamente; no exponer mensajes tecnicos al cliente.
-            estado.textContent = "";
-            estado.hidden = true;
+            const hayProductos = responseAPI.data.some(
+                producto => producto.available !== false &&
+                    ["ramen", "barra"].includes(producto.categoria)
+            );
+
+            estado.textContent = hayProductos
+                ? ""
+                : "Por el momento no hay productos disponibles en el menu.";
+
+            estado.className = "alert alert-info";
+            estado.hidden = hayProductos;
         }
         const estadoCarrito = document.getElementById("estado-carrito");
         if (estadoCarrito && estadoCarrito.textContent.startsWith("No fue posible cargar el catálogo:")) {
@@ -31,6 +39,9 @@ async function cargarCatalogo() {
         return responseAPI.data;
     } catch (error) {
         responseAPI = { status: 0, message: error.message, data: [] };
+
+        cargarProductos();
+
         const estado = document.getElementById("estado-catalogo") ||
             document.getElementById("estado-carrito");
         if (estado) {

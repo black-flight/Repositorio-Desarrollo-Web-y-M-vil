@@ -1,5 +1,7 @@
 # Cierre de validación de Tokyo Noodles
 
+> Documento historico. El estado posterior se consolida en el [informe tecnico final](../../README.md) y el [indice final](INDICE_EVIDENCIAS_FINAL.md).
+
 Fecha de ejecución: 03-12-2026.
 
 ## 1. Objetivo

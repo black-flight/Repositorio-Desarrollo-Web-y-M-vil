@@ -1,5 +1,7 @@
 # Informe de Evaluación 3
 
+> Documento historico. El estado posterior se consolida en el [informe tecnico final](../../README.md) y el [indice final](INDICE_EVIDENCIAS_FINAL.md).
+
 ## Integración y validación de Tokyo Noodles
 
 Proyecto: Tokyo Noodles\
