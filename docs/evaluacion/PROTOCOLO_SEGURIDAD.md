@@ -135,3 +135,9 @@ Las pruebas que requieran eliminar volúmenes se ejecutarán exclusivamente sobr
 Los controles se consideran aprobados únicamente cuando existe evidencia suficiente de su ejecución.
 
 Las limitaciones y los resultados pendientes deben permanecer registrados.
+
+## Transporte TLS
+
+- [Guía de instalación y pruebas](GUIA_TLS.md)
+- [Resultados](CIERRE_TLS.md)
+- [Continuidad de infraestructura](CONTINUIDAD_TLS_INFRAESTRUCTURA.md)

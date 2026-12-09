@@ -36,10 +36,20 @@ Ambas mediciones actuales utilizan 160 solicitudes, concurrencia 6 y cuatro grup
 
 ## Alcance
 
-La protección de servicios corresponde al entorno local documentado. TLS queda fuera de la validación acreditada.
+La protección de servicios corresponde al entorno local documentado. La ampliación posterior acredita HTTPS perimetral y TLS en siete servicios internos. Vault, MongoDB, ActiveMQ y el enlace Nginx a Frontend permanecen sin TLS.
 
 Los minutos de recuperación corresponden a la matriz audiovisual de esa entrega. Las pruebas del 8 de diciembre complementan el cierre técnico y no se atribuyen a grabaciones anteriores.
 
 - [Índice audiovisual](INDICE_VIDEO.md)
 - [Informe técnico](../../README.md)
 - [Índice de evidencias](INDICE_EVIDENCIAS_FINAL.md)
+
+
+## Ampliación posterior de transporte
+
+| Criterio | Mejora | Resultado |
+|---|---|---|
+| C4, C5, C8 | HTTPS perimetral y TLS interno | [87 controles aprobados](CIERRE_TLS.md) |
+
+La ampliación es posterior a las grabaciones anteriores.
+No se atribuye a ellas la demostración de TLS.

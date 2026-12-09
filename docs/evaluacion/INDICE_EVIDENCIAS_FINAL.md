@@ -309,3 +309,15 @@ El inventario SHA-256 corresponde a los bytes almacenados en Git y distribuidos 
 
 - [Índice audiovisual](INDICE_VIDEO.md)
 - [Matriz de mejoras E2](MATRIZ_MEJORAS_RECUPERACION_E2.md)
+
+## Ampliación TLS
+
+- [Cierre TLS](CIERRE_TLS.md)
+- [Instalación TLS](GUIA_TLS.md)
+- [Ejecución aprobada](evidencias/TLS/20261208_220726/resultado_integracion_tls.json)
+- [Incidencia inicial](evidencias/TLS/20261208_220231/resultado_integracion_tls.json)
+- [Trazabilidad](evidencias/TLS/20261208_220726/trazabilidad_tls.json)
+- [Modelo C4](../arquitectura/TokyoNoodles_TLS.dsl)
+- [Validación DSL](evidencias/TLS/VALIDACION_DSL_TLS.json)
+
+Los resultados históricos conservan su alcance original.

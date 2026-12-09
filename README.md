@@ -3,7 +3,7 @@
 - **Autor:** Patricio Frez Valenzuela
 - **Fecha de cierre:** 8 de diciembre de 2026
 - **Versión:** entrega final de integración
-- **Rama:** `evaluacion3-entrega-final`
+- **Rama:** `evaluacion3-tls`
 - **Base de consolidación:** `9665510`
 - **Versión técnica de referencia:** `1a5847e721369fa123edfd497330e13abd2075bb`
 
@@ -33,7 +33,7 @@
 
 Tokyo Noodles es una plataforma web para la gestión de pedidos, clientes, productos y operaciones comerciales de un restaurante especializado en comida japonesa.
 
-La solución adapta el caso Fukusuke Sushi Delivery a una plataforma responsiva basada en servicios independientes, comunicación HTTP, persistencia documental y mensajería.
+La solución adapta el caso Fukusuke Sushi Delivery a una plataforma responsiva basada en servicios independientes, comunicación HTTPS en servicios de negocio, persistencia documental y mensajería.
 
 El objetivo es integrar las operaciones comerciales con mecanismos de autenticación, autorización, consistencia, trazabilidad y recuperación que permitan verificar el comportamiento del sistema ante operaciones válidas, solicitudes rechazadas y fallos controlados.
 
@@ -118,7 +118,8 @@ Las ejecuciones históricas conservan sus fechas y condiciones originales.
 | Componente | Responsabilidad | Tecnología |
 |---|---|---|
 | Frontend | Interfaz comercial responsiva | PHP, HTML, CSS, JavaScript, Bootstrap |
-| API Gateway | Entrada HTTP, autorización y orquestación | Python, FastAPI, HTTPX |
+| Nginx | Proxy inverso HTTPS | Nginx |
+| API Gateway | Entrada HTTPS privada, autorización y orquestación | Python, FastAPI, HTTPX |
 | Auth Service | Identidad, roles y sesiones | Python, FastAPI |
 | Inventory | Productos, precios y disponibilidad | Python, FastAPI |
 | Clients | Perfiles y verificación de correo | Python, FastAPI |
@@ -132,37 +133,52 @@ Las ejecuciones históricas conservan sus fechas y condiciones originales.
 
 Vault Init y Mongo Init realizan tareas de inicialización. Mongo Audit se activa temporalmente durante las auditorías autorizadas.
 
-### 4.2. Modelo de arquitectura
+### 4.2. Modelo de arquitectura TLS
 
 ```mermaid
 flowchart LR
-    U[Usuarios y operadores] --> N[Navegador web]
-    N --> F[Frontend PHP]
-    N --> G[API Gateway]
-    G --> A[Auth Service]
-    G --> I[Inventory]
-    G --> C[Clients]
-    G --> O[Orders]
-    G --> P[Payments]
-    G --> Q[GraphQL Gateway]
-    G --> V[Vault]
-    Q --> O
-    Q --> I
-    O --> I
-    O --> C
-    P --> O
-    P --> C
-    A --> M[(MongoDB)]
+    U[Navegador]
+    N[Nginx TLS 1.2 y 1.3]
+    F[Frontend PHP]
+    G[API Gateway]
+    A[Auth]
+    I[Inventory]
+    C[Clients]
+    O[Orders]
+    P[Payments]
+    Q[GraphQL]
+    V[Vault]
+    M[(MongoDB autenticado)]
+    B[ActiveMQ]
+    S[Events Consumer]
+
+    U -->|HTTPS 8443| N
+    U -.->|HTTP 8081 redireccion 308| N
+    N -->|HTTP privado| F
+    N -->|HTTPS verificado| G
+    G -->|HTTPS| A
+    G -->|HTTPS| I
+    G -->|HTTPS| C
+    G -->|HTTPS| O
+    G -->|HTTPS| P
+    G -->|HTTPS| Q
+    Q -->|HTTPS| O
+    Q -->|HTTPS| I
+    O -->|HTTPS| I
+    O -->|HTTPS| C
+    P -->|HTTPS| O
+    G -->|HTTP KV v2| V
+    A --> M
     I --> M
     C --> M
     O --> M
     P --> M
-    O --> B[ActiveMQ]
-    B --> S[Events Consumer]
     S --> M
+    O -->|STOMP autenticado| B
+    B -->|STOMP| S
 ```
 
-JavaScript ejecutado en el navegador realiza las solicitudes al Gateway. Los servicios de negocio no publican directamente sus puertos en el equipo anfitrión.
+El navegador accede mediante Nginx. Las solicitudes de API utilizan HTTPS verificado hacia Gateway. Frontend permanece en HTTP privado.
 
 ### 4.3. Diagramas complementarios
 
@@ -178,8 +194,9 @@ El modelo C4 contiene siete vistas:
 
 Archivos:
 
-- [Modelo Structurizr DSL](docs/arquitectura/TokyoNoodles.dsl)
-- [Diagrama Mermaid](docs/arquitectura/ARQUITECTURA_SIMPLIFICADA.mmd)
+- [Modelo Structurizr TLS](docs/arquitectura/TokyoNoodles_TLS.dsl)
+- [Modelo HTTP histórico](docs/arquitectura/TokyoNoodles.dsl)
+- [Diagrama Mermaid TLS](docs/arquitectura/ARQUITECTURA_TLS.mmd)
 - [Documentación de arquitectura](docs/arquitectura/README.md)
 - [UML de dominio](docs/uml/UML_Dominio.png)
 - [UML del Gateway](docs/uml/UML_Gateway.png)
@@ -315,6 +332,19 @@ El archivo `.env`, los respaldos privados y las claves no forman parte de la dis
 La auditoría previa a la publicación contrastó 40 valores de credenciales locales contra los 349 archivos de la versión técnica, sin coincidencias detectadas.
 
 Este resultado corresponde a los archivos revisados en esa ejecución y no constituye una certificación exhaustiva de seguridad.
+
+### 7.7. Seguridad del transporte
+
+Nginx admite TLS 1.2 y 1.3 y redirige HTTP a HTTPS.
+Gateway, Auth, Inventory, Clients, Orders, Payments y
+GraphQL utilizan certificados individuales de una CA local.
+
+Las conexiones verifican la cadena de confianza y
+la identidad del servidor. Las claves privadas no
+forman parte del paquete.
+
+- [ADR de transporte](docs/decisiones/ADR_TLS.md)
+- [Validación TLS](docs/evaluacion/CIERRE_TLS.md)
 
 ## 8. Estrategia incremental
 
@@ -584,6 +614,18 @@ El 8 de diciembre se acreditaron 63 casos distintos aprobados del inventario. Lo
 
 Las seis suites comparables registraron 65/65 controles aprobados en cada instalación el 3 de diciembre. En la instalación independiente, incluyendo el primer intento de la suite ampliada, se registraron 83 aprobaciones, una falla y cinco bloqueos en 89 resultados. La aprobación de ejecuciones efectivas fue 83/84 = 98,81 % y la ejecución registrada fue 84/89 = 94,38 %. Estos recuentos históricos incluyen repeticiones y no se suman al indicador de casos distintos.
 
+### 14.5. Validación adicional TLS
+
+La ejecución 20261208_220726 registra 87 controles
+aprobados, dos ciclos completos y ocho recorridos
+con trazabilidad distribuida.
+
+Los resultados se mantienen separados del inventario
+histórico de 216 casos.
+
+- [Cierre TLS](docs/evaluacion/CIERRE_TLS.md)
+- [Resultado TLS](docs/evaluacion/evidencias/TLS/20261208_220726/resultado_integracion_tls.json)
+
 ## 15. Decisiones arquitectónicas
 
 ### REST frente a gRPC
@@ -628,7 +670,20 @@ Registro completo: [ADR de analítica y comunicación](docs/decisiones/ADR_Anali
 - Navegador actualizado.
 - Conexión a Internet para la construcción inicial.
 
-### 16.2. Configuración
+### 16.2. Despliegue HTTPS
+
+Consultar la [guía TLS](docs/evaluacion/GUIA_TLS.md).
+
+La aplicación se encuentra en https://localhost:8443
+cuando se activa compose.tls.yaml.
+
+La guía incluye generación de certificados, despliegue,
+validación, confianza del navegador y recuperación.
+
+Los procedimientos siguientes corresponden al modo
+HTTP histórico. Detener primero el perfil TLS.
+
+### 16.2.1. Configuración HTTP histórica
 
 Desde la raíz del repositorio:
 
@@ -645,7 +700,7 @@ MongoDB debe alcanzar el estado healthy.
 
 Las credenciales se generan en `.env` y no deben compartirse.
 
-### 16.3. Acceso
+### 16.3. Acceso en modo HTTP histórico
 
 | Componente | Dirección |
 |---|---|
@@ -750,7 +805,7 @@ La comprobación de persistencia posterior al arranque no equivale a una prueba 
 
 | Aspecto | Condición evaluada |
 |---|---|
-| Infraestructura | Despliegue local mediante Docker Compose, Vault en modo desarrollo y comunicaciones internas HTTP sin TLS. |
+| Infraestructura | Despliegue local mediante Docker Compose, Vault en modo desarrollo. HTTPS en los servicios de negocio. TLS pendiente en Vault, MongoDB, ActiveMQ y Nginx a Frontend. |
 | Integraciones externas | Pagos y correo en modalidad DEMO. Los comprobantes son comerciales y no tributarios. |
 | Reglas comerciales | Disponibilidad de productos y distancia de despacho aproximada en línea recta, sin reserva cuantitativa de inventario. |
 | Consistencia | Compensación de registros, idempotencia y recuperación de eventos en los escenarios documentados. No se acredita atomicidad distribuida ni entrega transaccional general. |
@@ -759,9 +814,22 @@ La comprobación de persistencia posterior al arranque no equivale a una prueba 
 | Cobertura | Controles funcionales y de seguridad identificados en las matrices. Los escenarios complementarios de fallo GraphQL se verificaron mediante API. |
 | Reproducción | Instalación independiente del 3 de diciembre y regresión posterior en la instalación principal. |
 
-Las prioridades de continuidad corresponden a TLS, configuración de infraestructura para producción, observabilidad, restauración desde respaldos, proveedores externos y evaluación de capacidad con cargas representativas.
+Las prioridades de continuidad corresponden a TLS de infraestructura, configuración de infraestructura para producción, observabilidad, restauración desde respaldos, proveedores externos y evaluación de capacidad con cargas representativas.
+
+La instalación independiente histórica se realizó
+en modo HTTP. La ampliación TLS se validó sobre la
+instalación principal mediante dos ciclos automatizados.
+
+Las mediciones de carga y capturas históricas no
+corresponden al despliegue TLS.
+
+Consultar el [plan de continuidad](docs/evaluacion/CONTINUIDAD_TLS_INFRAESTRUCTURA.md).
 
 ## 18. Conclusiones
+
+La ampliación TLS incorpora cifrado y validación de
+identidad en las comunicaciones HTTP de negocio.
+La última ejecución registra 87 controles aprobados.
 
 Tokyo Noodles integra una interfaz comercial con servicios de identidad, catálogo, clientes, pedidos, pagos, consultas agregadas y mensajería.
 

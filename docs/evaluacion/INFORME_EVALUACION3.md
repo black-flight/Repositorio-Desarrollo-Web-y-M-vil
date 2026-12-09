@@ -261,3 +261,14 @@ La versión definitiva deberá incluir el código correspondiente, instrucciones
 Se incorporan los resultados posteriores del [cierre complementario](CIERRE_COMPLEMENTARIO_E3.md), incluyendo sus evidencias, incidencias y limitaciones.
 
 Los resultados actualizados complementan las ejecuciones históricas descritas en este documento. Para el estado técnico de cierre se deben consultar las matrices actualizadas y el informe complementario.
+
+## Ampliación final TLS
+
+La ejecución 20261208_220726 acredita 87 controles
+aprobados en el entorno HTTPS local.
+
+Se mantienen separados los resultados históricos
+y las pruebas posteriores de transporte.
+
+- [Cierre de validación](CIERRE_TLS.md)
+- [Guía reproducible](GUIA_TLS.md)

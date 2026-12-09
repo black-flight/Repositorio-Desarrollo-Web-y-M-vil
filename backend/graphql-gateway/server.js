@@ -1,4 +1,6 @@
 const express = require('express');
+const https = require('https');
+const fs = require('fs');
 const crypto = require('crypto');
 const { ApolloServer, gql, ForbiddenError } = require('apollo-server-express');
 const { parse } = require('graphql');
@@ -271,9 +273,22 @@ async function iniciar() {
         bodyParserConfig: false
     });
 
-    app.listen(8090, '0.0.0.0', () => {
-        console.log('GraphQL privado iniciado en 8090');
-    });
+    if (process.env.TOKYO_TLS === '1') {
+        const opcionesTLS = {
+            key: fs.readFileSync('/tls/server.key'),
+            cert: fs.readFileSync('/tls/server.pem'),
+            minVersion: 'TLSv1.2'
+        };
+
+        https.createServer(opcionesTLS, app)
+            .listen(8090, '0.0.0.0', () => {
+                console.log('GraphQL privado TLS iniciado en 8090');
+            });
+    } else {
+        app.listen(8090, '0.0.0.0', () => {
+            console.log('GraphQL privado iniciado en 8090');
+        });
+    }
 }
 
 iniciar();

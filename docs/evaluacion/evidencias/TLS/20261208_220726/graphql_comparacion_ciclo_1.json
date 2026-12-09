@@ -1,0 +1,37 @@
+{
+  "esperado_desde_rest": {
+    "id": "ORD-1D27E5EB90F5",
+    "estado": "pagado",
+    "total": 13800,
+    "modalidad": "retiro",
+    "items": [
+      {
+        "productId": "1",
+        "nombre": "Shio Ramen",
+        "cantidad": 1,
+        "precioUnitario": 13800,
+        "subtotal": 13800,
+        "disponibleActual": true
+      }
+    ],
+    "advertencias": []
+  },
+  "observado_graphql": {
+    "id": "ORD-1D27E5EB90F5",
+    "estado": "pagado",
+    "total": 13800,
+    "modalidad": "retiro",
+    "items": [
+      {
+        "productId": "1",
+        "nombre": "Shio Ramen",
+        "cantidad": 1,
+        "precioUnitario": 13800,
+        "subtotal": 13800,
+        "disponibleActual": true
+      }
+    ],
+    "advertencias": []
+  },
+  "coincidencia": true
+}

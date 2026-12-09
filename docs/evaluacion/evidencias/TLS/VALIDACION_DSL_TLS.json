@@ -1,0 +1,9 @@
+{
+  "fecha_utc": "2026-12-09T01:16:28.321753+00:00",
+  "herramienta": "structurizr/cli@sha256:717e320e0ad52335ea9939bf5fae092620cc3deccecf6f280a5b6fee99763c53",
+  "archivo": "docs/arquitectura/TokyoNoodles_TLS.dsl",
+  "sha256": "6c16ee2a477e8e11bd8e644dce6cdc5dfb47416c14ed3d7cbaf2f81d9d279012",
+  "codigo_salida": 0,
+  "validacion": "APROBADA",
+  "salida": "***********************************************************************************\n  _____ _                   _              _          \n / ____| |                 | |            (_)         \n| (___ | |_ _ __ _   _  ___| |_ _   _ _ __ _ _____ __ \n \\___ \\| __| '__| | | |/ __| __| | | | '__| |_  / '__|\n ____) | |_| |  | |_| | (__| |_| |_| | |  | |/ /| |   \n|_____/ \\__|_|   \\__,_|\\___|\\__|\\__,_|_|  |_/___|_|   \n                                                      \nStructurizr CLI will not receive any further updates - please migrate to the new\nconsolidated tooling for new features, bug fixes, and security updates:\n\n - Introducing Structurizr vNext: https://www.patreon.com/posts/146923136\n - GitHub repo: https://github.com/structurizr/structurizr\n - Docker image: https://hub.docker.com/r/structurizr/structurizr\n - Building from source: https://docs.structurizr.com/building\n - Prebuilt binaries: https://docs.structurizr.com/binaries\n - Commands: https://docs.structurizr.com/commands\n***********************************************************************************\n\n"
+}

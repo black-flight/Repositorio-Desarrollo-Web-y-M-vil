@@ -1,0 +1,80 @@
+OK: gateway TLSv1.3 TLS_AES_256_GCM_SHA384 HTTP 200
+RECHAZADO: gateway ca_no_confiable
+RECHAZADO: gateway nombre_incorrecto
+HTTP SIN TLS RECHAZADO: gateway
+OK: auth TLSv1.3 TLS_AES_256_GCM_SHA384 HTTP 200
+RECHAZADO: auth ca_no_confiable
+RECHAZADO: auth nombre_incorrecto
+HTTP SIN TLS RECHAZADO: auth
+OK: inventory TLSv1.3 TLS_AES_256_GCM_SHA384 HTTP 200
+RECHAZADO: inventory ca_no_confiable
+RECHAZADO: inventory nombre_incorrecto
+HTTP SIN TLS RECHAZADO: inventory
+OK: orders TLSv1.3 TLS_AES_256_GCM_SHA384 HTTP 200
+RECHAZADO: orders ca_no_confiable
+RECHAZADO: orders nombre_incorrecto
+HTTP SIN TLS RECHAZADO: orders
+OK: clients TLSv1.3 TLS_AES_256_GCM_SHA384 HTTP 200
+RECHAZADO: clients ca_no_confiable
+RECHAZADO: clients nombre_incorrecto
+HTTP SIN TLS RECHAZADO: clients
+OK: payments TLSv1.3 TLS_AES_256_GCM_SHA384 HTTP 200
+RECHAZADO: payments ca_no_confiable
+RECHAZADO: payments nombre_incorrecto
+HTTP SIN TLS RECHAZADO: payments
+OK: graphql TLSv1.3 TLS_AES_256_GCM_SHA384 HTTP 200
+RECHAZADO: graphql ca_no_confiable
+RECHAZADO: graphql nombre_incorrecto
+HTTP SIN TLS RECHAZADO: graphql
+[
+  {
+    "servicio": "gateway",
+    "puerto": 8000,
+    "tls": "TLSv1.3",
+    "cifrado": "TLS_AES_256_GCM_SHA384",
+    "http": 200
+  },
+  {
+    "servicio": "auth",
+    "puerto": 9003,
+    "tls": "TLSv1.3",
+    "cifrado": "TLS_AES_256_GCM_SHA384",
+    "http": 200
+  },
+  {
+    "servicio": "inventory",
+    "puerto": 9001,
+    "tls": "TLSv1.3",
+    "cifrado": "TLS_AES_256_GCM_SHA384",
+    "http": 200
+  },
+  {
+    "servicio": "orders",
+    "puerto": 9002,
+    "tls": "TLSv1.3",
+    "cifrado": "TLS_AES_256_GCM_SHA384",
+    "http": 200
+  },
+  {
+    "servicio": "clients",
+    "puerto": 9004,
+    "tls": "TLSv1.3",
+    "cifrado": "TLS_AES_256_GCM_SHA384",
+    "http": 200
+  },
+  {
+    "servicio": "payments",
+    "puerto": 9005,
+    "tls": "TLSv1.3",
+    "cifrado": "TLS_AES_256_GCM_SHA384",
+    "http": 200
+  },
+  {
+    "servicio": "graphql",
+    "puerto": 8090,
+    "tls": "TLSv1.3",
+    "cifrado": "TLS_AES_256_GCM_SHA384",
+    "http": 200
+  }
+]
+OK: TLS INTERNO VERIFICADO 7/7

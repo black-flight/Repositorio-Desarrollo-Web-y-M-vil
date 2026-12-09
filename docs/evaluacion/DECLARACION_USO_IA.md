@@ -48,3 +48,21 @@ A continuación, se presenta un prompt representativo que sintetiza las consulta
 Declaro que utilicé inteligencia artificial generativa como herramienta de apoyo técnico y documental durante la preparación, diagnóstico, fortalecimiento de seguridad y validación de Tokyo Noodles.
 
 Las evidencias de ejecución corresponden a las pruebas realizadas en mi entorno local, incluyendo sus resultados, incidencias y correcciones.
+
+## Ampliación de seguridad de transporte
+
+ChatGPT también fue utilizado para generar, adaptar
+y revisar código, configuración de Nginx, generación
+de certificados, integración TLS de FastAPI y GraphQL,
+scripts de validación y documentación de arquitectura.
+
+La asistencia incluyó el diagnóstico y corrección
+del script de correlación de operaciones.
+
+Se incorporaron Nginx, cryptography, TLS y una
+autoridad certificadora local como mecanismos
+técnicos complementarios.
+
+Las ejecuciones corresponden al entorno local.
+Se conserva la incidencia inicial y la repetición
+posterior aprobada.

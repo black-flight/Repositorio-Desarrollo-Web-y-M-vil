@@ -1,0 +1,179 @@
+{
+  "fecha_utc": "2026-12-09T01:02:55.831157+00:00",
+  "run_id": "20261208_220231",
+  "api": "https://localhost:8443/api",
+  "base_git": "44e5a1783d2626663d16e3891a050dcd75ea3800",
+  "sha256_archivos_tls": {
+    "compose.tls.yaml": "68ad2c1caac28bbce5ce5c58ac5e6100eb9856e4bddde6e4d693d10619023442",
+    "infra/tls/nginx.conf": "0ea67f364115e9bf3ce9655ab3e075809bfb95177ccecb8b82533ca9802ff1a2",
+    "backend/graphql-gateway/server.js": "dd2877ea2b129714bbac455a4d6e3fb9e3c51922f2b0d848d9785e641a594cbd",
+    "frontend/api.js": "64bae94a0d25ee9d737d181a1f2035b5e385742432b820a7b01d3fef3f822925",
+    "backend/scripts/generar_certificados_tls.py": "b0a25859dd2506c6f574bdd29b9b2f1f4797f5e5a2df62568ca6c5639b1e2eb6",
+    "backend/scripts/verificar_https.py": "5362e377f7b94bbc4931a192ba6f3426c780546d94042708fb2cbb46a81efd35",
+    "backend/scripts/verificar_tls_interno.py": "f2672abf377b3e96fa83c387505d188de8d34fd7d24f9acbb8837a092f793adf",
+    "backend/scripts/auditoria_integracion_tls.py": "e55c041cb70b364d5d6101e879cb2d7bd715a6835cc0f83f96e017d95dd09016"
+  },
+  "ciclos": [],
+  "resultados": [
+    {
+      "ciclo": 0,
+      "id": "CFG-AUTH_SERVICE_URL",
+      "descripcion": "Gateway: AUTH_SERVICE_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://auth:9003"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-INVENTORY_URL",
+      "descripcion": "Gateway: INVENTORY_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://inventory:9001"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-ORDERS_URL",
+      "descripcion": "Gateway: ORDERS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://orders:9002"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-CLIENTS_URL",
+      "descripcion": "Gateway: CLIENTS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://clients:9004"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-PAYMENTS_URL",
+      "descripcion": "Gateway: PAYMENTS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://payments:9005"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-GRAPHQL_URL",
+      "descripcion": "Gateway: GRAPHQL_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://graphql:8090"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-orders-INVENTORY_URL",
+      "descripcion": "orders: INVENTORY_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://inventory:9001"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-orders-CLIENTS_URL",
+      "descripcion": "orders: CLIENTS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://clients:9004"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-payments-ORDERS_URL",
+      "descripcion": "payments: ORDERS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://orders:9002"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-graphql-ORDERS_URL",
+      "descripcion": "graphql: ORDERS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://orders:9002"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-graphql-INVENTORY_URL",
+      "descripcion": "graphql: INVENTORY_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://inventory:9001"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-PRIVADOS",
+      "descripcion": "Servicios sin puertos publicados directamente",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-DEMO-clients",
+      "descripcion": "Correo externo deshabilitado",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-DEMO-payments",
+      "descripcion": "Correo externo deshabilitado",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-PAGO-DEMO",
+      "descripcion": "Pago exclusivamente simulado",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "TLS-PERIMETRAL",
+      "descripcion": "Suite HTTPS perimetral",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "TLS-INTERNO",
+      "descripcion": "Suite TLS interna 7 servicios",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 1,
+      "id": "F01",
+      "descripcion": "POST /auth/register",
+      "estado": "FALLIDA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          201
+        ],
+        "operacion_id": "5a99c1bf-3739-446e-8de7-cfd4d4ee82c1",
+        "correlacion_confirmada": false
+      }
+    }
+  ],
+  "aprobadas": 17,
+  "fallidas": 1,
+  "interrupcion": "RuntimeError",
+  "completo": false,
+  "alcance": "HTTPS local con CA privada. Datos ficticios. Pago y correo DEMO. No acredita TLS en MongoDB, Vault ni ActiveMQ."
+}
