@@ -1,0 +1,130 @@
+=== CIERRE COMPLEMENTARIO R13 / M04 ===
+
+Responsable: Patricio Frez
+Proyecto: Tokyo Noodles
+Entorno: tokyo-noodles-limpio
+Fecha de cierre: 2026-12-06T16:05:54.977384-03:00
+Navegador: Brave
+Version detectada al cierre: 158.1.100.62
+Revision Git principal al cierre: aa8a184a46a8d7822cbdc3c4f728ea904d753377
+Cambios locales al cierre: SI
+Metodo: validacion manual mediante DevTools
+Rol: visitante y cliente de prueba
+Datos: ficticios
+Revision visual de capturas: APROBADA
+Correspondencia binaria SHA256: VERIFICADA
+
+=== M04-01 ===
+Dispositivo: Movil
+Resolucion medida: 390x844
+Accion: Catalogo
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: Productos y boton Agregar visibles
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_03_CATALOGO_MOVIL_MEDICION_390x844.png
+SHA256: 80efa0a94e2d7c78fb679a51b4e5733a23a9167738c94afabc24e4c9a8ae9407
+Fecha archivo: 2026-12-06T15:47:09.835417
+
+=== M04-02 ===
+Dispositivo: Movil
+Resolucion medida: 390x844
+Accion: Login incorrecto
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: HTTP 401 y mensaje de credenciales incorrectas
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_05_MOVIL_LOGIN_ERROR.png
+SHA256: 8f49bf88e5e06ba15815dc965ca55923b30cab3b535701d6d1f680150a712965
+Fecha archivo: 2026-12-06T15:56:34.263072
+
+=== M04-03 ===
+Dispositivo: Movil
+Resolucion medida: 390x844
+Accion: Login correcto
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: Perfil de cliente validado
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_06_MOVIL_LOGIN_CORRECTO.png
+SHA256: 95f0ec10e05b7b28e8c6819938d9f4873811937ea6b297cfc6173d2a93dd7e0c
+Fecha archivo: 2026-12-06T15:57:45.759074
+
+=== M04-04 ===
+Dispositivo: Movil
+Resolucion medida: 390x844
+Accion: Carrito
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: Shio Ramen agregado y subtotal visible
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_07_MOVIL_CARRITO.png
+SHA256: 0bfdcfb6ab0181868a0c34420cc6de922cda62f82e374216136abe92fdae4988
+Fecha archivo: 2026-12-06T15:58:26.224909
+
+=== M04-05 ===
+Dispositivo: Escritorio
+Resolucion medida: 918x768
+Accion: Catalogo
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: Productos y boton Agregar visibles
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_04_CATALOGO_ESCRITORIO_MEDICION.png
+SHA256: b16d429a45d2ba17cb745f636b3e391fa8aec970ff5eccbb3bde7a19b2516963
+Fecha archivo: 2026-12-06T15:47:39.666912
+
+=== M04-06 ===
+Dispositivo: Escritorio
+Resolucion medida: 918x768
+Accion: Login incorrecto
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: HTTP 401 y mensaje de credenciales incorrectas
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_08_ESCRITORIO_LOGIN_ERROR.png
+SHA256: f9ddea0930d24d9e0c260b52de258243893e677e05373a0b364486d2c5667c16
+Fecha archivo: 2026-12-06T15:59:57.550529
+
+=== M04-07 ===
+Dispositivo: Escritorio
+Resolucion medida: 918x768
+Accion: Login correcto
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: Perfil de cliente validado
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_09_ESCRITORIO_LOGIN_CORRECTO.png
+SHA256: de4737ad7a18adef944a787ec9b8608efab6b90784710534bc281a42cba00cb3
+Fecha archivo: 2026-12-06T16:00:29.841340
+
+=== M04-08 ===
+Dispositivo: Escritorio
+Resolucion medida: 918x768
+Accion: Carrito
+Esperado: operacion correcta y contenido sin desbordamiento
+Observado: Shio Ramen y Miso Ramen agregados
+Desbordamiento horizontal: false
+Resultado: APROBADA
+Captura: R13_10_ESCRITORIO_CARRITO.png
+SHA256: 1346776e7cb28fd7a5de56802162b7181afec802c8d0ff2cac2864de61c98e8d
+Fecha archivo: 2026-12-06T16:00:57.454305
+
+=== RESULTADO FINAL ===
+Controles funcionales aprobados: 8/8
+Capturas verificadas por SHA256: 8/8
+Desbordamientos horizontales detectados: 0/8
+Resultado M04: APROBADO
+
+Limitaciones:
+- Dos resoluciones emuladas mediante Brave DevTools.
+- No se acredita prueba sobre dispositivo fisico.
+- No se acredita compatibilidad con todos los navegadores.
+- La revision Git y version del navegador se registran al cierre.
+- Las advertencias de scripts de contenido no se atribuyen al proyecto sin diagnostico.
+
+Archivos funcionales modificados: NO
+Credenciales modificadas: NO
+Contenedores modificados: NO
+Restauracion requerida por esta documentacion: NO
+Evidencias anteriores conservadas: SI

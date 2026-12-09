@@ -1,0 +1,27 @@
+{
+  "run_id": "f57fc438-b3d1-4dfc-bc43-e363828c116a",
+  "fecha_utc": "2026-12-03T23:10:06.745506+00:00",
+  "contexto": {
+    "pedido": "ORD-84E34D16F096",
+    "pago": "PAY-FE2B4AF13C4C",
+    "broker_activo_final": true
+  },
+  "resultados": [
+    {
+      "id": "PRECONDICION",
+      "descripcion": "Ejecucion interrumpida",
+      "estado": "BLOQUEADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "tipo": "RuntimeError",
+        "motivo": "Consulta Docker fallida"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 0,
+    "FALLIDA": 0,
+    "BLOQUEADA": 1
+  }
+}

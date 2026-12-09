@@ -1,8 +1,40 @@
+# Credenciales
+**/.env
+**/.env.*
+**/.vault-token
+**/*.pem
+**/*.key
+**/vault-data/
+
+# Control de versiones
+.git/
+.gitignore
+
+# Dependencias y archivos temporales
 **/__pycache__/
 **/*.pyc
+**/*.pyo
+**/.pytest_cache/
 **/node_modules/
-.env
-.git/
-*.zip
-*/evidencias/*.json
-*/evidencias/*.har
+**/.venv/
+**/venv/
+
+# Respaldos y archivos privados
+**/respaldos_privados/
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+**/*.log
+**/*.har
+
+# Multimedia y archivos comprimidos
+**/*.zip
+**/*.mp4
+**/*.sfk
+
+# Documentación y evidencias
+docs/
+
+# Archivos del sistema
+**/.DS_Store
+**/Thumbs.db

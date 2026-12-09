@@ -1,0 +1,38 @@
+{
+  "run_id": "1c17f886-bda5-4a4c-a8ff-22b92e283ca1",
+  "fecha_utc": "2026-12-03T22:54:57.216809+00:00",
+  "alcance": "Controles negativos HTTP y Mongo en entorno local; solo datos ficticios",
+  "contexto": {
+    "cliente_A": {
+      "id": "USR-103009479",
+      "usuario": "demoaa418f5e",
+      "registro_op": "81d21cfe-ec7b-4c90-8304-ea267cb3399d",
+      "login_op": "98a38a77-3169-4e35-b4b3-46d9f49d12bd"
+    },
+    "cliente_B": {
+      "id": "USR-936724647",
+      "usuario": "demo89f187c9",
+      "registro_op": "512485b6-456e-402a-a611-295fb5e2f0e8",
+      "login_op": "9b85ed7a-8c5a-4399-8664-5ce289acad7d"
+    },
+    "pedido": "ORD-C84E25AAA97E",
+    "pago": "PAY-D1E60B4C0334"
+  },
+  "resultados": [
+    {
+      "id": "PRECONDICION",
+      "descripcion": "Ejecucion interrumpida",
+      "estado": "BLOQUEADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "tipo": "RuntimeError"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 0,
+    "FALLIDA": 0,
+    "BLOQUEADA": 1
+  }
+}

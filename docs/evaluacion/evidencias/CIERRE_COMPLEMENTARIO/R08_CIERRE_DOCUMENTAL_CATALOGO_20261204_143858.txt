@@ -1,0 +1,21 @@
+=== CIERRE DOCUMENTAL R08 CATALOGO ===
+Fecha: 2026-12-04T14:38:58.928673-03:00
+Proyecto: tokyo-noodles-limpio
+Operacion: 34e7c0f3-c256-4756-be04-7396bbb03929
+Endpoint: GET /api/public/products
+HTTP observado: 200
+Registro original: R08_TRAZABILIDAD_CATALOGO_20261204_141930.txt
+SHA256 registro: 54dd23b9e32576fba4001fa7b7e4e7bfb7c7a3857c8c74705af7d7a740b1aaac
+Captura: R08_01_CATALOGO_NETWORK.png
+SHA256 captura: c4750e6df2108ef50792630622c3d49248dea9e47d88a9c3976a919c3063dfbf
+Dimensiones: 1432x808
+Tamano bytes: 376169
+Controles funcionales aprobados: 5/5
+Captura presente: SI
+Cabecera PNG valida: SI
+Revision visual de imagen compartida: APROBADA
+Correspondencia binaria con imagen compartida: NO VERIFICADA
+Registro original modificado: NO
+Solicitudes HTTP adicionales: NO
+Alcance: trazabilidad real del recorrido publico de lectura
+Resultado documental: APROBADO

@@ -1,6 +1,7 @@
 import os
 import re
 import logging
+from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
@@ -38,6 +39,7 @@ app.add_middleware(
 AUTH_SERVICE_URL = os.getenv("AUTH_SERVICE_URL", "http://127.0.0.1:9003")
 VAULT_ADDR = os.getenv("VAULT_ADDR", "http://127.0.0.1:8200")
 VAULT_TOKEN = os.getenv("VAULT_TOKEN")
+VAULT_TOKEN_FILE = os.getenv("VAULT_TOKEN_FILE")
 
 INVENTORY_URL = os.getenv("INVENTORY_URL", "http://127.0.0.1:9001")
 ORDERS_URL = os.getenv("ORDERS_URL", "http://127.0.0.1:9002")
@@ -45,8 +47,29 @@ CLIENTS_URL = os.getenv("CLIENTS_URL", "http://127.0.0.1:9004")
 PAYMENTS_URL = os.getenv("PAYMENTS_URL", "http://127.0.0.1:9005")
 GRAPHQL_URL = os.getenv("GRAPHQL_URL", "http://127.0.0.1:8090")
 
-if not VAULT_TOKEN:
-    raise RuntimeError("Configurar VAULT_TOKEN")
+if not VAULT_TOKEN_FILE and not VAULT_TOKEN:
+    raise RuntimeError("Configurar acceso a Vault")
+
+
+def obtener_token_vault():
+    if VAULT_TOKEN_FILE:
+        try:
+            token = Path(
+                VAULT_TOKEN_FILE
+            ).read_text(encoding="utf-8").strip()
+
+            if token:
+                return token
+
+        except OSError:
+            pass
+
+        raise HTTPException(
+            status_code=503,
+            detail="Credencial de Vault no disponible"
+        )
+
+    return VAULT_TOKEN
 
 
 async def secretos_gateway(operacion_id: str = ""):
@@ -55,7 +78,7 @@ async def secretos_gateway(operacion_id: str = ""):
             respuesta = await cliente.get(
                 f"{VAULT_ADDR}/v1/secret/data/gateway",
                 headers={
-                    "X-Vault-Token": VAULT_TOKEN,
+                    "X-Vault-Token": obtener_token_vault(),
                     "X-Operacion": operacion_id
                 }
             )

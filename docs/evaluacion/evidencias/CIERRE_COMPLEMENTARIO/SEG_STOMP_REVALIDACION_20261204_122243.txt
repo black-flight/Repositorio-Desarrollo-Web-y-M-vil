@@ -1,0 +1,54 @@
+=== REVALIDACION STOMP REAL ===
+Fecha: 2026-12-04T12:22:43.351466-03:00
+Proyecto: tokyo-noodles-limpio
+Cliente: biblioteca stomp.py
+Evidencia anterior: SEG_STOMP_REAL_20261204_121715.txt
+OK | Instalacion principal detenida
+OK | Servicio operativo: activemq
+OK | Servicio operativo: orders
+OK | Servicio operativo: events-consumer
+
+=== REGISTROS ANTES ===
+Servicio: activemq
+securityexception | apariciones=2
+password | apariciones=6
+Lineas de registro consultadas: 6
+Servicio: events-consumer
+Lineas de registro consultadas: 0
+
+=== CONEXIONES STOMP INDEPENDIENTES ===
+
+Ejecutando: SEG-STOMP-03
+Biblioteca: 9.0.0
+Duracion: 1.39 segundos
+SEG-STOMP-03 | esperado=CONNECTED | observado=CONNECTED | APROBADO
+
+Ejecutando: SEG-STOMP-04
+Biblioteca: 9.0.0
+Duracion: 0.12 segundos
+SEG-STOMP-04 | esperado=ERROR | observado=ERROR | APROBADO
+
+Ejecutando: SEG-STOMP-05
+Biblioteca: 9.0.0
+Duracion: 0.008 segundos
+SEG-STOMP-05 | esperado=ERROR | observado=ERROR | APROBADO
+
+Ejecutando: SEG-STOMP-06
+Biblioteca: 9.0.0
+Duracion: 1.006 segundos
+SEG-STOMP-06 | esperado=CONNECTED | observado=CONNECTED | APROBADO
+
+=== REGISTROS DESPUES ===
+Servicio: activemq
+securityexception | apariciones=6
+password | apariciones=16
+Lineas de registro consultadas: 16
+Servicio: events-consumer
+Lineas de registro consultadas: 0
+
+=== RESULTADO FINAL ===
+Controles aprobados: 4 / 4
+Resultado: APROBADO
+Credenciales modificadas: NO
+Mensajes publicados: NO
+Evidencia anterior conservada: SI

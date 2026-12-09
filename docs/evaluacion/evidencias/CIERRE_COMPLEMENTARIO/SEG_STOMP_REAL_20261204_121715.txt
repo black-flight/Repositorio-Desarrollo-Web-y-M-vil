@@ -1,0 +1,26 @@
+=== VALIDACION STOMP REAL ===
+Fecha: 2026-12-04T12:17:15.660620-03:00
+Proyecto: tokyo-noodles-limpio
+OK | Instalacion principal detenida
+OK | Servicio disponible: orders
+OK | Servicio disponible: events-consumer
+OK | Servicio disponible: activemq
+OK | Preflight conservado: preflight_20261204_034143.json
+SEG-STOMP-01 | backend/mensajeria/productor.py
+SHA256 local: b612ff6f046ffe8b7e0bf762ae078bad7a67d14f74d946a542e8f1b6adcff82e
+SHA256 desplegado: b612ff6f046ffe8b7e0bf762ae078bad7a67d14f74d946a542e8f1b6adcff82e
+APROBADO
+SEG-STOMP-02 | backend/mensajeria/consumidor.py
+SHA256 local: 29aec4b5c63f07d921780d191215e4530ca8780da106107237bcae361d239f03
+SHA256 desplegado: 29aec4b5c63f07d921780d191215e4530ca8780da106107237bcae361d239f03
+APROBADO
+SEG-STOMP-03 | valid | esperado=CONNECTED | observado=TimeoutError | FALLIDO
+SEG-STOMP-04 | invalid | esperado=ERROR | observado=TimeoutError | FALLIDO
+SEG-STOMP-05 | anonymous | esperado=ERROR | observado=NO_CONFIRMATION | FALLIDO
+SEG-STOMP-06 | valid | esperado=CONNECTED | observado=CONNECTED | APROBADO
+
+Controles aprobados: 3 / 6
+Resultado: FALLIDO
+Credenciales modificadas: NO
+Mensajes publicados: NO
+Pedidos creados: NO

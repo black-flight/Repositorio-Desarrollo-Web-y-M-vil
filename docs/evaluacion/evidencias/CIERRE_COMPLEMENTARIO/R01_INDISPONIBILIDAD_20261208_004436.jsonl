@@ -1,0 +1,4 @@
+{"fecha": "2026-12-08T00:44:36.742595-03:00", "fase": "inicial", "http": 200, "operacion_id": "552bbcce-4530-4c98-aac9-5f4e84a9ed6c", "latencia_ms": 410.03, "productos": 10, "visibles": 8, "aprobado": true}
+{"fecha": "2026-12-08T00:44:44.556143-03:00", "fase": "indisponibilidad", "http": 502, "operacion_id": "3f729408-2798-466b-acce-bf6399cc19a7", "latencia_ms": 8359.99, "aprobado": true}
+{"fecha": "2026-12-08T00:45:57.330168-03:00", "fase": "recuperacion", "http": 502, "operacion_id": "f25f00f7-a712-40b2-bfd7-987f59c6aa60", "latencia_ms": 384.69, "aprobado": false}
+{"fecha": "2026-12-08T00:46:03.120657-03:00", "fase": "recuperacion", "http": 200, "operacion_id": "3f686db5-c975-4d7e-93d0-e46897a17472", "latencia_ms": 432.18, "productos": 10, "visibles": 8, "aprobado": true, "mismo_numero_productos": true}

@@ -1,0 +1,84 @@
+{
+  "fecha": "2026-12-08T00:48:28.450129-03:00",
+  "entorno": "Docker Compose local con datos ficticios",
+  "usuario": "rollback2a881dd3",
+  "resultados": [
+    {
+      "prueba": "R02-01 Identidad inicialmente inexistente",
+      "aprobado": true,
+      "persistencia": {
+        "cuentas": 0,
+        "perfiles": 0,
+        "auth_ids": [],
+        "clients_ids": []
+      }
+    },
+    {
+      "prueba": "R02-02 Fallo controlado del registro",
+      "aprobado": true,
+      "http": 503,
+      "operacion_id": "78f01bf2-0f6b-45a2-a097-71fbbd52cb58",
+      "detalle": "Clients no disponible; cuenta revertida"
+    },
+    {
+      "prueba": "R02-03 Compensacion persistente",
+      "aprobado": true,
+      "persistencia": {
+        "cuentas": 0,
+        "perfiles": 0,
+        "auth_ids": [],
+        "clients_ids": []
+      }
+    },
+    {
+      "prueba": "R02-04 Cuenta revertida no puede iniciar sesion",
+      "aprobado": true,
+      "http": 401,
+      "operacion_id": "06346c0b-8c93-4096-8097-240e6363fb2a"
+    },
+    {
+      "prueba": "R02-05 Reintento del mismo registro",
+      "aprobado": true,
+      "http": 201,
+      "operacion_id": "2b4c6c69-26eb-447c-921c-3e14d496b171"
+    },
+    {
+      "prueba": "R02-06 Cuenta y perfil consistentes",
+      "aprobado": true,
+      "persistencia": {
+        "cuentas": 1,
+        "perfiles": 1,
+        "auth_ids": [
+          "USR-393974517"
+        ],
+        "clients_ids": [
+          "USR-393974517"
+        ]
+      }
+    },
+    {
+      "prueba": "R02-07 Inicio de sesion recuperado",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "63eadc64-4c60-4f52-8a88-052cc5045232"
+    },
+    {
+      "prueba": "R02-08 Consulta del perfil propio",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "fabfb434-2539-4d52-a0d7-5fdb11533ca3"
+    }
+  ],
+  "incidentes": [],
+  "trazas_compensacion": [
+    "auth-1  | 2026-12-08 03:48:55,234 INFO tokyo_noodles operacion_id=78f01bf2-0f6b-45a2-a097-71fbbd52cb58 service=auth-service method=POST path=/register status=201",
+    "auth-1  | 2026-12-08 03:49:03,415 INFO tokyo_noodles operacion_id=78f01bf2-0f6b-45a2-a097-71fbbd52cb58 service=auth-service method=DELETE path=/internal/registration/USR-958114725 status=200",
+    "gateway-1  | 2026-12-08 03:48:54,897 INFO tokyo_noodles.gateway operacion_id=78f01bf2-0f6b-45a2-a097-71fbbd52cb58 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:49:03,417 INFO tokyo_noodles operacion_id=78f01bf2-0f6b-45a2-a097-71fbbd52cb58 service=api-gateway method=POST path=/api/auth/register status=503"
+  ],
+  "intentos_recuperacion": 2,
+  "logout_http": 200,
+  "planificadas": 8,
+  "ejecutadas": 8,
+  "aprobadas": 8
+}

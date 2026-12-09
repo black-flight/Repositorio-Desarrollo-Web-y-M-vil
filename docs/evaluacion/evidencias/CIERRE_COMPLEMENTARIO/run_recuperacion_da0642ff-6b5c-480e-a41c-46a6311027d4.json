@@ -1,0 +1,25 @@
+{
+  "run_id": "da0642ff-6b5c-480e-a41c-46a6311027d4",
+  "fecha_utc": "2026-12-04T15:26:11.152898+00:00",
+  "contexto": {
+    "broker_activo_final": true
+  },
+  "resultados": [
+    {
+      "id": "PRECONDICION",
+      "descripcion": "Ejecucion interrumpida",
+      "estado": "BLOQUEADA",
+      "http": null,
+      "operacion_id": null,
+      "observacion": {
+        "tipo": "RuntimeError",
+        "motivo": "login admin: HTTP 503, esperado 200"
+      }
+    }
+  ],
+  "conteos": {
+    "APROBADA": 0,
+    "FALLIDA": 0,
+    "BLOQUEADA": 1
+  }
+}

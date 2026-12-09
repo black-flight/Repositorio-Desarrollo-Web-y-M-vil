@@ -1,0 +1,57 @@
+{
+  "ejecucion": "d30ee1bb-56ad-427c-9c0e-aa22590ed4de",
+  "fecha_utc": "2026-12-03T21:31:27.725271+00:00",
+  "tipo": "Comprobación de conectividad; NO prueba E2E de persistencia ni permisos",
+  "resultados": [
+    {
+      "id": "gateway",
+      "expected_http": [
+        200
+      ],
+      "observed_http": null,
+      "ok": false,
+      "elapsed_ms": 12076.9,
+      "operacion_id": "4ab90372-c11f-4023-b576-e92e7b479cee"
+    },
+    {
+      "id": "catalogo_publico",
+      "expected_http": [
+        200
+      ],
+      "observed_http": 200,
+      "ok": true,
+      "elapsed_ms": 8481.7,
+      "operacion_id": "fe1fbd26-345e-4d10-aaf3-de3f8aaa6225"
+    },
+    {
+      "id": "frontend",
+      "expected_http": [
+        200
+      ],
+      "observed_http": 200,
+      "ok": true,
+      "elapsed_ms": 120.5,
+      "operacion_id": "495ada15-d0b7-4e02-ad86-6ce11c4814d0"
+    },
+    {
+      "id": "verificacion_correo",
+      "expected_http": [
+        200
+      ],
+      "observed_http": 200,
+      "ok": true,
+      "elapsed_ms": 4.6,
+      "operacion_id": "509bef05-d2dd-4720-8eb7-f7c96ee78353"
+    },
+    {
+      "id": "sin_sesion",
+      "expected_http": [
+        401
+      ],
+      "observed_http": 401,
+      "ok": true,
+      "elapsed_ms": 6.4,
+      "operacion_id": "68f32b08-599c-4a1a-b8c9-51aa320e32a3"
+    }
+  ]
+}

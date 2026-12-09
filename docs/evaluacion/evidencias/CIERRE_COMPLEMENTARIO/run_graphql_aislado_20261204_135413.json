@@ -1,0 +1,283 @@
+{
+  "fecha": "2026-12-04T16:54:21.476Z",
+  "sha256_server": "df8d0c6884914ee1436d60c559f7abf70fa6ecff507b3a861bd545342d66ce48",
+  "entorno": "GraphQL real con dependencias REST simuladas",
+  "planificadas": 19,
+  "ejecutadas": 19,
+  "aprobadas": 19,
+  "fallidas": 0,
+  "no_ejecutadas": 0,
+  "resultados": [
+    {
+      "id": "CP-R09-01",
+      "descripcion": "Agregacion Orders e Inventory",
+      "estado": "APROBADA",
+      "http": 200,
+      "http_esperado": 200,
+      "respuesta": {
+        "id": "ORD-FICTICIO-01",
+        "estado": "pendiente_pago",
+        "total": 27600,
+        "modalidad": "retiro",
+        "advertencias": [],
+        "items": [
+          {
+            "productId": "1",
+            "nombre": "Shio Ramen",
+            "cantidad": 2,
+            "precioUnitario": 13800,
+            "subtotal": 27600,
+            "disponibleActual": false
+          }
+        ]
+      },
+      "dependencias": [
+        {
+          "service": "orders.test",
+          "path": "/orders/ORD-FICTICIO-01",
+          "operation": "graphql-complementario-001"
+        },
+        {
+          "service": "inventory.test",
+          "path": "/products",
+          "operation": "graphql-complementario-001"
+        }
+      ]
+    },
+    {
+      "id": "CP-R09-02",
+      "descripcion": "Orders rechaza acceso a pedido ajeno",
+      "estado": "APROBADA",
+      "http": 200,
+      "http_esperado": 200,
+      "error_graphql": "FORBIDDEN",
+      "dependencias": [
+        {
+          "service": "orders.test",
+          "path": "/orders/ORD-FICTICIO-01",
+          "operation": "graphql-complementario-001"
+        }
+      ]
+    },
+    {
+      "id": "CP-R09-03",
+      "descripcion": "Pedido inexistente",
+      "estado": "APROBADA",
+      "http": 200,
+      "http_esperado": 200,
+      "dependencias": [
+        {
+          "service": "orders.test",
+          "path": "/orders/ORD-FICTICIO-01",
+          "operation": "graphql-complementario-001"
+        }
+      ]
+    },
+    {
+      "id": "CP-R09-04",
+      "descripcion": "Fallo de transporte hacia Orders",
+      "estado": "APROBADA",
+      "http": 200,
+      "http_esperado": 200,
+      "error_graphql": "Orders no disponible",
+      "dependencias": [
+        {
+          "service": "orders.test",
+          "path": "/orders/ORD-FICTICIO-01",
+          "operation": "graphql-complementario-001"
+        }
+      ]
+    },
+    {
+      "id": "CP-R09-05",
+      "descripcion": "Inventory no disponible: respuesta parcial",
+      "estado": "APROBADA",
+      "http": 200,
+      "http_esperado": 200,
+      "respuesta": {
+        "id": "ORD-FICTICIO-01",
+        "estado": "pendiente_pago",
+        "total": 27600,
+        "modalidad": "retiro",
+        "advertencias": [
+          "No se pudo consultar la disponibilidad actual"
+        ],
+        "items": [
+          {
+            "productId": "1",
+            "nombre": "Shio Ramen",
+            "cantidad": 2,
+            "precioUnitario": 13800,
+            "subtotal": 27600,
+            "disponibleActual": null
+          }
+        ]
+      },
+      "dependencias": [
+        {
+          "service": "orders.test",
+          "path": "/orders/ORD-FICTICIO-01",
+          "operation": "graphql-complementario-001"
+        },
+        {
+          "service": "inventory.test",
+          "path": "/products",
+          "operation": "graphql-complementario-001"
+        }
+      ]
+    },
+    {
+      "id": "CP-R09-06",
+      "descripcion": "Recuperacion posterior de Inventory",
+      "estado": "APROBADA",
+      "http": 200,
+      "http_esperado": 200,
+      "respuesta": {
+        "id": "ORD-FICTICIO-01",
+        "estado": "pendiente_pago",
+        "total": 27600,
+        "modalidad": "retiro",
+        "advertencias": [],
+        "items": [
+          {
+            "productId": "1",
+            "nombre": "Shio Ramen",
+            "cantidad": 2,
+            "precioUnitario": 13800,
+            "subtotal": 27600,
+            "disponibleActual": false
+          }
+        ]
+      },
+      "dependencias": [
+        {
+          "service": "orders.test",
+          "path": "/orders/ORD-FICTICIO-01",
+          "operation": "graphql-complementario-001"
+        },
+        {
+          "service": "inventory.test",
+          "path": "/products",
+          "operation": "graphql-complementario-001"
+        }
+      ]
+    },
+    {
+      "id": "CP-R09-07",
+      "descripcion": "Secreto GraphQL ausente",
+      "estado": "APROBADA",
+      "http": 403,
+      "http_esperado": 403,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-08",
+      "descripcion": "Secreto GraphQL incorrecto",
+      "estado": "APROBADA",
+      "http": 403,
+      "http_esperado": 403,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-09",
+      "descripcion": "Identidad ausente",
+      "estado": "APROBADA",
+      "http": 401,
+      "http_esperado": 401,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-10",
+      "descripcion": "Introspeccion rechazada",
+      "estado": "APROBADA",
+      "http": 400,
+      "http_esperado": 400,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-11",
+      "descripcion": "Mutacion rechazada",
+      "estado": "APROBADA",
+      "http": 400,
+      "http_esperado": 400,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-12",
+      "descripcion": "Fragmento rechazado",
+      "estado": "APROBADA",
+      "http": 400,
+      "http_esperado": 400,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-13",
+      "descripcion": "Operaciones multiples rechazadas",
+      "estado": "APROBADA",
+      "http": 400,
+      "http_esperado": 400,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-14",
+      "descripcion": "Limite permitido de 25 campos",
+      "estado": "APROBADA",
+      "http": 200,
+      "http_esperado": 200,
+      "dependencias": [
+        {
+          "service": "orders.test",
+          "path": "/orders/ORD-FICTICIO-01",
+          "operation": "graphql-complementario-001"
+        },
+        {
+          "service": "inventory.test",
+          "path": "/products",
+          "operation": "graphql-complementario-001"
+        }
+      ]
+    },
+    {
+      "id": "CP-R09-15",
+      "descripcion": "Rechazo de 26 campos",
+      "estado": "APROBADA",
+      "http": 400,
+      "http_esperado": 400,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-16",
+      "descripcion": "Longitud superior a 2000 caracteres",
+      "estado": "APROBADA",
+      "http": 400,
+      "http_esperado": 400,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-17",
+      "descripcion": "Profundidad sintactica superior a 5",
+      "estado": "APROBADA",
+      "http": 400,
+      "http_esperado": 400,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-18",
+      "descripcion": "Cuerpo HTTP superior a 8 KiB",
+      "estado": "APROBADA",
+      "http": 413,
+      "http_esperado": 413,
+      "dependencias": []
+    },
+    {
+      "id": "CP-R09-19",
+      "descripcion": "Metodo GET no permitido",
+      "estado": "APROBADA",
+      "http": 405,
+      "http_esperado": 405,
+      "dependencias": []
+    }
+  ],
+  "sha256_prueba": "4fc9cdaf378c11eb10f48553109bedda9eb181832a793b3331102d3c7dcadafb",
+  "codigo_salida": 0
+}

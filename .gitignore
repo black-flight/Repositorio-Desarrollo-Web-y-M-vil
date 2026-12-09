@@ -1,28 +1,38 @@
+# Python
 __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
-
-node_modules/
-
 .venv/
 venv/
 
+# Node.js
+node_modules/
+
+# Credenciales y secretos
 .env
 .env.*
 !.env.example
+.vault-token
+vault-data/
+*.pem
+*.key
 
+# Bases de datos y respaldos privados
 *.sqlite
 *.sqlite3
 *.db
+respaldos_privados/
 
+# Archivos potencialmente sensibles
 *.log
+*.har
 
-.vault-token
-vault-data/
+# Videos y archivos comprimidos
+*.mp4
+*.sfk
+*.zip
 
-respaldo_*.zip
-TokyoNoodles_revision_*.zip
-
+# Archivos del sistema
 .DS_Store
 Thumbs.db

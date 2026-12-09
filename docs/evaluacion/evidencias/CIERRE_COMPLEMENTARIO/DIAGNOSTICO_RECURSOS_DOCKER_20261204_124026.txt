@@ -1,0 +1,58 @@
+=== DIAGNOSTICO DE RECURSOS ===
+Fecha: 2026-12-04T12:40:26.113495-03:00
+Proyecto: tokyo-noodles-limpio
+
+=== 1. MEMORIA DE WINDOWS ===
+{"RAM_Total_GB":15.37,"RAM_Libre_GB":2.14,"RAM_Utilizada_Porcentaje":86.05}
+
+=== 2. RECURSOS ASIGNADOS A DOCKER ===
+CPU=16 RAM_BYTES=7994208256
+
+=== 3. ESTADO DE AMBOS PROYECTOS ===
+tokyo-noodles-e3 | Contenedores activos: 0
+tokyo-noodles-limpio | Contenedores activos: 12
+
+=== 4. CONSUMO DE LOS CONTENEDORES ===
+NAME                                     CPU %     MEM USAGE / LIMIT     MEM %     PIDS
+tokyo-noodles-limpio-activemq-1          0.79%     322.6MiB / 7.445GiB   4.23%     74
+tokyo-noodles-limpio-auth-1              0.28%     41.96MiB / 7.445GiB   0.55%     6
+tokyo-noodles-limpio-clients-1           0.30%     45.61MiB / 7.445GiB   0.60%     5
+tokyo-noodles-limpio-events-consumer-1   0.18%     25.13MiB / 7.445GiB   0.33%     6
+tokyo-noodles-limpio-frontend-1          0.01%     15.29MiB / 7.445GiB   0.20%     6
+tokyo-noodles-limpio-gateway-1           0.20%     38.57MiB / 7.445GiB   0.51%     3
+tokyo-noodles-limpio-graphql-1           0.00%     28.65MiB / 7.445GiB   0.38%     7
+tokyo-noodles-limpio-inventory-1         0.35%     41.72MiB / 7.445GiB   0.55%     6
+tokyo-noodles-limpio-mongo-1             15.40%    308.8MiB / 7.445GiB   4.05%     53
+tokyo-noodles-limpio-orders-1            0.28%     43.23MiB / 7.445GiB   0.57%     5
+tokyo-noodles-limpio-payments-1          0.27%     42.2MiB / 7.445GiB    0.55%     5
+tokyo-noodles-limpio-vault-1             0.93%     39.46MiB / 7.445GiB   0.52%     22
+
+=== 5. MEMORIA DEL ENTORNO LINUX ===
+MemTotal:        7806844 kB
+MemAvailable:    6051728 kB
+SwapTotal:       2097152 kB
+SwapFree:        2097152 kB
+
+=== 6. LATENCIA HTTP ===
+{"intento": 1, "servicio": "gateway_local", "resultado": "200", "ms": 16271.3}
+{"intento": 1, "servicio": "auth_interno", "resultado": "200", "ms": 6547.9}
+{"intento": 2, "servicio": "gateway_local", "resultado": "200", "ms": 6.1}
+{"intento": 2, "servicio": "auth_interno", "resultado": "200", "ms": 112.5}
+{"intento": 3, "servicio": "gateway_local", "resultado": "200", "ms": 4.1}
+{"intento": 3, "servicio": "auth_interno", "resultado": "200", "ms": 3.0}
+
+=== 7. REGISTROS RECIENTES ===
+Servicio: gateway
+503 service unavailable | apariciones=1
+Lineas consultadas: 10
+Servicio: auth
+outcome=ok | apariciones=2
+Lineas consultadas: 13
+Servicio: mongo
+Lineas consultadas: 300
+
+=== DIAGNOSTICO FINALIZADO ===
+Archivos funcionales modificados: NO
+Credenciales modificadas: NO
+Contenedores reiniciados: NO
+Pedidos creados: NO

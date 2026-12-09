@@ -1,0 +1,24 @@
+Tokyo Noodles
+Comprobacion de permisos de HashiCorp Vault
+Fecha: 2026-12-03
+Entorno: Docker Compose local
+
+OK | Lectura autorizada de secretos
+OK | Escritura de secretos denegada
+OK | Acceso administrativo denegado
+OK | Token raiz ausente en Gateway
+OK | Gateway sin acceso directo a MongoDB
+OK | Secretos internos obtenidos desde Vault
+Resultado: 6/6
+
+Observaciones:
+La lectura de secretos devolvio HTTP 200.
+La escritura y el acceso administrativo devolvieron HTTP 403.
+El Gateway no recibe el token raiz ni las variables
+MONGO_URL e INTERNAL_GATEWAY_SECRET.
+
+La ausencia de variables de entorno no acredita
+por si sola el aislamiento de red de MongoDB.
+
+Resultado registrado mediante una prueba ejecutada
+dentro del contenedor Gateway.

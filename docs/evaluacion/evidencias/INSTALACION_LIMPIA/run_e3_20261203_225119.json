@@ -1,0 +1,130 @@
+{
+  "proyecto": "Tokyo Noodles",
+  "evaluacion": "Unidad 3 - Integración frontend-backend",
+  "fecha_utc": "2026-12-04T01:51:19.176586+00:00",
+  "api_base": "http://127.0.0.1:8000/api",
+  "usuario_prueba": "demof7aaef0e",
+  "pedido_id": "ORD-551813FD3106",
+  "pago_id": "PAY-F14EC47919C9",
+  "resumen": {
+    "total": 14,
+    "aprobadas": 14,
+    "fallidas": 0,
+    "bloqueadas": 0
+  },
+  "resultados": [
+    {
+      "id": "P01",
+      "descripcion": "Catálogo público servido por Inventory a través del Gateway",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200; productos=10",
+      "operacion_id": "7795aeac-f144-4e85-b51b-f8c943dfcfb3",
+      "http_status": 200
+    },
+    {
+      "id": "P02",
+      "descripcion": "Ruta protegida rechaza una sesión ausente",
+      "estado": "APROBADA",
+      "detalle": "HTTP 401; esperado 401",
+      "operacion_id": "fce361c8-d363-4c79-9a42-5c0b9e80f8cf",
+      "http_status": 401
+    },
+    {
+      "id": "P03",
+      "descripcion": "Inicio de sesión a través del API Gateway y Auth Service",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200",
+      "operacion_id": "49db2d51-00eb-4553-96f5-247b7801b86a",
+      "http_status": 200
+    },
+    {
+      "id": "P04",
+      "descripcion": "Identidad y roles devueltos por Auth Service",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200; user_id=USR-626251137",
+      "operacion_id": "7f6f1ef1-20b8-41de-b83c-1af40d27c08f",
+      "http_status": 200
+    },
+    {
+      "id": "P05",
+      "descripcion": "Lectura autenticada del catálogo",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200; productos=10",
+      "operacion_id": "d08ac5ae-a260-4ade-8788-d49a6559c969",
+      "http_status": 200
+    },
+    {
+      "id": "P06",
+      "descripcion": "Rol user no puede crear productos administrativos",
+      "estado": "APROBADA",
+      "detalle": "HTTP 403; esperado 403",
+      "operacion_id": "9999ef2a-a419-443c-b94e-8e027c32b690",
+      "http_status": 403
+    },
+    {
+      "id": "P07",
+      "descripcion": "Creación de pedido desde el contrato Orders",
+      "estado": "APROBADA",
+      "detalle": "HTTP 201; order_id=ORD-551813FD3106",
+      "operacion_id": "70f16f1b-4b54-443a-9308-f5576ddf9d34",
+      "http_status": 201
+    },
+    {
+      "id": "P08",
+      "descripcion": "Reintento de creación idempotente sin duplicar pedido",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200; mismo order_id=True",
+      "operacion_id": "72c081ee-4ad6-445c-99dc-361184786100",
+      "http_status": 200
+    },
+    {
+      "id": "P09",
+      "descripcion": "Persistencia del pedido comprobada con una lectura posterior",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200; estado=pendiente_pago",
+      "operacion_id": "be0cc1da-5f1d-4e0b-bd20-a4cbbf69e442",
+      "http_status": 200
+    },
+    {
+      "id": "P10",
+      "descripcion": "Creación de solicitud de pago asociada al pedido",
+      "estado": "APROBADA",
+      "detalle": "HTTP 201; payment_id=PAY-F14EC47919C9",
+      "operacion_id": "d86d6c67-e23c-4679-865c-35c4db747cb3",
+      "http_status": 201
+    },
+    {
+      "id": "P11",
+      "descripcion": "Reintento de pago idempotente para el mismo pedido",
+      "estado": "APROBADA",
+      "detalle": "HTTP 201; mismo payment_id=True",
+      "operacion_id": "ae3e3964-dd26-4d39-aac5-68ee7138515c",
+      "http_status": 201
+    },
+    {
+      "id": "P12",
+      "descripcion": "Consulta GraphQL agrega Orders e Inventory",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200; resumen=True",
+      "operacion_id": "0dfb9008-1c11-4281-a86b-c5f1e9ff93d2",
+      "http_status": 200
+    },
+    {
+      "id": "P13",
+      "descripcion": "Cierre de sesión",
+      "estado": "APROBADA",
+      "detalle": "HTTP 200",
+      "operacion_id": "cf04eaf2-d4bf-4cf9-945a-83ab6082ad0e",
+      "http_status": 200
+    },
+    {
+      "id": "P14",
+      "descripcion": "Token revocado rechazado en una solicitud posterior",
+      "estado": "APROBADA",
+      "detalle": "HTTP 401; esperado 401",
+      "operacion_id": "97ea7931-efcc-41b3-a965-68d38df6f174",
+      "http_status": 401
+    }
+  ],
+  "nota": "Ejecuciones HTTP reales; no sustituyen la validación visual del navegador ni la prueba en viewport móvil."
+}

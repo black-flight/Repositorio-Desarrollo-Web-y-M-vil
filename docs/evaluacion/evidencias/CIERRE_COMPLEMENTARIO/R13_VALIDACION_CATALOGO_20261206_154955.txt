@@ -1,0 +1,36 @@
+﻿=== R13 VALIDACION RESPONSIVE DEL CATALOGO ===
+Fecha: 2026-12-06 15:49:55
+Proyecto: tokyo-noodles-limpio
+Navegador: Brave
+Metodo: medicion manual mediante DevTools
+Pagina: /menu.php
+
+=== MOVIL ===
+Resolucion medida: 390x844
+Ancho disponible: 390
+Ancho documento: 390
+Desbordamiento horizontal: false
+Productos visibles: SI
+Boton Agregar visible: SI
+Resultado: APROBADO
+Captura: R13_03_CATALOGO_MOVIL_MEDICION_390x844.png
+SHA256: 80EFA0A94E2D7C78FB679A51B4E5733A23A9167738C94AFABC24E4C9A8AE9407
+
+=== ESCRITORIO ===
+Resolucion configurada: 917x768
+Resolucion medida: 918x768
+Ancho disponible: 918
+Ancho documento: 918
+Desbordamiento horizontal: false
+Productos visibles: SI
+Boton Agregar visible: SI
+Resultado: APROBADO
+Captura: R13_04_CATALOGO_ESCRITORIO_MEDICION.png
+SHA256: B16D429A45D2BA17CB745F636B3E391FA8AEC970FF5ECCBB3BDE7A19B2516963
+
+=== RESULTADO ===
+Controles de catalogo: 2/2
+Capturas disponibles: 2/2
+Resultado del catalogo: APROBADO
+Correspondencia binaria con imagenes revisadas: NO VERIFICADA
+Alcance: catalogo responsive en dos resoluciones emuladas

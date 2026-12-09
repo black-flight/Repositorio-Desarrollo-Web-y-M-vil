@@ -20,11 +20,20 @@ def publicar_pedido_pagado(pedido: dict, operacion_id: str) -> None:
         "paid_reference": pedido["referencia_pago"],
         "operacion_id": operacion_id,
     }
+    usuario_stomp = os.getenv("ACTIVEMQ_USER")
+    clave_stomp = os.getenv("ACTIVEMQ_PASSWORD")
+
+    if not (
+        usuario_stomp and usuario_stomp.strip()
+        and clave_stomp and clave_stomp.strip()
+    ):
+        raise RuntimeError("Credenciales STOMP no configuradas")
+
     conexion = stomp.Connection12([(os.getenv("ACTIVEMQ_HOST", "127.0.0.1"),
-                                     int(os.getenv("ACTIVEMQ_PORT", "61613")))], timeout=2)
+                                     int(os.getenv("ACTIVEMQ_PORT", "61613")))], timeout=2, reconnect_attempts_max=1, try_loopback_connect=False)
     try:
-        conexion.connect(os.getenv("ACTIVEMQ_USER", "admin"),
-                         os.getenv("ACTIVEMQ_PASSWORD", "admin"), wait=True)
+        conexion.connect(usuario_stomp,
+                         clave_stomp, wait=True)
         conexion.send("/queue/tokyo.orders", json.dumps(evento),
                      headers={"persistent": "true", "content-type": "application/json"})
         logger.info("operacion_id=%s event_id=%s stomp=send_called", operacion_id, evento["event_id"])

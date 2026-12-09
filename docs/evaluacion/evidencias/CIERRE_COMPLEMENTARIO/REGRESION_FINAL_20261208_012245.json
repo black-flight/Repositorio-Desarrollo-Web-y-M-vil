@@ -1,0 +1,137 @@
+{
+  "fecha": "2026-12-08T01:22:45.515397-03:00",
+  "rama": "evaluacion3-entrega-final",
+  "base": "9665510",
+  "entorno": "Docker Compose local con datos ficticios",
+  "resultados": [
+    {
+      "control": "Sintaxis Python",
+      "aprobado": true,
+      "archivos": 39,
+      "errores": []
+    },
+    {
+      "control": "Sintaxis JavaScript del catalogo",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 0.22,
+      "evidencias": []
+    },
+    {
+      "control": "Regresion del cliente API",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 0.15,
+      "evidencias": []
+    },
+    {
+      "control": "Configuracion Docker Compose",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 0.31,
+      "evidencias": []
+    },
+    {
+      "control": "Catalogo desplegado coincide con codigo local",
+      "aprobado": true
+    },
+    {
+      "control": "Preflight inicial",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 0.39,
+      "evidencias": [
+        "evidencias/preflight_20261208_012247.json"
+      ]
+    },
+    {
+      "control": "Integracion completa P01-P14",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 4.65,
+      "evidencias": [
+        "evidencias/precondicion_integracion_b078dca7-1042-48cd-af24-02f107656a8c.json",
+        "evidencias/run_e3_20261208_012251.json"
+      ]
+    },
+    {
+      "control": "Inicio del auditor MongoDB",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 12.49,
+      "evidencias": []
+    },
+    {
+      "control": "Auditoria de seguridad C01-C11",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 8.29,
+      "evidencias": [
+        "evidencias/run_seguridad_e9fca826-065e-428d-a2b0-c4af3a088d56.json"
+      ]
+    },
+    {
+      "control": "Auditoria de limites",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 17.2,
+      "evidencias": [
+        "evidencias/run_limites_c7061002-4539-460a-8d5e-703b3a395de6.json"
+      ]
+    },
+    {
+      "control": "Retiro del auditor MongoDB",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 17.3,
+      "evidencias": []
+    },
+    {
+      "control": "Preflight posterior",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 0.39,
+      "evidencias": [
+        "evidencias/preflight_20261208_012347.json"
+      ]
+    },
+    {
+      "control": "Servicios principales activos",
+      "aprobado": true,
+      "activos": [
+        "activemq",
+        "auth",
+        "clients",
+        "events-consumer",
+        "frontend",
+        "gateway",
+        "graphql",
+        "inventory",
+        "mongo",
+        "orders",
+        "payments",
+        "vault"
+      ],
+      "faltantes": []
+    },
+    {
+      "control": "Proteccion de secretos",
+      "aprobado": true,
+      "archivos": 345,
+      "fuentes": 2,
+      "valores_contrastados": 40,
+      "env_ignorado": true,
+      "hallazgos": []
+    },
+    {
+      "control": "Integridad de cambios Git",
+      "aprobado": true,
+      "codigo": 0,
+      "segundos": 0.12,
+      "evidencias": []
+    }
+  ],
+  "controles": 15,
+  "aprobados": 15,
+  "completo": false
+}

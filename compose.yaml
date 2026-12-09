@@ -1,73 +1,77 @@
-
-# EXCLUSIVAMENTE desarrollo local y demostración académica, NO producción.
 name: tokyo-noodles-e3
 
 x-python: &python
   build:
     context: .
     dockerfile: Dockerfile.python
-  env_file: .env
-  environment: &python-env
-    MONGO_URL: mongodb://mongo:27017
-    PYTHONPATH: /app
-    INTERNAL_GATEWAY_SECRET: ${INTERNAL_GATEWAY_SECRET:?Ejecutar init_local_env.py}
-    AUTH_INTROSPECTION_SECRET: ${AUTH_INTROSPECTION_SECRET:?}
-    GRAPHQL_GATEWAY_SECRET: ${GRAPHQL_GATEWAY_SECRET:?}
-    PAYMENTS_TO_ORDERS_SECRET: ${PAYMENTS_TO_ORDERS_SECRET:?}
-    PAYMENT_TEST_SECRET: ${PAYMENT_TEST_SECRET:?}
-    PAYMENT_TEST_MODE: ${PAYMENT_TEST_MODE:-1}
-    AUTH_SERVICE_URL: http://auth:9003
-    INVENTORY_URL: http://inventory:9001
-    ORDERS_URL: http://orders:9002
-    CLIENTS_URL: http://clients:9004
-    PAYMENTS_URL: http://payments:9005
-    GRAPHQL_URL: http://graphql:8090
-    DELIVERY_STORE_LAT: ${DELIVERY_STORE_LAT:?}
-    DELIVERY_STORE_LON: ${DELIVERY_STORE_LON:?}
-    DELIVERY_RADIUS_KM: ${DELIVERY_RADIUS_KM:-3}
-    EMAIL_REQUIRE_VERIFIED: ${EMAIL_REQUIRE_VERIFIED:-0}
-    ACTIVEMQ_HOST: activemq
-    ACTIVEMQ_PORT: '61613'
-    ACTIVEMQ_USER: ${ACTIVEMQ_USER:-admin}
-    ACTIVEMQ_PASSWORD: ${ACTIVEMQ_PASSWORD:-admin}
   restart: unless-stopped
+
+x-mongo-env: &mongo-env
+  PYTHONPATH: /app
+  MONGO_URL: mongodb://mongo:27017
+
+x-email-env: &email-env
+  EMAIL_API_URL: ${EMAIL_API_URL:-}
+  EMAIL_API_KEY: ${EMAIL_API_KEY:-}
+  EMAIL_FROM: ${EMAIL_FROM:-noreply@tokyonoodles.test}
+  EMAIL_DEMO_MODE: ${EMAIL_DEMO_MODE:-1}
+  EMAIL_ALLOW_HTTP_LOCAL: ${EMAIL_ALLOW_HTTP_LOCAL:-0}
 
 services:
   mongo:
     image: mongo:7
-    volumes: [mongo_data:/data/db]
+    volumes:
+      - mongo_data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1}).ok"]
+      test:
+        - CMD
+        - mongosh
+        - "--quiet"
+        - "--eval"
+        - "db.adminCommand({ping:1}).ok"
       interval: 6s
       timeout: 5s
       retries: 20
 
   vault:
     image: hashicorp/vault:1.20
-    cap_add: [IPC_LOCK]
+    cap_add:
+      - IPC_LOCK
     environment:
       VAULT_DEV_ROOT_TOKEN_ID: ${VAULT_DEV_ROOT_TOKEN_ID:?}
       VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
     command: server -dev
-    ports: ["127.0.0.1:8200:8200"]
+    ports:
+      - "127.0.0.1:8200:8200"
 
   vault-init:
     image: hashicorp/vault:1.20
+    user: "0:0"
     depends_on:
       - vault
-    env_file: .env
     environment:
       VAULT_ADDR: http://vault:8200
       VAULT_TOKEN: ${VAULT_DEV_ROOT_TOKEN_ID:?}
-    entrypoint: ["/bin/sh", "-ec"]
+      INTERNAL_GATEWAY_SECRET: ${INTERNAL_GATEWAY_SECRET:?}
+      AUTH_INTROSPECTION_SECRET: ${AUTH_INTROSPECTION_SECRET:?}
+      GRAPHQL_GATEWAY_SECRET: ${GRAPHQL_GATEWAY_SECRET:?}
+      PAYMENT_TEST_SECRET: ${PAYMENT_TEST_SECRET:?}
+    volumes:
+      - vault_gateway_token:/run/vault-gateway
+    entrypoint:
+      - /bin/sh
+      - "-ec"
     command:
       - |
-        for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-          if vault status >/dev/null 2>&1; then
+        for i in $$(seq 1 60); do
+          if vault status >/dev/null 2>&1
+          then
             break
           fi
           sleep 2
         done
+
+        vault status >/dev/null
 
         vault kv put secret/gateway \
           backend_shared_secret="$$INTERNAL_GATEWAY_SECRET" \
@@ -75,53 +79,123 @@ services:
           graphql_shared_secret="$$GRAPHQL_GATEWAY_SECRET" \
           payment_test_secret="$$PAYMENT_TEST_SECRET" >/dev/null
 
-        echo 'Vault inicializado correctamente'
+        vault policy write gateway-read - >/dev/null <<'POLICY'
+        path "secret/data/gateway" {
+          capabilities = ["read"]
+        }
+        POLICY
+
+        umask 077
+
+        old_token=""
+
+        if [ -s /run/vault-gateway/token ]
+        then
+          old_token=$$(cat /run/vault-gateway/token)
+        fi
+
+        token=$$(vault token create \
+          -policy=gateway-read \
+          -no-default-policy \
+          -ttl=168h \
+          -renewable=false \
+          -field=token)
+
+        test -n "$$token"
+
+        test "$$(vault token capabilities "$$token" secret/data/gateway)" = "read"
+
+        test "$$(vault token capabilities "$$token" sys/mounts)" = "deny"
+
+        printf '%s' "$$token" > /run/vault-gateway/token.tmp
+        chmod 600 /run/vault-gateway/token.tmp
+
+        mv /run/vault-gateway/token.tmp /run/vault-gateway/token
+
+        if [ -n "$$old_token" ]
+        then
+          if vault token lookup "$$old_token" >/dev/null 2>&1
+          then
+            vault token revoke "$$old_token" >/dev/null
+          fi
+        fi
+
+        echo "Vault inicializado correctamente"
+        echo "Token generado automaticamente"
+        echo "Politica de lectura verificada"
 
   inventory:
     <<: *python
+    environment:
+      <<: *mongo-env
+      INTERNAL_GATEWAY_SECRET: ${INTERNAL_GATEWAY_SECRET:?}
     command: uvicorn backend.inventory.backend_api:app --host 0.0.0.0 --port 9001
     depends_on:
-      mongo: {condition: service_healthy}
+      mongo:
+        condition: service_healthy
 
   clients:
     <<: *python
     environment:
-      <<: *python-env
-      DEMO_SEED_PROFILES: '1'
-      EMAIL_API_URL: ${EMAIL_API_URL:-}
-      EMAIL_API_KEY: ${EMAIL_API_KEY:-}
-      EMAIL_FROM: ${EMAIL_FROM:-noreply@tokyonoodles.test}
-      EMAIL_DEMO_MODE: ${EMAIL_DEMO_MODE:-1}
-      EMAIL_ALLOW_HTTP_LOCAL: ${EMAIL_ALLOW_HTTP_LOCAL:-0}
+      <<: [*mongo-env, *email-env]
+      INTERNAL_GATEWAY_SECRET: ${INTERNAL_GATEWAY_SECRET:?}
+      DEMO_SEED_PROFILES: "1"
     command: uvicorn backend.clients.backend_api:app --host 0.0.0.0 --port 9004
     depends_on:
-      mongo: {condition: service_healthy}
+      mongo:
+        condition: service_healthy
 
   orders:
     <<: *python
+    environment:
+      <<: *mongo-env
+      INTERNAL_GATEWAY_SECRET: ${INTERNAL_GATEWAY_SECRET:?}
+      PAYMENTS_TO_ORDERS_SECRET: ${PAYMENTS_TO_ORDERS_SECRET:?}
+      INVENTORY_URL: http://inventory:9001
+      CLIENTS_URL: http://clients:9004
+      DELIVERY_STORE_LAT: ${DELIVERY_STORE_LAT:?}
+      DELIVERY_STORE_LON: ${DELIVERY_STORE_LON:?}
+      DELIVERY_RADIUS_KM: ${DELIVERY_RADIUS_KM:-3}
+      EMAIL_REQUIRE_VERIFIED: ${EMAIL_REQUIRE_VERIFIED:-0}
+      ACTIVEMQ_HOST: activemq
+      ACTIVEMQ_PORT: "61613"
+      ACTIVEMQ_USER: ${ACTIVEMQ_USER:?}
+      ACTIVEMQ_PASSWORD: ${ACTIVEMQ_PASSWORD:?}
     command: uvicorn backend.orders.backend_api:app --host 0.0.0.0 --port 9002
     depends_on:
-      mongo: {condition: service_healthy}
-      activemq: {condition: service_started}
+      mongo:
+        condition: service_healthy
+      activemq:
+        condition: service_started
 
   payments:
     <<: *python
     environment:
-      <<: *python-env
-      EMAIL_API_URL: ${EMAIL_API_URL:-}
-      EMAIL_API_KEY: ${EMAIL_API_KEY:-}
-      EMAIL_FROM: ${EMAIL_FROM:-noreply@tokyonoodles.test}
-      EMAIL_DEMO_MODE: ${EMAIL_DEMO_MODE:-1}
-      EMAIL_ALLOW_HTTP_LOCAL: ${EMAIL_ALLOW_HTTP_LOCAL:-0}
+      <<: [*mongo-env, *email-env]
+      INTERNAL_GATEWAY_SECRET: ${INTERNAL_GATEWAY_SECRET:?}
+      PAYMENTS_TO_ORDERS_SECRET: ${PAYMENTS_TO_ORDERS_SECRET:?}
+      PAYMENT_TEST_SECRET: ${PAYMENT_TEST_SECRET:?}
+      PAYMENT_TEST_MODE: ${PAYMENT_TEST_MODE:-1}
+      ORDERS_URL: http://orders:9002
+      CLIENTS_URL: http://clients:9004
     command: uvicorn backend.payments.backend_api:app --host 0.0.0.0 --port 9005
     depends_on:
-      mongo: {condition: service_healthy}
+      mongo:
+        condition: service_healthy
 
   auth:
     <<: *python
+    environment:
+      <<: *mongo-env
+      AUTH_INTROSPECTION_SECRET: ${AUTH_INTROSPECTION_SECRET:?}
+      AUTH_PASSWORD_ANA: ${AUTH_PASSWORD_ANA:?}
+      AUTH_PASSWORD_PEDRO: ${AUTH_PASSWORD_PEDRO:?}
+      AUTH_PASSWORD_ERNESTO: ${AUTH_PASSWORD_ERNESTO:?}
+      AUTH_PASSWORD_COCINA: ${AUTH_PASSWORD_COCINA:?}
     command: uvicorn auth_service:app --app-dir backend/auth-service --host 0.0.0.0 --port 9003
     depends_on:
-      mongo: {condition: service_healthy}
+      mongo:
+        condition: service_healthy
 
   graphql:
     build:
@@ -132,48 +206,72 @@ services:
       INTERNAL_GATEWAY_SECRET: ${INTERNAL_GATEWAY_SECRET:?}
       ORDERS_URL: http://orders:9002
       INVENTORY_URL: http://inventory:9001
-    depends_on: [inventory, orders]
+    depends_on:
+      - inventory
+      - orders
 
   gateway:
     <<: *python
     environment:
-      <<: *python-env
+      PYTHONPATH: /app
       VAULT_ADDR: http://vault:8200
-      VAULT_TOKEN: ${VAULT_DEV_ROOT_TOKEN_ID:?}
+      VAULT_TOKEN_FILE: /run/vault-gateway/token
       FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:?}
+      AUTH_SERVICE_URL: http://auth:9003
+      INVENTORY_URL: http://inventory:9001
+      ORDERS_URL: http://orders:9002
+      CLIENTS_URL: http://clients:9004
+      PAYMENTS_URL: http://payments:9005
+      GRAPHQL_URL: http://graphql:8090
+    volumes:
+      - vault_gateway_token:/run/vault-gateway:ro
     command: uvicorn gateway:app --app-dir backend/api-gateway --host 0.0.0.0 --port 8000
-    ports: ["127.0.0.1:8000:8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
     depends_on:
-      vault-init: {condition: service_completed_successfully}
-      auth: {condition: service_started}
-      inventory: {condition: service_started}
-      clients: {condition: service_started}
-      orders: {condition: service_started}
-      payments: {condition: service_started}
-      graphql: {condition: service_started}
+      vault-init:
+        condition: service_completed_successfully
+      auth:
+        condition: service_started
+      inventory:
+        condition: service_started
+      clients:
+        condition: service_started
+      orders:
+        condition: service_started
+      payments:
+        condition: service_started
+      graphql:
+        condition: service_started
 
   frontend:
     build:
       context: .
       dockerfile: Dockerfile.frontend
-    ports: ["127.0.0.1:8080:80"]
+    ports:
+      - "127.0.0.1:8080:80"
     depends_on:
       - gateway
 
   activemq:
     image: apache/activemq-classic:6.1.7
-    ports: ["127.0.0.1:8161:8161", "127.0.0.1:61613:61613"]
+    ports:
+      - "127.0.0.1:8161:8161"
+      - "127.0.0.1:61613:61613"
 
   events-consumer:
     <<: *python
     environment:
-      <<: *python-env
+      <<: *mongo-env
       ACTIVEMQ_HOST: activemq
-      ACTIVEMQ_PORT: '61613'
-      ACTIVEMQ_USER: ${ACTIVEMQ_USER:-admin}
-      ACTIVEMQ_PASSWORD: ${ACTIVEMQ_PASSWORD:-admin}
+      ACTIVEMQ_PORT: "61613"
+      ACTIVEMQ_USER: ${ACTIVEMQ_USER:?}
+      ACTIVEMQ_PASSWORD: ${ACTIVEMQ_PASSWORD:?}
     command: python -m backend.mensajeria.consumidor
-    depends_on: [mongo, activemq]
+    depends_on:
+      - mongo
+      - activemq
 
 volumes:
+  vault_gateway_token:
   mongo_data:

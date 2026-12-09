@@ -2,7 +2,7 @@
 
 # Verificación técnica del paquete de Evaluación 3
 
-**Fecha de comprobación:** 23-11-2026
+**Fecha de comprobación:** 23-11-2026\
 **Entorno de comprobación del paquete:** Python 3.13.5, Node.js 22.16.0, PHP 8.4.24, FastAPI 0.128.2, HTTPX 0.28.1. La versión FastAPI del contenedor de comprobación no coincide con el pin de `requirements.txt` (0.141.1); repetir las pruebas tras instalar las dependencias declaradas en el equipo de ejecución.
 
 ## Comprobaciones ejecutadas
@@ -29,3 +29,18 @@ El contenedor de construcción no dispone de Motor/PyMongo ni de una instancia M
 ## Conclusión
 
 El paquete supera las verificaciones de sintaxis y las pruebas locales de Gateway/cliente JavaScript descritas arriba. La integración real con base de datos, autenticación persistente, pedidos, pagos y GraphQL debe ejecutarse siguiendo `PLAN_VALIDACION_E3.md`; sus resultados se registran en `REGISTRO_EJECUCIONES_E3.md` y en `evidencias/`.
+
+## Actualizacion de cierre y reproducibilidad
+
+Consultar [Cierre de validacion](CIERRE_VALIDACION_E3.md)
+para los indicadores finales, resultados comparativos,
+incidencias, limitaciones y evidencias de recuperacion.
+
+La instalacion independiente reprodujo 65/65 controles
+de las seis suites comparables.
+
+La recuperacion de la instalacion principal registro
+5/5 comprobaciones de conectividad y 8/8 comprobaciones
+de persistencia de los pedidos seleccionados.
+
+Los registros anteriores se conservan como historial.

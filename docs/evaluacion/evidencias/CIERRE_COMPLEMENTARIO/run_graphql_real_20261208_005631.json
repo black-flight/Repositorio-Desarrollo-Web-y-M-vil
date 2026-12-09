@@ -1,0 +1,270 @@
+{
+  "fecha": "2026-12-08T00:56:31.189837-03:00",
+  "entorno": "Docker Compose local, servicios reales",
+  "pedido": "ORD-DA56FCE46D13",
+  "planificadas": 14,
+  "resultados": [
+    {
+      "prueba": "R09-01 Agregacion real Orders e Inventory",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "1d90f42a-3a69-47e0-8a0b-cdaa9a925a82",
+      "resumen": {
+        "id": "ORD-DA56FCE46D13",
+        "estado": "pendiente_pago",
+        "total": 27600,
+        "modalidad": "retiro",
+        "items": [
+          {
+            "productId": "1",
+            "nombre": "Shio Ramen",
+            "cantidad": 2,
+            "precioUnitario": 13800,
+            "subtotal": 27600,
+            "disponibleActual": true
+          }
+        ],
+        "advertencias": []
+      }
+    },
+    {
+      "prueba": "R09-02 Consulta sin sesion rechazada",
+      "aprobado": true,
+      "http": 401,
+      "operacion_id": "ab889c7d-5af5-4390-b6b4-f9b564ddd485"
+    },
+    {
+      "prueba": "R09-03 Pedido ajeno protegido",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "620f8888-f37e-4271-b1fe-533507785088",
+      "pedido_consultado": "ORD-087457C9D2D5"
+    },
+    {
+      "prueba": "R09-04 Pedido inexistente",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "4ff87e8f-2da2-4ff7-9c17-81780a36edbb"
+    },
+    {
+      "prueba": "R09-05 Limite de 25 campos permitido",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "3b3a778c-5df1-4125-b9c0-ee546a966bfd"
+    },
+    {
+      "prueba": "R09-06 Exceso de 26 campos rechazado",
+      "aprobado": true,
+      "http": 400,
+      "operacion_id": "71553f24-1ed2-49d0-a406-5e4aed750324"
+    },
+    {
+      "prueba": "R09-07 Introspeccion rechazada",
+      "aprobado": true,
+      "http": 400,
+      "operacion_id": "120de966-4533-4bb8-9023-925f635be5e7"
+    },
+    {
+      "prueba": "R09-08 Profundidad excesiva rechazada",
+      "aprobado": true,
+      "http": 400,
+      "operacion_id": "1d899f82-d64e-4510-9cde-32a5b930c360"
+    },
+    {
+      "prueba": "R09-09 Consulta mayor a 2000 caracteres",
+      "aprobado": true,
+      "http": 400,
+      "operacion_id": "89b1334f-a39c-40c0-9ff0-85a113b51f21"
+    },
+    {
+      "prueba": "R09-10 Cuerpo mayor a 8192 bytes",
+      "aprobado": true,
+      "http": 413,
+      "operacion_id": "538904a1-c64f-4b55-aa70-da58c3e3c2b5"
+    },
+    {
+      "prueba": "R09-11 Fallo Inventory con respuesta parcial",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "852f1eba-54b1-4fc3-8e49-243560df1ab5",
+      "resumen": {
+        "id": "ORD-DA56FCE46D13",
+        "estado": "pendiente_pago",
+        "total": 27600,
+        "modalidad": "retiro",
+        "items": [
+          {
+            "productId": "1",
+            "nombre": "Shio Ramen",
+            "cantidad": 2,
+            "precioUnitario": 13800,
+            "subtotal": 27600,
+            "disponibleActual": null
+          }
+        ],
+        "advertencias": [
+          "No se pudo consultar la disponibilidad actual"
+        ]
+      }
+    },
+    {
+      "prueba": "R09-12 Recuperacion de Inventory",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "ebbb04a3-a703-40f5-ad05-75495f32084f",
+      "resumen": {
+        "id": "ORD-DA56FCE46D13",
+        "estado": "pendiente_pago",
+        "total": 27600,
+        "modalidad": "retiro",
+        "items": [
+          {
+            "productId": "1",
+            "nombre": "Shio Ramen",
+            "cantidad": 2,
+            "precioUnitario": 13800,
+            "subtotal": 27600,
+            "disponibleActual": true
+          }
+        ],
+        "advertencias": []
+      }
+    },
+    {
+      "prueba": "R09-13 Fallo Orders controlado",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "04093075-5c24-4789-944e-84bfdd2b3b69",
+      "mensajes": [
+        "Orders no disponible"
+      ]
+    },
+    {
+      "prueba": "R09-14 Recuperacion completa de GraphQL",
+      "aprobado": true,
+      "http": 200,
+      "operacion_id": "d8b7b589-2010-4019-8fde-a66a5243fb0c",
+      "resumen": {
+        "id": "ORD-DA56FCE46D13",
+        "estado": "pendiente_pago",
+        "total": 27600,
+        "modalidad": "retiro",
+        "items": [
+          {
+            "productId": "1",
+            "nombre": "Shio Ramen",
+            "cantidad": 2,
+            "precioUnitario": 13800,
+            "subtotal": 27600,
+            "disponibleActual": true
+          }
+        ],
+        "advertencias": []
+      }
+    }
+  ],
+  "incidentes": [],
+  "recuperaciones": [
+    {
+      "servicio": "inventory",
+      "intentos": 2,
+      "restaurado": true
+    },
+    {
+      "servicio": "orders",
+      "intentos": 1,
+      "restaurado": true
+    }
+  ],
+  "trazas": [
+    "graphql-1  | operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=graphql-gateway method=POST path=/ status=200",
+    "graphql-1  | operacion_id=620f8888-f37e-4271-b1fe-533507785088 service=graphql-gateway method=POST path=/ status=200",
+    "graphql-1  | operacion_id=4ff87e8f-2da2-4ff7-9c17-81780a36edbb service=graphql-gateway method=POST path=/ status=200",
+    "graphql-1  | operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=graphql-gateway method=POST path=/ status=200",
+    "graphql-1  | operacion_id=71553f24-1ed2-49d0-a406-5e4aed750324 service=graphql-gateway method=POST path=/ status=400",
+    "graphql-1  | operacion_id=120de966-4533-4bb8-9023-925f635be5e7 service=graphql-gateway method=POST path=/ status=400",
+    "graphql-1  | operacion_id=1d899f82-d64e-4510-9cde-32a5b930c360 service=graphql-gateway method=POST path=/ status=400",
+    "graphql-1  | operacion_id=89b1334f-a39c-40c0-9ff0-85a113b51f21 service=graphql-gateway method=POST path=/ status=400",
+    "graphql-1  | operacion_id=852f1eba-54b1-4fc3-8e49-243560df1ab5 service=graphql-gateway method=POST path=/ status=200",
+    "graphql-1  | operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=graphql-gateway method=POST path=/ status=200",
+    "graphql-1  | operacion_id=04093075-5c24-4789-944e-84bfdd2b3b69 service=graphql-gateway method=POST path=/ status=200",
+    "graphql-1  | operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=graphql-gateway method=POST path=/ status=200",
+    "gateway-1  | 2026-12-08 03:56:48,691 INFO tokyo_noodles.gateway operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:48,706 INFO tokyo_noodles.gateway operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:48,717 INFO tokyo_noodles.gateway operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:48,809 INFO tokyo_noodles operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=api-gateway method=POST path=/api/graphql status=200",
+    "gateway-1  | 2026-12-08 03:56:48,814 INFO tokyo_noodles operacion_id=ab889c7d-5af5-4390-b6b4-f9b564ddd485 service=api-gateway method=POST path=/api/graphql status=401",
+    "gateway-1  | 2026-12-08 03:56:48,829 INFO tokyo_noodles.gateway operacion_id=620f8888-f37e-4271-b1fe-533507785088 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:48,845 INFO tokyo_noodles.gateway operacion_id=620f8888-f37e-4271-b1fe-533507785088 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:48,858 INFO tokyo_noodles.gateway operacion_id=620f8888-f37e-4271-b1fe-533507785088 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:48,922 INFO tokyo_noodles operacion_id=620f8888-f37e-4271-b1fe-533507785088 service=api-gateway method=POST path=/api/graphql status=200",
+    "gateway-1  | 2026-12-08 03:56:48,951 INFO tokyo_noodles.gateway operacion_id=4ff87e8f-2da2-4ff7-9c17-81780a36edbb service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:48,972 INFO tokyo_noodles.gateway operacion_id=4ff87e8f-2da2-4ff7-9c17-81780a36edbb service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:48,984 INFO tokyo_noodles.gateway operacion_id=4ff87e8f-2da2-4ff7-9c17-81780a36edbb service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,002 INFO tokyo_noodles operacion_id=4ff87e8f-2da2-4ff7-9c17-81780a36edbb service=api-gateway method=POST path=/api/graphql status=200",
+    "gateway-1  | 2026-12-08 03:56:49,018 INFO tokyo_noodles.gateway operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,034 INFO tokyo_noodles.gateway operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:49,045 INFO tokyo_noodles.gateway operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,074 INFO tokyo_noodles operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=api-gateway method=POST path=/api/graphql status=200",
+    "gateway-1  | 2026-12-08 03:56:49,089 INFO tokyo_noodles.gateway operacion_id=71553f24-1ed2-49d0-a406-5e4aed750324 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,104 INFO tokyo_noodles.gateway operacion_id=71553f24-1ed2-49d0-a406-5e4aed750324 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:49,124 INFO tokyo_noodles.gateway operacion_id=71553f24-1ed2-49d0-a406-5e4aed750324 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,136 INFO tokyo_noodles operacion_id=71553f24-1ed2-49d0-a406-5e4aed750324 service=api-gateway method=POST path=/api/graphql status=400",
+    "gateway-1  | 2026-12-08 03:56:49,151 INFO tokyo_noodles.gateway operacion_id=120de966-4533-4bb8-9023-925f635be5e7 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,170 INFO tokyo_noodles.gateway operacion_id=120de966-4533-4bb8-9023-925f635be5e7 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:49,187 INFO tokyo_noodles.gateway operacion_id=120de966-4533-4bb8-9023-925f635be5e7 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,202 INFO tokyo_noodles operacion_id=120de966-4533-4bb8-9023-925f635be5e7 service=api-gateway method=POST path=/api/graphql status=400",
+    "gateway-1  | 2026-12-08 03:56:49,223 INFO tokyo_noodles.gateway operacion_id=1d899f82-d64e-4510-9cde-32a5b930c360 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,250 INFO tokyo_noodles.gateway operacion_id=1d899f82-d64e-4510-9cde-32a5b930c360 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:49,261 INFO tokyo_noodles.gateway operacion_id=1d899f82-d64e-4510-9cde-32a5b930c360 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,272 INFO tokyo_noodles operacion_id=1d899f82-d64e-4510-9cde-32a5b930c360 service=api-gateway method=POST path=/api/graphql status=400",
+    "gateway-1  | 2026-12-08 03:56:49,322 INFO tokyo_noodles.gateway operacion_id=89b1334f-a39c-40c0-9ff0-85a113b51f21 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,340 INFO tokyo_noodles.gateway operacion_id=89b1334f-a39c-40c0-9ff0-85a113b51f21 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:49,371 INFO tokyo_noodles.gateway operacion_id=89b1334f-a39c-40c0-9ff0-85a113b51f21 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,382 INFO tokyo_noodles operacion_id=89b1334f-a39c-40c0-9ff0-85a113b51f21 service=api-gateway method=POST path=/api/graphql status=400",
+    "gateway-1  | 2026-12-08 03:56:49,397 INFO tokyo_noodles.gateway operacion_id=538904a1-c64f-4b55-aa70-da58c3e3c2b5 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:49,425 INFO tokyo_noodles.gateway operacion_id=538904a1-c64f-4b55-aa70-da58c3e3c2b5 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:49,426 INFO tokyo_noodles operacion_id=538904a1-c64f-4b55-aa70-da58c3e3c2b5 service=api-gateway method=POST path=/api/graphql status=413",
+    "gateway-1  | 2026-12-08 03:56:51,164 INFO tokyo_noodles.gateway operacion_id=852f1eba-54b1-4fc3-8e49-243560df1ab5 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:51,178 INFO tokyo_noodles.gateway operacion_id=852f1eba-54b1-4fc3-8e49-243560df1ab5 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:56:51,188 INFO tokyo_noodles.gateway operacion_id=852f1eba-54b1-4fc3-8e49-243560df1ab5 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:56:55,207 INFO tokyo_noodles operacion_id=852f1eba-54b1-4fc3-8e49-243560df1ab5 service=api-gateway method=POST path=/api/graphql status=200",
+    "gateway-1  | 2026-12-08 03:57:04,610 INFO tokyo_noodles.gateway operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:57:04,625 INFO tokyo_noodles.gateway operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:57:04,641 INFO tokyo_noodles.gateway operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:57:04,670 INFO tokyo_noodles operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=api-gateway method=POST path=/api/graphql status=200",
+    "gateway-1  | 2026-12-08 03:57:17,123 INFO tokyo_noodles.gateway operacion_id=04093075-5c24-4789-944e-84bfdd2b3b69 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:57:17,137 INFO tokyo_noodles.gateway operacion_id=04093075-5c24-4789-944e-84bfdd2b3b69 service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:57:17,147 INFO tokyo_noodles.gateway operacion_id=04093075-5c24-4789-944e-84bfdd2b3b69 service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:57:21,159 INFO tokyo_noodles operacion_id=04093075-5c24-4789-944e-84bfdd2b3b69 service=api-gateway method=POST path=/api/graphql status=200",
+    "gateway-1  | 2026-12-08 03:57:44,408 INFO tokyo_noodles.gateway operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:57:44,428 INFO tokyo_noodles.gateway operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=auth action=introspect authorized=True",
+    "gateway-1  | 2026-12-08 03:57:44,440 INFO tokyo_noodles.gateway operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=vault action=kv_read path=secret/data/gateway status=ok",
+    "gateway-1  | 2026-12-08 03:57:44,466 INFO tokyo_noodles operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=api-gateway method=POST path=/api/graphql status=200",
+    "inventory-1  | 2026-12-08 03:56:48,801 INFO tokyo_noodles.inventory operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=inventory secret_check=ok",
+    "inventory-1  | 2026-12-08 03:56:48,804 INFO tokyo_noodles operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=inventory method=GET path=/products status=200",
+    "inventory-1  | 2026-12-08 03:56:49,067 INFO tokyo_noodles.inventory operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=inventory secret_check=ok",
+    "inventory-1  | 2026-12-08 03:56:49,070 INFO tokyo_noodles operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=inventory method=GET path=/products status=200",
+    "inventory-1  | 2026-12-08 03:57:04,664 INFO tokyo_noodles.inventory operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=inventory secret_check=ok",
+    "inventory-1  | 2026-12-08 03:57:04,667 INFO tokyo_noodles operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=inventory method=GET path=/products status=200",
+    "inventory-1  | 2026-12-08 03:57:44,459 INFO tokyo_noodles.inventory operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=inventory secret_check=ok",
+    "inventory-1  | 2026-12-08 03:57:44,462 INFO tokyo_noodles operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=inventory method=GET path=/products status=200",
+    "orders-1     | 2026-12-08 03:56:48,792 INFO tokyo_noodles.orders operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=orders secret_check=ok",
+    "orders-1     | 2026-12-08 03:56:48,795 INFO tokyo_noodles operacion_id=1d90f42a-3a69-47e0-8a0b-cdaa9a925a82 service=orders method=GET path=/orders/ORD-DA56FCE46D13 status=200",
+    "orders-1     | 2026-12-08 03:56:48,869 INFO tokyo_noodles.orders operacion_id=620f8888-f37e-4271-b1fe-533507785088 service=orders secret_check=ok",
+    "orders-1     | 2026-12-08 03:56:48,887 INFO tokyo_noodles operacion_id=620f8888-f37e-4271-b1fe-533507785088 service=orders method=GET path=/orders/ORD-087457C9D2D5 status=403",
+    "orders-1     | 2026-12-08 03:56:48,996 INFO tokyo_noodles.orders operacion_id=4ff87e8f-2da2-4ff7-9c17-81780a36edbb service=orders secret_check=ok",
+    "orders-1     | 2026-12-08 03:56:48,999 INFO tokyo_noodles operacion_id=4ff87e8f-2da2-4ff7-9c17-81780a36edbb service=orders method=GET path=/orders/ORD-124DB318A980 status=404",
+    "orders-1     | 2026-12-08 03:56:49,062 INFO tokyo_noodles.orders operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=orders secret_check=ok",
+    "orders-1     | 2026-12-08 03:56:49,064 INFO tokyo_noodles operacion_id=3b3a778c-5df1-4125-b9c0-ee546a966bfd service=orders method=GET path=/orders/ORD-DA56FCE46D13 status=200",
+    "orders-1     | 2026-12-08 03:56:51,200 INFO tokyo_noodles.orders operacion_id=852f1eba-54b1-4fc3-8e49-243560df1ab5 service=orders secret_check=ok",
+    "orders-1     | 2026-12-08 03:56:51,203 INFO tokyo_noodles operacion_id=852f1eba-54b1-4fc3-8e49-243560df1ab5 service=orders method=GET path=/orders/ORD-DA56FCE46D13 status=200",
+    "orders-1     | 2026-12-08 03:57:04,655 INFO tokyo_noodles.orders operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=orders secret_check=ok",
+    "orders-1     | 2026-12-08 03:57:04,659 INFO tokyo_noodles operacion_id=ebbb04a3-a703-40f5-ad05-75495f32084f service=orders method=GET path=/orders/ORD-DA56FCE46D13 status=200",
+    "orders-1     | 2026-12-08 03:57:44,453 INFO tokyo_noodles.orders operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=orders secret_check=ok",
+    "orders-1     | 2026-12-08 03:57:44,455 INFO tokyo_noodles operacion_id=d8b7b589-2010-4019-8fde-a66a5243fb0c service=orders method=GET path=/orders/ORD-DA56FCE46D13 status=200"
+  ],
+  "logout_http": 200,
+  "ejecutadas": 14,
+  "aprobadas": 14
+}

@@ -1,0 +1,40 @@
+=== REGRESION DE RECUPERACION STOMP ===
+Fecha: 2026-12-04T12:24:54.305865-03:00
+Proyecto: tokyo-noodles-limpio
+OK | Instalacion principal detenida
+OK | Servicio operativo: gateway
+OK | Servicio operativo: auth
+OK | Servicio operativo: clients
+OK | Servicio operativo: inventory
+OK | Servicio operativo: orders
+OK | Servicio operativo: payments
+OK | Servicio operativo: activemq
+OK | Servicio operativo: events-consumer
+OK | Servicio operativo: mongo
+
+=== INICIAR CONTENEDOR DE AUDITORIA ===
+
+=== EJECUTAR AUDITORIA DE RECUPERACION ===
+Credencial administrativa obtenida de configuracion local
+[BLOQUEADA] PRECONDICION Ejecucion interrumpida HTTP=None {'tipo': 'RuntimeError', 'motivo': 'login admin: HTTP 503, esperado 200'}
+Resumen: {'APROBADA': 0, 'FALLIDA': 0, 'BLOQUEADA': 1}
+Evidencia: docs\evaluacion\evidencias\run_recuperacion_da0642ff-6b5c-480e-a41c-46a6311027d4.json
+Broker activo: True
+Codigo de salida: 1
+
+=== CONSERVAR EVIDENCIAS ===
+OK | Evidencia conservada: run_recuperacion_da0642ff-6b5c-480e-a41c-46a6311027d4.json
+
+=== VERIFICAR ESTADO FINAL DEL BROKER ===
+Broker activo: True
+
+=== RETIRAR CONTENEDOR DE AUDITORIA ===
+Contenedor de auditoria retirado: True
+
+=== RESULTADO FINAL ===
+Auditoria F01-F04: FALLIDA
+Reportes JSON conservados: 1
+ActiveMQ activo: True
+Resultado: REVISAR
+Credenciales modificadas: NO
+Instalacion principal intervenida: NO

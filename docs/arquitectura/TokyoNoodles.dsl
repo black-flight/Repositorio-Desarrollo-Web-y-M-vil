@@ -1,197 +1,250 @@
-workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Noodles" {
+workspace "Tokyo Noodles" "Arquitectura de la plataforma comercial Tokyo Noodles" {
 
     !identifiers hierarchical
 
     model {
 
-        visitante = person "Visitante" "Consulta el sitio web, el menu y las promociones."
+        visitante = person "Visitante" "Consulta el catalogo y puede registrarse."
+        cliente = person "Cliente" "Gestiona su perfil, pedidos y pagos."
+        administrador = person "Administrador" "Gestiona productos, pedidos, pagos DEMO y reportes."
+        cocina = person "Personal de cocina" "Gestiona la preparacion de pedidos segun sus permisos."
+        operador = person "Operador tecnico" "Configura el entorno y ejecuta verificaciones."
 
-        cliente = person "Cliente de la API" "Realiza solicitudes autenticadas de catalogo, perfil, pedidos y pagos."
+        correo = softwareSystem "API de correo opcional" "Proveedor HTTP externo. Sin configuracion se utiliza el modo DEMO."
 
-        administrador = person "Administrador" "Utiliza operaciones administrativas protegidas."
-
-        operador = person "Operador tecnico" "Configura el entorno y ejecuta verificaciones HTTP."
-
-
-        tokyo = softwareSystem "Tokyo Noodles" "Plataforma comercial con frontend responsivo y backend de microservicios." {
+        tokyo = softwareSystem "Tokyo Noodles" "Plataforma comercial responsiva con servicios de negocio independientes." {
 
             tags "SistemaPrincipal"
 
-
-            frontend = container "Frontend responsivo" "Interfaz web de catálogo, promociones, login y carrito; consume el API Gateway mediante fetch, Bearer y X-Operacion y codigo_compra en JSON." "PHP, HTML, CSS y JavaScript" {
+            frontend = container "Frontend web" "Sirve paginas PHP y recursos web. JavaScript ejecutado en el navegador realiza las solicitudes al API Gateway." "PHP, HTML, CSS, JavaScript, Bootstrap y Apache" {
                 tags "Frontend"
             }
 
+            gateway = container "API Gateway" "Punto de entrada HTTP. Aplica autenticacion, autorizacion, CORS, trazabilidad, orquestacion y reenvio de solicitudes." "Python, FastAPI y HTTPX" {
 
-            gateway = container "API Gateway" "Punto de entrada HTTP en el puerto 8000. Gestiona CORS local, catálogo público mediado, autenticación, rutas autorizadas, secretos, trazabilidad y reenvío de solicitudes." "Python, FastAPI y HTTPX" {
                 tags "Gateway"
 
-                entrada = component "Entrada HTTP" "Recibe solicitudes REST, autenticacion y consultas GraphQL mediante rutas externas definidas." "FastAPI" {
-                    tags "Componente"
-                }
+                entrada = component "Entrada HTTP" "Recibe solicitudes publicas y protegidas." "FastAPI"
 
-                autenticacion = component "Autenticacion" "Valida tokens Bearer mediante introspeccion del Auth Service." "FastAPI y HTTPX" {
-                    tags "Componente"
-                }
+                autenticacion = component "Autenticacion" "Valida tokens Bearer mediante introspeccion." "Python y HTTPX"
 
-                secretos = component "Cliente Vault" "Recupera las credenciales internas desde el almacenamiento KV v2." "HTTPX" {
-                    tags "Componente"
-                }
+                rutas = component "Autorizacion" "Aplica permisos por ruta, metodo y rol." "Python"
 
-                rutas = component "Politicas de rutas" "Restringe rutas y metodos HTTP segun los roles verificados." "Python" {
-                    tags "Componente"
-                }
+                secretos = component "Cliente Vault" "Recupera secretos KV v2 con un token restringido." "HTTPX"
 
-                proxyRest = component "Proxy REST" "Reenvia las operaciones permitidas hacia los servicios de negocio con identidad y credencial interna." "HTTPX" {
-                    tags "Componente"
-                }
+                registro = component "Orquestador de registro" "Crea identidad y perfil. Intenta compensar Auth si falla Clients." "Python y HTTPX"
 
-                proxyGraphql = component "Proxy GraphQL" "Reenvia consultas autorizadas al GraphQL Gateway con una credencial particular." "HTTPX" {
-                    tags "Componente"
-                }
+                sesion = component "Gestion de sesiones" "Reenvia inicio y cierre de sesion." "Python y HTTPX"
+
+                proxyRest = component "Proxy REST" "Reenvia solicitudes permitidas con identidad y credenciales internas." "HTTPX"
+
+                proxyGraphql = component "Proxy GraphQL" "Reenvia consultas autorizadas con una credencial especifica." "HTTPX"
+
+                pagoDemo = component "Confirmacion DEMO" "Autoriza la confirmacion administrativa de pagos simulados." "Python y HTTPX"
             }
 
-
-            auth = container "Auth Service" "Administra usuarios, credenciales, roles, sesiones, expiracion e introspeccion de tokens." "Python, FastAPI, Motor y MongoDB" {
+            auth = container "Auth Service" "Usuarios, hashes de contrasenas, roles, sesiones, expiracion e introspeccion." "Python y FastAPI" {
                 tags "Seguridad"
             }
 
-
-            inventory = container "Inventory" "Administra el catalogo de productos, sus precios, disponibilidad y operaciones de mantenimiento." "Python, FastAPI, Motor y MongoDB" {
+            inventory = container "Inventory" "Catalogo, precios, disponibilidad y mantenimiento de productos." "Python y FastAPI" {
                 tags "Microservicio"
             }
 
-
-            clients = container "Clients" "Gestiona los perfiles y datos personales de clientes, con controles de identidad y propiedad del recurso." "Python, FastAPI, Motor y MongoDB" {
+            clients = container "Clients" "Perfiles, propiedad de recursos y verificacion de correo." "Python y FastAPI" {
                 tags "Microservicio"
             }
 
-
-            orders = container "Orders" "Registra pedidos, consulta los precios oficiales, calcula totales y controla las transiciones de estado." "Python, FastAPI, Motor y MongoDB" {
+            orders = container "Orders" "Pedidos, precios oficiales, radio de delivery, idempotencia, estados y publicacion de eventos." "Python y FastAPI" {
                 tags "Microservicio"
             }
 
-
-            payments = container "Payments" "Administra solicitudes de pago persistentes y la confirmacion simulada protegida del entorno local." "Python, FastAPI, Motor y MongoDB" {
+            payments = container "Payments" "Solicitudes de pago persistentes, unicidad por pedido y confirmacion simulada protegida." "Python y FastAPI" {
                 tags "Microservicio"
             }
 
-
-            graphql = container "GraphQL Gateway" "Expone la consulta privada resumenPedido y agrega informacion de Orders e Inventory sin modificar datos transaccionales." "Node.js, Express, Apollo Server y GraphQL" {
+            graphql = container "GraphQL Gateway" "Agrega Orders e Inventory mediante resumenPedido. Aplica identidad validada, limites de consulta e introspeccion deshabilitada." "Node.js, Express, Apollo Server y GraphQL" {
                 tags "GraphQL"
             }
 
-
-            mongo = container "MongoDB" "Persiste productos, clientes, pedidos, pagos, usuarios y sesiones en colecciones separadas de tokyo_noodles_eval2." "MongoDB" {
+            mongo = container "MongoDB" "Persistencia autenticada con usuarios independientes y permisos por coleccion." "MongoDB 7" {
                 tags "Datos"
             }
 
+            vault = container "HashiCorp Vault" "Almacena secretos de integracion KV v2. Despliegue local en modo desarrollo." "Vault 1.20" {
+                tags "Infraestructura"
+            }
 
-            mensajeria = container "Scripts de mensajeria" "Productor y consumidor STOMP independientes de las operaciones transaccionales del backend." "Python y STOMP" {
-                tags "Complementario"
+            broker = container "ActiveMQ" "Broker persistente con autenticacion STOMP." "ActiveMQ Classic 6.1.7" {
+                tags "Mensajeria"
+            }
+
+            events = container "Events Consumer" "Consume eventos order.paid y registra una recepcion por event_id." "Python y STOMP" {
+                tags "Mensajeria"
+            }
+
+            vaultInit = container "Vault Init" "Configura secretos, politica de lectura y token restringido. Tarea de inicializacion." "Vault CLI y Shell" {
+                tags "Infraestructura"
+            }
+
+            mongoInit = container "Mongo Init" "Configura usuarios y roles por coleccion. Tarea de inicializacion." "Mongo Shell" {
+                tags "Infraestructura"
+            }
+
+            mongoAudit = container "Mongo Audit" "Auditoria temporal de persistencia. No participa en la operacion normal." "Python y MongoDB" {
+                tags "Infraestructura"
             }
         }
 
+        visitante -> tokyo.frontend "Consulta el sitio y completa el registro" "Navegador"
+        cliente -> tokyo.frontend "Realiza compras y consulta sus pedidos" "Navegador"
+        administrador -> tokyo.frontend "Utiliza el panel administrativo" "Navegador"
+        cocina -> tokyo.frontend "Gestiona la preparacion de pedidos" "Navegador"
 
-        vault = softwareSystem "HashiCorp Vault" "Administrador de secretos utilizado en el entorno local con KV v2." {
-            tags "Infraestructura"
-        }
+        operador -> tokyo.gateway "Ejecuta verificaciones HTTP" "HTTP/JSON"
+        operador -> tokyo.mongoAudit "Ejecuta auditorias controladas" "Docker CLI"
+        operador -> tokyo.events "Inspecciona registros de mensajeria" "Docker CLI"
 
+        tokyo.frontend -> tokyo.gateway "JavaScript en el navegador realiza solicitudes fetch" "HTTP/JSON, Bearer y X-Operacion"
 
-        correoHttp = softwareSystem "API de correo opcional" "Acepta HTTP POST con cuerpo JSON; sin configurar se registra DEMO en MongoDB" {
-            tags "Infraestructura"
-        }
-
-        broker = softwareSystem "ActiveMQ" "Broker utilizado por los mensajeria directa posterior a pago STOMP." {
-            tags "Infraestructura"
-        }
-
-
-        visitante -> tokyo.frontend "Consulta el catálogo, menú y promociones" "Navegador web"
-
-        tokyo.frontend -> tokyo.gateway "Consulta catálogo, login, pedidos, pagos y resumen GraphQL" "HTTP/JSON + Bearer"
-
-        cliente -> tokyo.frontend "Navega, inicia sesión y realiza pedidos" "Navegador web"
-
-        cliente -> tokyo.gateway "Puede ejecutar verificaciones HTTP autenticadas" "HTTP/JSON"
-
-        administrador -> tokyo.gateway "Ejecuta operaciones de administracion autorizadas" "HTTP/JSON"
-
-        operador -> tokyo.gateway "Realiza pruebas y verifica endpoints" "HTTP/JSON"
-
-        operador -> tokyo.mensajeria "Observa logs y estado STOMP" "Terminal"
-
-
-        tokyo.gateway -> vault "Obtiene secretos de integracion en KV v2" "HTTP"
-
-        tokyo.gateway -> tokyo.auth "Inicia y cierra sesiones; introspecta tokens" "HTTP/JSON"
-
+        tokyo.gateway -> tokyo.auth "Registro, sesiones e introspeccion" "HTTP/JSON"
         tokyo.gateway -> tokyo.inventory "Consulta y administra productos" "HTTP/JSON"
+        tokyo.gateway -> tokyo.clients "Gestiona perfiles y verificacion de correo" "HTTP/JSON"
+        tokyo.gateway -> tokyo.orders "Crea, consulta y administra pedidos" "HTTP/JSON"
+        tokyo.gateway -> tokyo.payments "Gestiona pagos autorizados" "HTTP/JSON"
+        tokyo.gateway -> tokyo.graphql "Reenvia consultas privadas" "HTTP/GraphQL"
+        tokyo.gateway -> tokyo.vault "Lee secretos de integracion" "HTTP KV v2"
 
-        tokyo.gateway -> tokyo.clients "Gestiona perfiles de clientes mediante rutas autorizadas" "HTTP/JSON"
+        tokyo.orders -> tokyo.inventory "Consulta precios y disponibilidad oficiales" "HTTP/JSON"
+        tokyo.orders -> tokyo.clients "Consulta el perfil asociado" "HTTP/JSON"
 
-        tokyo.gateway -> tokyo.orders "Crea y consulta pedidos; solicita anulaciones y cambios administrativos" "HTTP/JSON"
+        tokyo.payments -> tokyo.orders "Consulta importes y solicita transiciones protegidas" "HTTP/JSON"
+        tokyo.payments -> tokyo.clients "Consulta datos del cliente" "HTTP/JSON"
 
-        tokyo.gateway -> tokyo.payments "Inicia y consulta solicitudes de pago" "HTTP/JSON"
+        tokyo.graphql -> tokyo.orders "Consulta pedido autorizado" "HTTP/JSON"
+        tokyo.graphql -> tokyo.inventory "Consulta disponibilidad actual" "HTTP/JSON"
 
-        tokyo.gateway -> tokyo.graphql "Reenvia la consulta resumenPedido con identidad validada y secreto de servicio" "HTTP/GraphQL"
+        tokyo.auth -> tokyo.mongo "Persiste usuarios y sesiones" "Driver MongoDB"
+        tokyo.inventory -> tokyo.mongo "Persiste productos" "Driver MongoDB"
+        tokyo.clients -> tokyo.mongo "Persiste perfiles y verificaciones" "Driver MongoDB"
+        tokyo.orders -> tokyo.mongo "Persiste pedidos" "Driver MongoDB"
+        tokyo.payments -> tokyo.mongo "Persiste pagos y notificaciones DEMO" "Driver MongoDB"
+        tokyo.events -> tokyo.mongo "Registra eventos consumidos" "Driver MongoDB"
 
+        tokyo.orders -> tokyo.broker "Publica order.paid" "STOMP autenticado"
+        tokyo.broker -> tokyo.events "Entrega eventos al consumidor" "STOMP"
 
-        tokyo.clients -> correoHttp "Solicita envío de código por HTTP si configurado" "HTTP/JSON"
-        tokyo.payments -> correoHttp "Solicita aviso de comprobante por HTTP si configurado" "HTTP/JSON"
+        tokyo.clients -> correo "Solicita envio de codigo si esta configurado" "HTTP/JSON"
+        tokyo.payments -> correo "Solicita envio de comprobante si esta configurado" "HTTP/JSON"
 
-        tokyo.orders -> tokyo.inventory "Obtiene productos, precios y disponibilidad para crear pedidos" "HTTP/JSON"
+        tokyo.vaultInit -> tokyo.vault "Inicializa secretos y politica" "Vault CLI"
+        tokyo.vaultInit -> tokyo.gateway "Proporciona token restringido mediante volumen compartido" "Archivo de solo lectura"
+        tokyo.mongoInit -> tokyo.mongo "Configura usuarios y roles" "Mongo Shell"
+        tokyo.mongoAudit -> tokyo.mongo "Verifica persistencia y controles autorizados" "Driver MongoDB"
 
-        tokyo.orders -> tokyo.clients "Comprueba los datos del cliente asociado al pedido" "HTTP/JSON"
+        tokyo.gateway.entrada -> tokyo.gateway.autenticacion "Deriva solicitudes protegidas"
+        tokyo.gateway.entrada -> tokyo.gateway.registro "Deriva registro publico"
+        tokyo.gateway.entrada -> tokyo.gateway.sesion "Deriva inicio de sesion"
+        tokyo.gateway.entrada -> tokyo.gateway.proxyRest "Deriva catalogo publico"
 
-        tokyo.payments -> tokyo.orders "Consulta importes oficiales y solicita transiciones de pago protegidas" "HTTP/JSON"
-
-        tokyo.graphql -> tokyo.orders "Consulta un pedido bajo control de propiedad" "HTTP/JSON"
-
-        tokyo.graphql -> tokyo.inventory "Consulta el catalogo para incorporar disponibilidad actual" "HTTP/JSON"
-
-
-        tokyo.auth -> tokyo.mongo "Persiste usuarios y hashes de sesiones" "Motor"
-
-        tokyo.inventory -> tokyo.mongo "Lee y modifica productos" "Motor"
-
-        tokyo.clients -> tokyo.mongo "Lee y modifica perfiles" "Motor"
-
-        tokyo.orders -> tokyo.mongo "Lee y modifica pedidos" "Motor"
-
-        tokyo.payments -> tokyo.mongo "Lee y modifica solicitudes de pago" "Motor"
-
-
-        tokyo.orders -> broker "Publica order.paid después de pago" "STOMP"
-        broker -> tokyo.mensajeria "Entrega mensaje al consumidor" "STOMP"
-        tokyo.mensajeria -> tokyo.mongo "Persiste una recepción por event_id" "Motor"
-
-
-        tokyo.gateway.entrada -> tokyo.gateway.autenticacion "Deriva solicitudes que necesitan identidad"
-
-        tokyo.gateway.autenticacion -> tokyo.gateway.secretos "Solicita la credencial de introspeccion"
-
-        tokyo.gateway.secretos -> vault "Recupera valores de secretos" "HTTP"
-
-        tokyo.gateway.autenticacion -> tokyo.auth "Comprueba el estado del token" "HTTP/JSON"
-
-        tokyo.gateway.autenticacion -> tokyo.gateway.rutas "Entrega identidad y roles verificados"
+        tokyo.gateway.autenticacion -> tokyo.gateway.secretos "Solicita secreto de introspeccion"
+        tokyo.gateway.autenticacion -> tokyo.auth "Comprueba token y roles"
+        tokyo.gateway.autenticacion -> tokyo.gateway.rutas "Entrega identidad validada"
 
         tokyo.gateway.rutas -> tokyo.gateway.proxyRest "Autoriza operaciones REST"
-
         tokyo.gateway.rutas -> tokyo.gateway.proxyGraphql "Autoriza consultas GraphQL"
+        tokyo.gateway.rutas -> tokyo.gateway.pagoDemo "Autoriza confirmacion administrativa"
+        tokyo.gateway.autenticacion -> tokyo.gateway.sesion "Permite cierre de sesion"
 
-        tokyo.gateway.proxyRest -> tokyo.inventory "Reenvia solicitudes de catalogo" "HTTP/JSON"
+        tokyo.gateway.secretos -> tokyo.vault "Recupera secretos KV v2"
 
-        tokyo.gateway.proxyRest -> tokyo.clients "Reenvia solicitudes de perfiles" "HTTP/JSON"
+        tokyo.gateway.registro -> tokyo.gateway.secretos "Obtiene credenciales internas"
+        tokyo.gateway.registro -> tokyo.auth "Crea identidad o solicita compensacion"
+        tokyo.gateway.registro -> tokyo.clients "Crea perfil y solicita codigo de correo"
 
-        tokyo.gateway.proxyRest -> tokyo.orders "Reenvia solicitudes de pedidos" "HTTP/JSON"
+        tokyo.gateway.sesion -> tokyo.auth "Inicia o revoca sesion"
 
-        tokyo.gateway.proxyRest -> tokyo.payments "Reenvia solicitudes de pago" "HTTP/JSON"
+        tokyo.gateway.proxyRest -> tokyo.gateway.secretos "Obtiene secreto interno"
+        tokyo.gateway.proxyRest -> tokyo.inventory "Reenvia operaciones de productos"
+        tokyo.gateway.proxyRest -> tokyo.clients "Reenvia operaciones de perfiles"
+        tokyo.gateway.proxyRest -> tokyo.orders "Reenvia operaciones de pedidos"
+        tokyo.gateway.proxyRest -> tokyo.payments "Reenvia operaciones de pagos"
 
-        tokyo.gateway.proxyGraphql -> tokyo.graphql "Reenvia consultas agregadas" "HTTP/GraphQL"
+        tokyo.gateway.proxyGraphql -> tokyo.gateway.secretos "Obtiene secreto GraphQL"
+        tokyo.gateway.proxyGraphql -> tokyo.graphql "Reenvia consulta autorizada"
+
+        tokyo.gateway.pagoDemo -> tokyo.gateway.secretos "Obtiene secreto de confirmacion"
+        tokyo.gateway.pagoDemo -> tokyo.payments "Confirma pago simulado"
+
+        deploymentEnvironment "Local" {
+
+            deploymentNode "Equipo local" "Entorno de desarrollo y validacion" "Windows y Docker Desktop" {
+
+                deploymentNode "Docker Compose" "Red interna del proyecto tokyo-noodles-e3" "Docker" {
+
+                    deploymentNode "Frontend" "Puerto local 8080 hacia puerto 80" "Apache y PHP" {
+                        containerInstance tokyo.frontend
+                    }
+
+                    deploymentNode "Gateway" "Puerto local 8000" "FastAPI" {
+                        containerInstance tokyo.gateway
+                    }
+
+                    deploymentNode "Auth" "Servicio privado" "Docker" {
+                        containerInstance tokyo.auth
+                    }
+
+                    deploymentNode "Inventory" "Servicio privado" "Docker" {
+                        containerInstance tokyo.inventory
+                    }
+
+                    deploymentNode "Clients" "Servicio privado" "Docker" {
+                        containerInstance tokyo.clients
+                    }
+
+                    deploymentNode "Orders" "Servicio privado" "Docker" {
+                        containerInstance tokyo.orders
+                    }
+
+                    deploymentNode "Payments" "Servicio privado" "Docker" {
+                        containerInstance tokyo.payments
+                    }
+
+                    deploymentNode "GraphQL" "Servicio privado" "Docker" {
+                        containerInstance tokyo.graphql
+                    }
+
+                    deploymentNode "Events Consumer" "Consumidor privado" "Docker" {
+                        containerInstance tokyo.events
+                    }
+
+                    deploymentNode "MongoDB" "Sin puerto publicado. Volumen mongo_data." "MongoDB 7" {
+                        containerInstance tokyo.mongo
+                    }
+
+                    deploymentNode "Vault" "Puerto local 8200. Modo desarrollo." "Vault 1.20" {
+                        containerInstance tokyo.vault
+                    }
+
+                    deploymentNode "ActiveMQ" "Puertos locales 8161 y 61613. Volumen activemq_data." "ActiveMQ Classic" {
+                        containerInstance tokyo.broker
+                    }
+
+                    deploymentNode "Vault Init" "Finaliza tras inicializar Vault" "Docker" {
+                        containerInstance tokyo.vaultInit
+                    }
+
+                    deploymentNode "Mongo Init" "Finaliza tras configurar permisos" "Docker" {
+                        containerInstance tokyo.mongoInit
+                    }
+
+                    deploymentNode "Perfil auditoria" "Contenedor opcional y temporal" "Docker" {
+                        containerInstance tokyo.mongoAudit
+                    }
+                }
+            }
+        }
     }
-
 
     views {
 
@@ -200,18 +253,66 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
             autoLayout lr
         }
 
-
         container tokyo "Contenedores" {
             include *
             autoLayout lr
         }
-
 
         component tokyo.gateway "ComponentesGateway" {
             include *
             autoLayout lr
         }
 
+        deployment tokyo "Local" "DespliegueLocal" {
+            include *
+            autoLayout lr
+        }
+
+        dynamic tokyo "FlujoCompra" {
+            cliente -> tokyo.frontend "Selecciona productos y confirma carrito"
+            tokyo.frontend -> tokyo.gateway "POST /api/orders"
+            tokyo.gateway -> tokyo.auth "Valida identidad"
+            tokyo.gateway -> tokyo.orders "Solicita creacion idempotente"
+            tokyo.orders -> tokyo.inventory "Consulta precios oficiales"
+            tokyo.orders -> tokyo.clients "Consulta perfil"
+            tokyo.orders -> tokyo.mongo "Persiste pedido pendiente"
+            tokyo.frontend -> tokyo.gateway "Solicita pago asociado"
+            tokyo.gateway -> tokyo.payments "Crea solicitud de pago"
+            tokyo.payments -> tokyo.orders "Consulta importe oficial"
+            tokyo.payments -> tokyo.mongo "Persiste pago"
+            administrador -> tokyo.frontend "Confirma pago DEMO"
+            tokyo.frontend -> tokyo.gateway "Solicita confirmacion administrativa"
+            tokyo.gateway -> tokyo.auth "Valida sesion administrativa"
+            tokyo.gateway -> tokyo.payments "Autoriza confirmacion DEMO"
+            tokyo.payments -> tokyo.orders "Solicita transicion a pagado"
+            tokyo.orders -> tokyo.mongo "Actualiza estado del pedido"
+            tokyo.orders -> tokyo.broker "Publica order.paid"
+            tokyo.broker -> tokyo.events "Entrega evento order.paid"
+            tokyo.events -> tokyo.mongo "Registra recepcion idempotente"
+            autoLayout lr
+        }
+
+        dynamic tokyo "FlujoRegistro" {
+            visitante -> tokyo.frontend "Completa formulario de registro"
+            tokyo.frontend -> tokyo.gateway "POST /api/auth/register"
+            tokyo.gateway -> tokyo.vault "Obtiene secretos internos"
+            tokyo.gateway -> tokyo.auth "Crea identidad"
+            tokyo.auth -> tokyo.mongo "Persiste usuario"
+            tokyo.gateway -> tokyo.clients "Intenta crear perfil durante el fallo controlado"
+            tokyo.gateway -> tokyo.auth "Solicita compensacion al fallar Clients"
+            tokyo.auth -> tokyo.mongo "Elimina identidad incompleta si la compensacion se completa"
+            autoLayout lr
+        }
+
+        dynamic tokyo "FlujoGraphQL" {
+            cliente -> tokyo.frontend "Consulta resumen de pedido"
+            tokyo.frontend -> tokyo.gateway "POST /api/graphql"
+            tokyo.gateway -> tokyo.auth "Comprueba sesion"
+            tokyo.gateway -> tokyo.graphql "Reenvia consulta autorizada"
+            tokyo.graphql -> tokyo.orders "Consulta pedido bajo control de propiedad"
+            tokyo.graphql -> tokyo.inventory "Consulta disponibilidad si Orders responde"
+            autoLayout lr
+        }
 
         styles {
 
@@ -252,11 +353,12 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
             }
 
             element "Datos" {
+                shape Cylinder
                 background #5E6878
                 color #FFFFFF
             }
 
-            element "Complementario" {
+            element "Mensajeria" {
                 background #66798C
                 color #FFFFFF
             }
@@ -266,7 +368,7 @@ workspace "Tokyo Noodles" "Arquitectura C4 de la plataforma comercial Tokyo Nood
                 color #FFFFFF
             }
 
-            element "Componente" {
+            element "Component" {
                 background #315B80
                 color #FFFFFF
             }

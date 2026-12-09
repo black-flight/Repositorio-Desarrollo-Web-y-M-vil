@@ -1,0 +1,31 @@
+{
+  "fecha_utc": "2026-11-28T06:38:39.001794+00:00",
+  "pedido": "ORD-55920989B190",
+  "pago": "PAY-8D7BD0723CB1",
+  "operacion_id": "dc294298-3f10-459b-aa63-986330d6319c",
+  "http": 200,
+  "antes": {
+    "pedido_estado": "pagado",
+    "pago_estado": "pendiente",
+    "event_status": "fallido",
+    "event_published": false,
+    "total": 13800,
+    "eventos": []
+  },
+  "despues": {
+    "pedido_estado": "pagado",
+    "pago_estado": "pagado",
+    "event_status": "enviado_sin_confirmacion_de_consumo",
+    "event_published": true,
+    "total": 13800,
+    "eventos": [
+      {
+        "event_id": "ORDER_PAID:ORD-55920989B190",
+        "event_type": "order.paid",
+        "order_id": "ORD-55920989B190",
+        "operacion_id": "dc294298-3f10-459b-aa63-986330d6319c"
+      }
+    ]
+  },
+  "recuperado": true
+}

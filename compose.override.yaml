@@ -1,0 +1,100 @@
+services:
+  mongo:
+    command: ["mongod", "--auth"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: tokyo_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?}
+
+  mongo-init:
+    image: mongo:7
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?}
+      MONGO_AUTH_PASSWORD: ${MONGO_AUTH_PASSWORD:?}
+      MONGO_INVENTORY_PASSWORD: ${MONGO_INVENTORY_PASSWORD:?}
+      MONGO_CLIENTS_PASSWORD: ${MONGO_CLIENTS_PASSWORD:?}
+      MONGO_ORDERS_PASSWORD: ${MONGO_ORDERS_PASSWORD:?}
+      MONGO_PAYMENTS_PASSWORD: ${MONGO_PAYMENTS_PASSWORD:?}
+      MONGO_EVENTS_PASSWORD: ${MONGO_EVENTS_PASSWORD:?}
+      MONGO_AUDIT_PASSWORD: ${MONGO_AUDIT_PASSWORD:?}
+    volumes:
+      - ./backend/scripts/mongo_roles.js:/config/mongo_roles.js:ro
+    entrypoint:
+      - mongosh
+      - "--nodb"
+      - "--quiet"
+      - "--file"
+      - /config/mongo_roles.js
+    command: []
+    restart: "no"
+
+  auth:
+    environment:
+      MONGO_URL: "mongodb://tokyo_auth:${MONGO_AUTH_PASSWORD:?}@mongo:27017/tokyo_noodles_eval2?authSource=tokyo_noodles_eval2"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+  inventory:
+    environment:
+      MONGO_URL: "mongodb://tokyo_inventory:${MONGO_INVENTORY_PASSWORD:?}@mongo:27017/tokyo_noodles_eval2?authSource=tokyo_noodles_eval2"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+  clients:
+    environment:
+      MONGO_URL: "mongodb://tokyo_clients:${MONGO_CLIENTS_PASSWORD:?}@mongo:27017/tokyo_noodles_eval2?authSource=tokyo_noodles_eval2"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+  orders:
+    environment:
+      MONGO_URL: "mongodb://tokyo_orders:${MONGO_ORDERS_PASSWORD:?}@mongo:27017/tokyo_noodles_eval2?authSource=tokyo_noodles_eval2"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+  payments:
+    environment:
+      MONGO_URL: "mongodb://tokyo_payments:${MONGO_PAYMENTS_PASSWORD:?}@mongo:27017/tokyo_noodles_eval2?authSource=tokyo_noodles_eval2"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+  events-consumer:
+    environment:
+      MONGO_URL: "mongodb://tokyo_events:${MONGO_EVENTS_PASSWORD:?}@mongo:27017/tokyo_noodles_eval2?authSource=tokyo_noodles_eval2"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+
+  activemq:
+    environment:
+      ACTIVEMQ_CONNECTION_USER: ${ACTIVEMQ_USER:?}
+      ACTIVEMQ_CONNECTION_PASSWORD: ${ACTIVEMQ_PASSWORD:?}
+      ACTIVEMQ_WEB_USER: admin
+      ACTIVEMQ_WEB_PASSWORD: ${ACTIVEMQ_WEB_PASSWORD:?}
+    volumes:
+      - activemq_data:/opt/apache-activemq/data
+
+  mongo-audit:
+    image: "${COMPOSE_PROJECT_NAME}-orders:latest"
+    profiles:
+      - auditoria
+    environment:
+      MONGO_URL: "mongodb://tokyo_audit:${MONGO_AUDIT_PASSWORD:?}@mongo:27017/tokyo_noodles_eval2?authSource=tokyo_noodles_eval2"
+    command:
+      - python
+      - "-c"
+      - "import time; time.sleep(86400)"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+    restart: "no"
+
+volumes:
+  activemq_data:
