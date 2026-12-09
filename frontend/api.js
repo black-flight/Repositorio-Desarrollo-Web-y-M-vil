@@ -8,7 +8,9 @@
     "use strict";
 
     const API_BASE_URL = (
-        window.TOKYO_API_BASE_URL || "http://127.0.0.1:8000/api"
+        window.location?.protocol === "https:"
+            ? "/api"
+            : (window.TOKYO_API_BASE_URL || "http://127.0.0.1:8000/api")
     ).replace(/\/+$/, "");
 
     const TOKEN_KEY = "tn_access_token";

@@ -38,3 +38,6 @@ docs/
 # Archivos del sistema
 **/.DS_Store
 **/Thumbs.db
+
+# Infraestructura TLS privada
+.tls-local/

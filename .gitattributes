@@ -1,0 +1,16 @@
+
+
+# Integridad de evidencias TLS
+docs/evaluacion/evidencias/TLS/** -text
+docs/arquitectura/TokyoNoodles_TLS.dsl -text
+compose.tls.yaml -text
+infra/tls/nginx.conf -text
+backend/graphql-gateway/server.js -text
+frontend/api.js -text
+backend/scripts/generar_certificados_tls.py -text
+backend/scripts/verificar_https.py -text
+backend/scripts/verificar_tls_interno.py -text
+backend/scripts/auditoria_integracion_tls.py -text
+
+# Preservar integridad SHA-256 de evidencias
+docs/evaluacion/evidencias/** -text

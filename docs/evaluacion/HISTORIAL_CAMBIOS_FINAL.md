@@ -53,3 +53,21 @@ f843d0c | 2026-08-10 | Update PR 1
 b4473c7 | 2026-08-10 | Create PR 1
 
 ```
+
+## Incremento TLS
+
+Base: 44e5a1783d2626663d16e3891a050dcd75ea3800.
+
+Rama: evaluacion3-tls.
+
+Se incorporan Nginx, certificados individuales,
+TLS interno y pruebas de transporte.
+
+Se corrigió una incidencia del script de correlación
+y se completaron dos ciclos funcionales.
+
+Responsable de integración y ejecución local:
+Patricio Frez Valenzuela.
+
+- [Cierre TLS](CIERRE_TLS.md)
+- [ADR](../decisiones/ADR_TLS.md)

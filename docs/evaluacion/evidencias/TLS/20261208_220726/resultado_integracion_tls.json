@@ -1,0 +1,1492 @@
+{
+  "fecha_utc": "2026-12-09T01:09:41.303652+00:00",
+  "run_id": "20261208_220726",
+  "api": "https://localhost:8443/api",
+  "base_git": "44e5a1783d2626663d16e3891a050dcd75ea3800",
+  "sha256_archivos_tls": {
+    "compose.tls.yaml": "68ad2c1caac28bbce5ce5c58ac5e6100eb9856e4bddde6e4d693d10619023442",
+    "infra/tls/nginx.conf": "0ea67f364115e9bf3ce9655ab3e075809bfb95177ccecb8b82533ca9802ff1a2",
+    "backend/graphql-gateway/server.js": "dd2877ea2b129714bbac455a4d6e3fb9e3c51922f2b0d848d9785e641a594cbd",
+    "frontend/api.js": "64bae94a0d25ee9d737d181a1f2035b5e385742432b820a7b01d3fef3f822925",
+    "backend/scripts/generar_certificados_tls.py": "b0a25859dd2506c6f574bdd29b9b2f1f4797f5e5a2df62568ca6c5639b1e2eb6",
+    "backend/scripts/verificar_https.py": "5362e377f7b94bbc4931a192ba6f3426c780546d94042708fb2cbb46a81efd35",
+    "backend/scripts/verificar_tls_interno.py": "f2672abf377b3e96fa83c387505d188de8d34fd7d24f9acbb8837a092f793adf",
+    "backend/scripts/auditoria_integracion_tls.py": "0ec9f2c1bdd006c07eaee0a582db178401d6e819a1b9cf4c1fd7675c76cbef22"
+  },
+  "ciclos": [
+    {
+      "ciclo": 1,
+      "cliente": "USR-464003018",
+      "pedido": "ORD-1D27E5EB90F5",
+      "pago": "PAY-E980809396CC",
+      "total": 13800
+    },
+    {
+      "ciclo": 2,
+      "cliente": "USR-499018143",
+      "pedido": "ORD-984C3AE78ADF",
+      "pago": "PAY-19DF7B2CAF0B",
+      "total": 13800
+    }
+  ],
+  "resultados": [
+    {
+      "ciclo": 0,
+      "id": "CFG-AUTH_SERVICE_URL",
+      "descripcion": "Gateway: AUTH_SERVICE_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://auth:9003"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-INVENTORY_URL",
+      "descripcion": "Gateway: INVENTORY_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://inventory:9001"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-ORDERS_URL",
+      "descripcion": "Gateway: ORDERS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://orders:9002"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-CLIENTS_URL",
+      "descripcion": "Gateway: CLIENTS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://clients:9004"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-PAYMENTS_URL",
+      "descripcion": "Gateway: PAYMENTS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://payments:9005"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-GRAPHQL_URL",
+      "descripcion": "Gateway: GRAPHQL_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://graphql:8090"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-orders-INVENTORY_URL",
+      "descripcion": "orders: INVENTORY_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://inventory:9001"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-orders-CLIENTS_URL",
+      "descripcion": "orders: CLIENTS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://clients:9004"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-payments-ORDERS_URL",
+      "descripcion": "payments: ORDERS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://orders:9002"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-graphql-ORDERS_URL",
+      "descripcion": "graphql: ORDERS_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://orders:9002"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-graphql-INVENTORY_URL",
+      "descripcion": "graphql: INVENTORY_URL",
+      "estado": "APROBADA",
+      "detalle": {
+        "destino": "https://inventory:9001"
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-PRIVADOS",
+      "descripcion": "Servicios sin puertos publicados directamente",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-DEMO-clients",
+      "descripcion": "Correo externo deshabilitado",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-DEMO-payments",
+      "descripcion": "Correo externo deshabilitado",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "CFG-PAGO-DEMO",
+      "descripcion": "Pago exclusivamente simulado",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "TLS-PERIMETRAL",
+      "descripcion": "Suite HTTPS perimetral",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "TLS-INTERNO",
+      "descripcion": "Suite TLS interna 7 servicios",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 1,
+      "id": "F01",
+      "descripcion": "POST /auth/register",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          201
+        ],
+        "operacion_solicitada": "7cb62bf2-a70b-4039-b5dd-847e836ca243",
+        "operacion_id": "99963e78-df92-4331-bc8a-4689298bd6bc",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "perfil_registrado",
+          "user_id",
+          "username",
+          "verificacion_correo"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F02",
+      "descripcion": "POST /auth/login",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "40504db3-0fb5-42b3-bcc5-f88352686610",
+        "operacion_id": "430d5b00-63ea-4fa4-bc88-e42023fd6f6c",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "access_token",
+          "expires_in",
+          "token_type"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F03",
+      "descripcion": "GET /auth/me",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "6343aebb-b311-42ff-b34d-a23b1d76bcd5",
+        "operacion_id": "a8a70ce4-94ba-4571-afc4-89be880588ad",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "roles",
+          "user_id",
+          "username"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F04",
+      "descripcion": "GET /clients/USR-464003018",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "3b949423-2327-4f9c-adb9-b95de4de6596",
+        "operacion_id": "2068a555-c990-4bbf-bf59-09afb3b4f51a",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "activo",
+          "comuna",
+          "correo",
+          "correo_verificado",
+          "direccion",
+          "fecha_nacimiento",
+          "id",
+          "nombre",
+          "provincia",
+          "region",
+          "run",
+          "sexo",
+          "telefono"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F05",
+      "descripcion": "GET /public/products",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "19045707-8cdb-4bd7-a12e-dd95e092574e",
+        "operacion_id": "708d9c59-5ee8-490e-a8a8-fd8eeb8150bb",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "identity",
+          "products"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F06",
+      "descripcion": "GET /orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 401,
+        "esperado": [
+          401
+        ],
+        "operacion_solicitada": "c307181c-2550-4aad-9e64-928d00b868a2",
+        "operacion_id": "f4d69936-e8c9-4768-bf82-520f47103200",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F07",
+      "descripcion": "POST /products",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 403,
+        "esperado": [
+          403
+        ],
+        "operacion_solicitada": "79d91b96-dcfc-4b0c-901e-7d66f528f868",
+        "operacion_id": "87033841-375d-4106-bfe0-5f53ff8a9ada",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F08",
+      "descripcion": "POST /orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          201
+        ],
+        "operacion_solicitada": "6acc0e20-fa9f-4173-9e9f-51d6660db231",
+        "operacion_id": "36c12b80-c50d-4112-b492-10db86aa1e73",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "codigo_compra",
+          "delivery_distance_km",
+          "delivery_latitude",
+          "delivery_longitude",
+          "direccion",
+          "estado",
+          "event_published",
+          "event_status",
+          "fecha",
+          "id",
+          "items",
+          "modalidad",
+          "motivo_anulacion",
+          "referencia_pago",
+          "total"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F09",
+      "descripcion": "POST /orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "28df36f9-bb27-4138-8946-3aaad26d2b58",
+        "operacion_id": "bcecd927-4f3e-495d-84f6-96c52817114c",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "codigo_compra",
+          "delivery_distance_km",
+          "delivery_latitude",
+          "delivery_longitude",
+          "direccion",
+          "estado",
+          "event_published",
+          "event_status",
+          "fecha",
+          "id",
+          "items",
+          "modalidad",
+          "motivo_anulacion",
+          "referencia_pago",
+          "total"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F10",
+      "descripcion": "POST /payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          201
+        ],
+        "operacion_solicitada": "21572eb6-b1e9-42a9-8dfb-ffe3559ceee8",
+        "operacion_id": "b0f16272-ba0d-4391-b11d-fde8fa957726",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "confirmado_en",
+          "email_status",
+          "estado",
+          "fecha",
+          "id",
+          "monto",
+          "order_id"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F11",
+      "descripcion": "POST /payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          200,
+          201
+        ],
+        "operacion_solicitada": "0e0e319b-0ee8-4f85-af34-f2d47320fda1",
+        "operacion_id": "55808338-933f-4735-a067-3633932f208b",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "confirmado_en",
+          "email_status",
+          "estado",
+          "fecha",
+          "id",
+          "monto",
+          "order_id"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F12",
+      "descripcion": "POST /payments/PAY-E980809396CC/test-confirm",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 403,
+        "esperado": [
+          403
+        ],
+        "operacion_solicitada": "8d8e7734-f667-4e00-99c0-eaff754d30c4",
+        "operacion_id": "3bb20bfc-8e4d-482a-8c93-685140570005",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F13",
+      "descripcion": "POST /auth/login",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "6cad7ade-65ee-44bc-af4a-537c9355c507",
+        "operacion_id": "9d180978-54d7-427c-8b91-c348ba0ba6b3",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "access_token",
+          "expires_in",
+          "token_type"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F14",
+      "descripcion": "GET /auth/me",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "676f8a66-a3ac-4fa2-8af0-63c19867eeda",
+        "operacion_id": "9b11ca20-6571-4826-a1e3-95223bef862a",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "roles",
+          "user_id",
+          "username"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F15",
+      "descripcion": "POST /payments/PAY-E980809396CC/test-confirm",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "033f334c-2a1e-448a-a0de-a86c903037b5",
+        "operacion_id": "1d7d8e98-e242-484e-9c86-a9724e1517dc",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "confirmado_en",
+          "email_status",
+          "estado",
+          "fecha",
+          "id",
+          "monto",
+          "order_id"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F16",
+      "descripcion": "GET /orders/ORD-1D27E5EB90F5",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "7c163a31-5307-42e3-9b42-d5167ffb5895",
+        "operacion_id": "65ee2484-f198-44c0-89b6-38cbb9d100d0",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "codigo_compra",
+          "delivery_distance_km",
+          "delivery_latitude",
+          "delivery_longitude",
+          "direccion",
+          "estado",
+          "event_error",
+          "event_published",
+          "event_sent_at",
+          "event_status",
+          "fecha",
+          "id",
+          "items",
+          "modalidad",
+          "motivo_anulacion",
+          "referencia_pago",
+          "total"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F17",
+      "descripcion": "GET /products",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "cca10802-bb1d-4374-846b-e173f8fc9f30",
+        "operacion_id": "6ced525e-1a68-4453-91a5-8ea2863a862c",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "identity",
+          "products"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F18",
+      "descripcion": "POST /graphql",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "7cbfa3b1-2608-4df1-bacf-d3ec24208487",
+        "operacion_id": "34e39311-617a-42fb-b0aa-863653aebb7d",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "data"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F19",
+      "descripcion": "GET /orders/ORD-1D27E5EB90F5/comprobante",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "3e7cb6b3-d7f1-4ec0-a5fe-17042ce00d1e",
+        "operacion_id": "311e76e3-a613-4fe4-abd3-bdcddcf9b0b0",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "cliente_id",
+          "estado",
+          "fecha",
+          "items",
+          "leyenda",
+          "modalidad",
+          "pedido_id",
+          "referencia_pago",
+          "tipo",
+          "total_clp"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F20",
+      "descripcion": "POST /graphql",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 401,
+        "esperado": [
+          401
+        ],
+        "operacion_solicitada": "7c795173-0b39-4f78-8d7b-9601795b0155",
+        "operacion_id": "e80b6d77-9724-4abe-b36b-1f4ab9497560",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "DB01",
+      "descripcion": "auth / auth_users",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "DB02",
+      "descripcion": "clients / clients",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "DB03",
+      "descripcion": "orders / orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "DB04",
+      "descripcion": "payments / payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "DB05",
+      "descripcion": "orders / orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "DB06",
+      "descripcion": "payments / payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "DB07",
+      "descripcion": "events-consumer / events_consumed",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F21",
+      "descripcion": "POST /auth/logout",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "6bb71b99-2200-4bf2-8f08-9c6692dbe883",
+        "operacion_id": "43f1ea11-40ba-4a48-84a6-f32ff8557767",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "message"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F22",
+      "descripcion": "GET /auth/me",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 401,
+        "esperado": [
+          401
+        ],
+        "operacion_solicitada": "6b068f73-e9e7-4da7-9cbf-08b43cfd3708",
+        "operacion_id": "712d8ab3-df75-485f-b7d3-492762d658b3",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 1,
+      "id": "F23",
+      "descripcion": "POST /auth/logout",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "3274627b-abdc-402d-808a-30b43f46fc14",
+        "operacion_id": "b424eaf8-8e0b-4cc3-b256-ef26bc24a45e",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "message"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F01",
+      "descripcion": "POST /auth/register",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          201
+        ],
+        "operacion_solicitada": "49575a5b-7f21-46f8-b768-1fd86c3a193a",
+        "operacion_id": "dab26385-2d6e-43df-a71f-d6e65c1a17d7",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "perfil_registrado",
+          "user_id",
+          "username",
+          "verificacion_correo"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F02",
+      "descripcion": "POST /auth/login",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "da952747-5bdd-4597-a9a9-847638c71f2a",
+        "operacion_id": "f143d108-6ed6-42cd-a5fc-9e4872238394",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "access_token",
+          "expires_in",
+          "token_type"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F03",
+      "descripcion": "GET /auth/me",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "b8f8224d-1c93-409c-84c3-b20cad79c689",
+        "operacion_id": "ff01041e-4440-488a-bf0f-5005532e3afd",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "roles",
+          "user_id",
+          "username"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F04",
+      "descripcion": "GET /clients/USR-499018143",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "28e894d7-eff8-4392-9cea-aacd4ce54190",
+        "operacion_id": "d87a2916-0f8e-467a-bba9-73c3ed46cf36",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "activo",
+          "comuna",
+          "correo",
+          "correo_verificado",
+          "direccion",
+          "fecha_nacimiento",
+          "id",
+          "nombre",
+          "provincia",
+          "region",
+          "run",
+          "sexo",
+          "telefono"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F05",
+      "descripcion": "GET /public/products",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "81372263-b9f7-4d95-8111-bf17b4eda551",
+        "operacion_id": "5be3becc-6080-4992-99dc-0458507f2c5c",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "identity",
+          "products"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F06",
+      "descripcion": "GET /orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 401,
+        "esperado": [
+          401
+        ],
+        "operacion_solicitada": "dd358ec9-a9ab-4f11-bdc4-ec56cb3e109a",
+        "operacion_id": "d4b2bc84-e76a-41f9-b3c4-4c455994e915",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F07",
+      "descripcion": "POST /products",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 403,
+        "esperado": [
+          403
+        ],
+        "operacion_solicitada": "bf5a498c-ab8f-4c38-b96e-ddbc64ea6247",
+        "operacion_id": "e642ac29-2a1b-4948-94f0-f0c6faca287d",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F08",
+      "descripcion": "POST /orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          201
+        ],
+        "operacion_solicitada": "aee96b9b-d31a-4e45-a19a-ed686bdd05d3",
+        "operacion_id": "f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "codigo_compra",
+          "delivery_distance_km",
+          "delivery_latitude",
+          "delivery_longitude",
+          "direccion",
+          "estado",
+          "event_published",
+          "event_status",
+          "fecha",
+          "id",
+          "items",
+          "modalidad",
+          "motivo_anulacion",
+          "referencia_pago",
+          "total"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F09",
+      "descripcion": "POST /orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "c0e9c431-0f21-443c-920b-59f786ca036c",
+        "operacion_id": "9917b1a3-8ac8-4f29-8cee-9edf2b618319",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "codigo_compra",
+          "delivery_distance_km",
+          "delivery_latitude",
+          "delivery_longitude",
+          "direccion",
+          "estado",
+          "event_published",
+          "event_status",
+          "fecha",
+          "id",
+          "items",
+          "modalidad",
+          "motivo_anulacion",
+          "referencia_pago",
+          "total"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F10",
+      "descripcion": "POST /payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          201
+        ],
+        "operacion_solicitada": "6cc8ce32-008d-46e9-8c77-3536054fe68c",
+        "operacion_id": "736f31f1-02e7-4b7a-bdbb-a11cd59aa29b",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "confirmado_en",
+          "email_status",
+          "estado",
+          "fecha",
+          "id",
+          "monto",
+          "order_id"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F11",
+      "descripcion": "POST /payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 201,
+        "esperado": [
+          200,
+          201
+        ],
+        "operacion_solicitada": "a491a249-34a9-4d37-8e04-b41cee664b0f",
+        "operacion_id": "ab18e040-f1b1-44e6-bdbd-9b750254e513",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "confirmado_en",
+          "email_status",
+          "estado",
+          "fecha",
+          "id",
+          "monto",
+          "order_id"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F12",
+      "descripcion": "POST /payments/PAY-19DF7B2CAF0B/test-confirm",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 403,
+        "esperado": [
+          403
+        ],
+        "operacion_solicitada": "a625dc9d-2165-4818-bbcb-afd9f8857ba2",
+        "operacion_id": "4f7cae8d-623f-4a04-8ea7-1218b2c097fc",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F13",
+      "descripcion": "POST /auth/login",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "61f9d31d-bea0-477b-a572-0d7609856d57",
+        "operacion_id": "32ebb585-7c12-4211-970e-1147d69448f2",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "access_token",
+          "expires_in",
+          "token_type"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F14",
+      "descripcion": "GET /auth/me",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "a1f038f0-618b-4972-b294-f214abfceb18",
+        "operacion_id": "3fc376d8-9d96-4349-a085-fe403d39ebd5",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "roles",
+          "user_id",
+          "username"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F15",
+      "descripcion": "POST /payments/PAY-19DF7B2CAF0B/test-confirm",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "e46b62fd-6382-4dac-919a-b2236f0144ab",
+        "operacion_id": "3e0cffb5-f675-4080-9a88-a6efb840c484",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "confirmado_en",
+          "email_status",
+          "estado",
+          "fecha",
+          "id",
+          "monto",
+          "order_id"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F16",
+      "descripcion": "GET /orders/ORD-984C3AE78ADF",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "2888b482-9a82-4db0-aa6b-6ee02ff440c0",
+        "operacion_id": "885f76eb-65f1-42df-8a6e-b86797a130f2",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "client_id",
+          "codigo_compra",
+          "delivery_distance_km",
+          "delivery_latitude",
+          "delivery_longitude",
+          "direccion",
+          "estado",
+          "event_error",
+          "event_published",
+          "event_sent_at",
+          "event_status",
+          "fecha",
+          "id",
+          "items",
+          "modalidad",
+          "motivo_anulacion",
+          "referencia_pago",
+          "total"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F17",
+      "descripcion": "GET /products",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "8c3ee2c1-f14f-406a-adb2-5b7d5f5ef709",
+        "operacion_id": "5001415e-57a9-4242-b6a8-f078cd5f315f",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "identity",
+          "products"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F18",
+      "descripcion": "POST /graphql",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "f703a756-f6e4-4e09-bd67-4bc855467dc7",
+        "operacion_id": "3a19c6b5-17f9-462e-ba9d-eb597d99612e",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "data"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F19",
+      "descripcion": "GET /orders/ORD-984C3AE78ADF/comprobante",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "8918f73d-75fb-4d98-81ff-93eef0949f41",
+        "operacion_id": "f4acdfb0-efab-4877-a423-a96aa5aaef7c",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "cliente_id",
+          "estado",
+          "fecha",
+          "items",
+          "leyenda",
+          "modalidad",
+          "pedido_id",
+          "referencia_pago",
+          "tipo",
+          "total_clp"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F20",
+      "descripcion": "POST /graphql",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 401,
+        "esperado": [
+          401
+        ],
+        "operacion_solicitada": "7171f223-e50a-48a1-bada-8f3744148d36",
+        "operacion_id": "ec13af57-2f30-49f1-952f-1d2fba377d0b",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "DB01",
+      "descripcion": "auth / auth_users",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "DB02",
+      "descripcion": "clients / clients",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "DB03",
+      "descripcion": "orders / orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "DB04",
+      "descripcion": "payments / payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "DB05",
+      "descripcion": "orders / orders",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "DB06",
+      "descripcion": "payments / payments",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "DB07",
+      "descripcion": "events-consumer / events_consumed",
+      "estado": "APROBADA",
+      "detalle": {
+        "documentos": 1,
+        "esperado": 1
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F21",
+      "descripcion": "POST /auth/logout",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "65878fa5-eaba-445e-93fe-8916356ff3bb",
+        "operacion_id": "e3a61378-d17d-4386-afef-834c6249f467",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "message"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F22",
+      "descripcion": "GET /auth/me",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 401,
+        "esperado": [
+          401
+        ],
+        "operacion_solicitada": "dd45c59b-e7a1-4e2e-afbe-6b18c87c61b8",
+        "operacion_id": "74ee773d-2f5d-4417-b94b-8148a17f50a6",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "ciclo": 2,
+      "id": "F23",
+      "descripcion": "POST /auth/logout",
+      "estado": "APROBADA",
+      "detalle": {
+        "http": 200,
+        "esperado": [
+          200
+        ],
+        "operacion_solicitada": "abed74b6-ffbc-4cfe-af67-9e0eb5781f5c",
+        "operacion_id": "375499b7-05fe-45b6-a125-f701956b951d",
+        "identificador_gateway_valido": true,
+        "campos_respuesta": [
+          "message"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-1-F01",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "99963e78-df92-4331-bc8a-4689298bd6bc",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "clients"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-1-F08",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "36c12b80-c50d-4112-b492-10db86aa1e73",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "clients",
+          "inventory",
+          "orders"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-1-F15",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "1d7d8e98-e242-484e-9c86-a9724e1517dc",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "clients",
+          "orders",
+          "payments"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-1-F18",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "34e39311-617a-42fb-b0aa-863653aebb7d",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "graphql-gateway",
+          "inventory",
+          "orders"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-2-F01",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "dab26385-2d6e-43df-a71f-d6e65c1a17d7",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "clients"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-2-F08",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "clients",
+          "inventory",
+          "orders"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-2-F15",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "3e0cffb5-f675-4080-9a88-a6efb840c484",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "clients",
+          "orders",
+          "payments"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZA-2-F18",
+      "descripcion": "Propagacion real del identificador",
+      "estado": "APROBADA",
+      "detalle": {
+        "operacion_id": "3a19c6b5-17f9-462e-ba9d-eb597d99612e",
+        "servicios": [
+          "api-gateway",
+          "auth-service",
+          "graphql-gateway",
+          "inventory",
+          "orders"
+        ]
+      }
+    },
+    {
+      "ciclo": 0,
+      "id": "TRAZAS-COMPLETAS",
+      "descripcion": "Cuatro recorridos trazados por cada ciclo",
+      "estado": "APROBADA",
+      "detalle": null
+    },
+    {
+      "ciclo": 0,
+      "id": "REPETICION",
+      "descripcion": "Clientes, pedidos y pagos independientes",
+      "estado": "APROBADA",
+      "detalle": null
+    }
+  ],
+  "aprobadas": 87,
+  "fallidas": 0,
+  "interrupcion": null,
+  "completo": true,
+  "alcance": "HTTPS local con CA privada. Datos ficticios. Pago y correo DEMO. No acredita TLS en MongoDB, Vault ni ActiveMQ."
+}

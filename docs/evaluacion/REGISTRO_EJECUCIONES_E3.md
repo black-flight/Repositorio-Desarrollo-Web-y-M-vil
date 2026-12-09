@@ -209,3 +209,16 @@ Consultar el [inventario de pruebas](INVENTARIO_PRUEBAS_FINAL.csv) para los resu
 | [run_recuperacion_f683cee9-4b5b-4af0-9dac-5db85b816c8d.json](evidencias/run_recuperacion_f683cee9-4b5b-4af0-9dac-5db85b816c8d.json) | BLOQUEADA |
 | [run_recuperacion_ff11b2fe-c8a6-405c-93f5-72ddeba13145.json](evidencias/run_recuperacion_ff11b2fe-c8a6-405c-93f5-72ddeba13145.json) | BLOQUEADA |
 | [run_seguridad_1c17f886-bda5-4a4c-a8ff-22b92e283ca1.json](evidencias/run_seguridad_1c17f886-bda5-4a4c-a8ff-22b92e283ca1.json) | BLOQUEADA |
+
+## Ejecuciones TLS
+
+| RUN | Aprobados | Fallidos | Ciclos completos |
+|---|---:|---:|---:|
+| 20261208_220231 | 17 | 1 | 0 |
+| 20261208_220726 | 87 | 0 | 2 |
+
+La incidencia inicial corresponde a la interpretación
+incorrecta del identificador de operación por la prueba.
+El registro devolvió HTTP 201.
+
+Consultar [cierre TLS](CIERRE_TLS.md).

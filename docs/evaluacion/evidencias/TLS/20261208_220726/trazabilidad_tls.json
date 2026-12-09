@@ -1,0 +1,208 @@
+[
+  {
+    "ciclo": 1,
+    "prueba": "F01",
+    "operacion_id": "99963e78-df92-4331-bc8a-4689298bd6bc",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "clients"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "clients"
+    ],
+    "completo": true,
+    "logs": [
+      "auth-1       | 2026-12-09 01:07:49,037 INFO tokyo_noodles operacion_id=99963e78-df92-4331-bc8a-4689298bd6bc service=auth-service method=POST path=/register status=201",
+      "clients-1    | 2026-12-09 01:07:49,052 INFO tokyo_noodles operacion_id=99963e78-df92-4331-bc8a-4689298bd6bc service=clients method=POST path=/clients status=201",
+      "clients-1    | 2026-12-09 01:07:49,075 INFO tokyo_noodles operacion_id=99963e78-df92-4331-bc8a-4689298bd6bc service=clients method=POST path=/clients/USR-464003018/email/send-code status=200",
+      "gateway-1    | 2026-12-09 01:07:49,078 INFO tokyo_noodles operacion_id=99963e78-df92-4331-bc8a-4689298bd6bc service=api-gateway method=POST path=/api/auth/register status=201"
+    ]
+  },
+  {
+    "ciclo": 1,
+    "prueba": "F08",
+    "operacion_id": "36c12b80-c50d-4112-b492-10db86aa1e73",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "clients",
+      "inventory",
+      "orders"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "clients",
+      "inventory",
+      "orders"
+    ],
+    "completo": true,
+    "logs": [
+      "orders-1     | 2026-12-09 01:08:04,164 INFO tokyo_noodles operacion_id=36c12b80-c50d-4112-b492-10db86aa1e73 service=orders method=POST path=/orders status=201",
+      "inventory-1  | 2026-12-09 01:08:04,117 INFO tokyo_noodles operacion_id=36c12b80-c50d-4112-b492-10db86aa1e73 service=inventory method=GET path=/products/1 status=200",
+      "clients-1    | 2026-12-09 01:08:04,103 INFO tokyo_noodles operacion_id=36c12b80-c50d-4112-b492-10db86aa1e73 service=clients method=GET path=/clients/USR-464003018 status=200",
+      "auth-1       | 2026-12-09 01:08:03,865 INFO tokyo_noodles operacion_id=36c12b80-c50d-4112-b492-10db86aa1e73 service=auth-service method=POST path=/introspect status=200",
+      "gateway-1    | 2026-12-09 01:08:04,167 INFO tokyo_noodles operacion_id=36c12b80-c50d-4112-b492-10db86aa1e73 service=api-gateway method=POST path=/api/orders status=201"
+    ]
+  },
+  {
+    "ciclo": 1,
+    "prueba": "F15",
+    "operacion_id": "1d7d8e98-e242-484e-9c86-a9724e1517dc",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "orders",
+      "payments"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "clients",
+      "orders",
+      "payments"
+    ],
+    "completo": true,
+    "logs": [
+      "payments-1   | 2026-12-09 01:08:19,358 INFO tokyo_noodles operacion_id=1d7d8e98-e242-484e-9c86-a9724e1517dc service=payments method=POST path=/payments/PAY-E980809396CC/test-confirm status=200",
+      "orders-1     | 2026-12-09 01:08:19,302 INFO tokyo_noodles operacion_id=1d7d8e98-e242-484e-9c86-a9724e1517dc service=orders method=POST path=/orders/ORD-1D27E5EB90F5/confirm-payment status=200",
+      "orders-1     | 2026-12-09 01:08:19,350 INFO tokyo_noodles operacion_id=1d7d8e98-e242-484e-9c86-a9724e1517dc service=orders method=GET path=/orders/ORD-1D27E5EB90F5/comprobante status=200",
+      "clients-1    | 2026-12-09 01:08:19,328 INFO tokyo_noodles operacion_id=1d7d8e98-e242-484e-9c86-a9724e1517dc service=clients method=GET path=/clients/USR-464003018 status=200",
+      "auth-1       | 2026-12-09 01:08:19,160 INFO tokyo_noodles operacion_id=1d7d8e98-e242-484e-9c86-a9724e1517dc service=auth-service method=POST path=/introspect status=200",
+      "gateway-1    | 2026-12-09 01:08:19,360 INFO tokyo_noodles operacion_id=1d7d8e98-e242-484e-9c86-a9724e1517dc service=api-gateway method=POST path=/api/payments/PAY-E980809396CC/test-confirm status=200"
+    ]
+  },
+  {
+    "ciclo": 1,
+    "prueba": "F18",
+    "operacion_id": "34e39311-617a-42fb-b0aa-863653aebb7d",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "graphql-gateway",
+      "inventory",
+      "orders"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "graphql-gateway",
+      "inventory",
+      "orders"
+    ],
+    "completo": true,
+    "logs": [
+      "graphql-1    | operacion_id=34e39311-617a-42fb-b0aa-863653aebb7d service=graphql-gateway method=POST path=/ status=200",
+      "inventory-1  | 2026-12-09 01:08:25,944 INFO tokyo_noodles operacion_id=34e39311-617a-42fb-b0aa-863653aebb7d service=inventory method=GET path=/products status=200",
+      "orders-1     | 2026-12-09 01:08:25,909 INFO tokyo_noodles operacion_id=34e39311-617a-42fb-b0aa-863653aebb7d service=orders method=GET path=/orders/ORD-1D27E5EB90F5 status=200",
+      "auth-1       | 2026-12-09 01:08:25,724 INFO tokyo_noodles operacion_id=34e39311-617a-42fb-b0aa-863653aebb7d service=auth-service method=POST path=/introspect status=200",
+      "gateway-1    | 2026-12-09 01:08:25,951 INFO tokyo_noodles operacion_id=34e39311-617a-42fb-b0aa-863653aebb7d service=api-gateway method=POST path=/api/graphql status=200"
+    ]
+  },
+  {
+    "ciclo": 2,
+    "prueba": "F01",
+    "operacion_id": "dab26385-2d6e-43df-a71f-d6e65c1a17d7",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "clients"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "clients"
+    ],
+    "completo": true,
+    "logs": [
+      "clients-1    | 2026-12-09 01:08:42,276 INFO tokyo_noodles operacion_id=dab26385-2d6e-43df-a71f-d6e65c1a17d7 service=clients method=POST path=/clients status=201",
+      "clients-1    | 2026-12-09 01:08:42,299 INFO tokyo_noodles operacion_id=dab26385-2d6e-43df-a71f-d6e65c1a17d7 service=clients method=POST path=/clients/USR-499018143/email/send-code status=200",
+      "auth-1       | 2026-12-09 01:08:42,261 INFO tokyo_noodles operacion_id=dab26385-2d6e-43df-a71f-d6e65c1a17d7 service=auth-service method=POST path=/register status=201",
+      "gateway-1    | 2026-12-09 01:08:42,302 INFO tokyo_noodles operacion_id=dab26385-2d6e-43df-a71f-d6e65c1a17d7 service=api-gateway method=POST path=/api/auth/register status=201"
+    ]
+  },
+  {
+    "ciclo": 2,
+    "prueba": "F08",
+    "operacion_id": "f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "clients",
+      "inventory",
+      "orders"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "clients",
+      "inventory",
+      "orders"
+    ],
+    "completo": true,
+    "logs": [
+      "inventory-1  | 2026-12-09 01:08:57,084 INFO tokyo_noodles operacion_id=f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed service=inventory method=GET path=/products/1 status=200",
+      "orders-1     | 2026-12-09 01:08:57,090 INFO tokyo_noodles operacion_id=f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed service=orders method=POST path=/orders status=201",
+      "clients-1    | 2026-12-09 01:08:57,070 INFO tokyo_noodles operacion_id=f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed service=clients method=GET path=/clients/USR-499018143 status=200",
+      "auth-1       | 2026-12-09 01:08:57,029 INFO tokyo_noodles operacion_id=f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed service=auth-service method=POST path=/introspect status=200",
+      "gateway-1    | 2026-12-09 01:08:57,092 INFO tokyo_noodles operacion_id=f5950d25-cbd5-405a-bc9e-d6ecbb0a76ed service=api-gateway method=POST path=/api/orders status=201"
+    ]
+  },
+  {
+    "ciclo": 2,
+    "prueba": "F15",
+    "operacion_id": "3e0cffb5-f675-4080-9a88-a6efb840c484",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "orders",
+      "payments"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "clients",
+      "orders",
+      "payments"
+    ],
+    "completo": true,
+    "logs": [
+      "payments-1   | 2026-12-09 01:09:12,060 INFO tokyo_noodles operacion_id=3e0cffb5-f675-4080-9a88-a6efb840c484 service=payments method=POST path=/payments/PAY-19DF7B2CAF0B/test-confirm status=200",
+      "clients-1    | 2026-12-09 01:09:12,032 INFO tokyo_noodles operacion_id=3e0cffb5-f675-4080-9a88-a6efb840c484 service=clients method=GET path=/clients/USR-499018143 status=200",
+      "orders-1     | 2026-12-09 01:09:11,997 INFO tokyo_noodles operacion_id=3e0cffb5-f675-4080-9a88-a6efb840c484 service=orders method=POST path=/orders/ORD-984C3AE78ADF/confirm-payment status=200",
+      "orders-1     | 2026-12-09 01:09:12,053 INFO tokyo_noodles operacion_id=3e0cffb5-f675-4080-9a88-a6efb840c484 service=orders method=GET path=/orders/ORD-984C3AE78ADF/comprobante status=200",
+      "auth-1       | 2026-12-09 01:09:11,865 INFO tokyo_noodles operacion_id=3e0cffb5-f675-4080-9a88-a6efb840c484 service=auth-service method=POST path=/introspect status=200",
+      "gateway-1    | 2026-12-09 01:09:12,062 INFO tokyo_noodles operacion_id=3e0cffb5-f675-4080-9a88-a6efb840c484 service=api-gateway method=POST path=/api/payments/PAY-19DF7B2CAF0B/test-confirm status=200"
+    ]
+  },
+  {
+    "ciclo": 2,
+    "prueba": "F18",
+    "operacion_id": "3a19c6b5-17f9-462e-ba9d-eb597d99612e",
+    "servicios_esperados": [
+      "api-gateway",
+      "auth-service",
+      "graphql-gateway",
+      "inventory",
+      "orders"
+    ],
+    "servicios_observados": [
+      "api-gateway",
+      "auth-service",
+      "graphql-gateway",
+      "inventory",
+      "orders"
+    ],
+    "completo": true,
+    "logs": [
+      "graphql-1    | operacion_id=3a19c6b5-17f9-462e-ba9d-eb597d99612e service=graphql-gateway method=POST path=/ status=200",
+      "inventory-1  | 2026-12-09 01:09:18,514 INFO tokyo_noodles operacion_id=3a19c6b5-17f9-462e-ba9d-eb597d99612e service=inventory method=GET path=/products status=200",
+      "orders-1     | 2026-12-09 01:09:18,500 INFO tokyo_noodles operacion_id=3a19c6b5-17f9-462e-ba9d-eb597d99612e service=orders method=GET path=/orders/ORD-984C3AE78ADF status=200",
+      "auth-1       | 2026-12-09 01:09:18,457 INFO tokyo_noodles operacion_id=3a19c6b5-17f9-462e-ba9d-eb597d99612e service=auth-service method=POST path=/introspect status=200",
+      "gateway-1    | 2026-12-09 01:09:18,519 INFO tokyo_noodles operacion_id=3a19c6b5-17f9-462e-ba9d-eb597d99612e service=api-gateway method=POST path=/api/graphql status=200"
+    ]
+  }
+]

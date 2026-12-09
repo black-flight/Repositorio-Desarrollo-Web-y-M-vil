@@ -1,0 +1,40 @@
+flowchart LR
+    U[Navegador]
+    N[Nginx TLS 1.2 y 1.3]
+    F[Frontend PHP]
+    G[API Gateway]
+    A[Auth]
+    I[Inventory]
+    C[Clients]
+    O[Orders]
+    P[Payments]
+    Q[GraphQL]
+    V[Vault]
+    M[(MongoDB autenticado)]
+    B[ActiveMQ]
+    S[Events Consumer]
+
+    U -->|HTTPS 8443| N
+    U -.->|HTTP 8081 redireccion 308| N
+    N -->|HTTP privado| F
+    N -->|HTTPS verificado| G
+    G -->|HTTPS| A
+    G -->|HTTPS| I
+    G -->|HTTPS| C
+    G -->|HTTPS| O
+    G -->|HTTPS| P
+    G -->|HTTPS| Q
+    Q -->|HTTPS| O
+    Q -->|HTTPS| I
+    O -->|HTTPS| I
+    O -->|HTTPS| C
+    P -->|HTTPS| O
+    G -->|HTTP KV v2| V
+    A --> M
+    I --> M
+    C --> M
+    O --> M
+    P --> M
+    S --> M
+    O -->|STOMP autenticado| B
+    B -->|STOMP| S

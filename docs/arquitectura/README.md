@@ -34,3 +34,14 @@
 - El registro intenta compensar la identidad cuando falla Clients.
 - La compensacion no garantiza atomicidad distribuida.
 - La arquitectura corresponde a un entorno local de validacion.
+
+## Arquitectura TLS
+
+- [Modelo C4 TLS](TokyoNoodles_TLS.dsl)
+- [Diagrama TLS](ARQUITECTURA_TLS.mmd)
+- [Decisión arquitectónica](../decisiones/ADR_TLS.md)
+
+El modelo original conserva la topología HTTP histórica.
+Nginx constituye el acceso publicado a la aplicación.
+Vault y ActiveMQ mantienen sus puertos locales.
+El enlace Nginx a Frontend permanece en HTTP privado.

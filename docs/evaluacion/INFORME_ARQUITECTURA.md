@@ -240,3 +240,13 @@ La cuenta de auditoría dispone de permisos amplios de lectura y debe mantenerse
 No existe garantía de entrega transaccional de eventos ante todos los escenarios de fallo.
 
 El despliegue está destinado a desarrollo y validación local.
+
+## Actualización TLS
+
+La descripción precedente conserva la topología HTTP.
+El despliegue TLS incorpora Nginx y protege las
+comunicaciones HTTP de los servicios de negocio.
+
+- [Modelo C4 actualizado](../arquitectura/TokyoNoodles_TLS.dsl)
+- [Diagrama TLS](../arquitectura/ARQUITECTURA_TLS.mmd)
+- [ADR](../decisiones/ADR_TLS.md)
