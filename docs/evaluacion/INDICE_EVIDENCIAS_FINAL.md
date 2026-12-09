@@ -321,3 +321,18 @@ El inventario SHA-256 corresponde a los bytes almacenados en Git y distribuidos 
 - [Validación DSL](evidencias/TLS/VALIDACION_DSL_TLS.json)
 
 Los resultados históricos conservan su alcance original.
+
+
+## Evidencias visuales HTTPS S01
+
+Fecha: 8 de diciembre de 2026.
+
+Version de referencia: `33930c598a0f19ab64e628a749131695828f3a6a`.
+
+- EV-0219: [S01_01_CERTIFICADO_CATALOGO.png](evidencias/TLS/FRONTEND_HTTPS/S01_01_CERTIFICADO_CATALOGO.png). Catalogo visible y conexion reconocida como segura.
+- EV-0220: [S01_02_FORMULARIO_LOGIN.png](evidencias/TLS/FRONTEND_HTTPS/S01_02_FORMULARIO_LOGIN.png). Formulario de autenticacion servido mediante HTTPS.
+- EV-0221: [S01_03_AUTENTICACION_PERFIL.png](evidencias/TLS/FRONTEND_HTTPS/S01_03_AUTENTICACION_PERFIL.png). Perfil de usuario ficticio obtenido tras autenticacion.
+- EV-0222: [S01_04_PEDIDO_GRAPHQL.png](evidencias/TLS/FRONTEND_HTTPS/S01_04_PEDIDO_GRAPHQL.png). Pedido registrado y resumen GraphQL visible.
+- EV-0223: [S01_05_MOVIL_CONSOLA.png](evidencias/TLS/FRONTEND_HTTPS/S01_05_MOVIL_CONSOLA.png). Catalogo en emulacion movil de 390 x 844.
+
+Estas capturas complementan las pruebas automatizadas TLS. No constituyen por si solas una prueba de persistencia ni una nueva auditoria integral. La comprobacion movil utiliza emulacion. La consola conserva las advertencias observadas durante la captura.
